@@ -1,0 +1,15 @@
+{
+  "name": "appreel-ai",
+  "version": "1.0.0",
+  "description": "AppReel AI - Universal APK-to-Reel Studio",
+  "scripts": {
+    "build": "echo 'Static web assets ready in www/'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
