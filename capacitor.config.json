@@ -1,0 +1,8 @@
+{
+  "appId": "com.abhisheksystems.appreel",
+  "appName": "AppReel AI",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
