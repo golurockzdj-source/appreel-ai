@@ -1,11 +1,11 @@
-<!-- AppReel AI v2.4 — Unified Phone + PC Studio (Signed Build) -->
+<!-- AppReel AI v2.5 — Red-Carpet Luxury Studio (Obsidian Pro + Aurora Dual Theme) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AppReel AI — Studio</title>
-  <meta name="theme-color" content="#EEF2F7" />
+  <meta id="metaThemeColor" name="theme-color" content="#090A0F" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="AppReel AI" />
@@ -13,161 +13,364 @@
   <link rel="shortcut icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="icon.png" />
   <style>
-    :root {
-      --bg: #EEF2F7;
-      --surface: #FFFFFF;
-      --matte: #F4F7FB;
-      --line: rgba(15, 23, 42, 0.09);
-      --line-strong: rgba(15, 23, 42, 0.16);
-      --ink: #0B1220;
-      --muted: #5B677A;
-      --accent: #4F46E5;
-      --accent-2: #E11D48;
-      --brand-grad: linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #E11D48 100%);
-      --accent-soft: #EEF2FF;
-      --green: #059669;
-      --green-soft: #ECFDF5;
-      --red: #DC2626;
+    /* =========================================================================
+       DUAL LUXURY THEME TOKENS: OBSIDIAN PRO (DEFAULT) & AURORA RED-CARPET
+       ========================================================================= */
+    :root, body[data-ui-theme="obsidian"] {
+      --bg: #090A0F;
+      --surface: #12141C;
+      --surface-2: #181B26;
+      --matte: #0E1017;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --ink: #F8FAFC;
+      --ink-2: #CBD5E1;
+      --muted: #8B95A8;
+      --accent: #A5B4FC;
+      --accent-solid: #6366F1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --cta-bg: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+      --cta-ink: #090A0F;
+      --cta-shadow: 0 8px 26px rgba(255, 255, 255, 0.14), inset 0 1px 0 #FFFFFF;
+      --dock-bg: rgba(18, 20, 28, 0.86);
+      --dock-active-bg: rgba(255, 255, 255, 0.13);
+      --dock-active-ink: #FFFFFF;
+      --green: #34D399;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --amber: #FBBF24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #F87171;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --card-glint-top: linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.34) 50%, transparent 92%);
+      --card-glint-side: linear-gradient(180deg, transparent 15%, rgba(165, 180, 252, 0.24) 50%, transparent 85%);
+      --orb1: radial-gradient(circle, rgba(99, 102, 241, 0.20) 0%, rgba(99, 102, 241, 0) 68%);
+      --orb2: radial-gradient(circle, rgba(225, 29, 72, 0.15) 0%, rgba(225, 29, 72, 0) 70%);
+      --orb3: radial-gradient(circle, rgba(148, 163, 184, 0.10) 0%, rgba(148, 163, 184, 0) 70%);
+      --star-color: rgba(248, 250, 252, 0.85);
+      --star-glow: rgba(165, 180, 252, 0.65);
       --radius: 20px;
-      --shadow-card: inset 0 1px 0 rgba(255,255,255,0.95), 0 2px 6px rgba(15,23,42,0.045), 0 12px 28px rgba(79,70,229,0.06);
-      --shadow-dock: inset 0 1px 0 rgba(255,255,255,0.95), 0 12px 32px rgba(15,23,42,0.14);
-      --ease: 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-dock: 0 16px 38px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --ease: 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    body[data-ui-theme="aurora"] {
+      --bg: #0A0716;
+      --surface: rgba(22, 19, 40, 0.76);
+      --surface-2: rgba(31, 27, 56, 0.82);
+      --matte: rgba(12, 10, 26, 0.66);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.20);
+      --ink: #FFFFFF;
+      --ink-2: #E2DCF8;
+      --muted: #A9A2C7;
+      --accent: #F472B6;
+      --accent-solid: #A855F7;
+      --accent-soft: rgba(168, 85, 247, 0.22);
+      --cta-bg: linear-gradient(95deg, #FB923C 0%, #EC4899 52%, #8B5CF6 100%);
+      --cta-ink: #FFFFFF;
+      --cta-shadow: 0 10px 28px rgba(236, 72, 153, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      --dock-bg: rgba(18, 14, 34, 0.86);
+      --dock-active-bg: linear-gradient(135deg, rgba(236, 72, 153, 0.30) 0%, rgba(139, 92, 246, 0.35) 100%);
+      --dock-active-ink: #FFFFFF;
+      --green: #34D399;
+      --green-soft: rgba(16, 185, 129, 0.18);
+      --amber: #FCD34D;
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --red: #FB7185;
+      --red-soft: rgba(244, 63, 94, 0.18);
+      --card-glint-top: linear-gradient(90deg, transparent 6%, rgba(244, 114, 182, 0.65) 48%, rgba(251, 191, 36, 0.55) 62%, transparent 94%);
+      --card-glint-side: linear-gradient(180deg, transparent 10%, rgba(56, 189, 248, 0.55) 48%, rgba(236, 72, 153, 0.45) 68%, transparent 92%);
+      --orb1: radial-gradient(circle, rgba(139, 92, 246, 0.44) 0%, rgba(79, 70, 229, 0.14) 45%, rgba(139, 92, 246, 0) 72%);
+      --orb2: radial-gradient(circle, rgba(244, 63, 94, 0.40) 0%, rgba(251, 146, 60, 0.22) 45%, rgba(244, 63, 94, 0) 74%);
+      --orb3: radial-gradient(circle, rgba(34, 211, 238, 0.24) 0%, rgba(34, 211, 238, 0) 70%);
+      --star-color: #FFF7ED;
+      --star-glow: rgba(244, 114, 182, 0.85);
+      --shadow-card: 0 12px 34px rgba(4, 2, 14, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --shadow-dock: 0 16px 40px rgba(4, 2, 14, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       overflow-x: hidden;
       padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+      transition: background 240ms ease, color 200ms ease;
     }
     button, input, select, textarea { font-family: inherit; color: var(--ink); }
+    select option { background: #141722; color: #F8FAFC; }
+
+    /* =========================================================================
+       60FPS GPU-ONLY RED-CARPET AMBIENT STAGE (ZERO JS, ZERO LAG, ZERO DISTRACTION)
+       ========================================================================= */
+    .ambient-stage {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      contain: strict;
+    }
+    .amb-orb {
+      position: absolute; border-radius: 50%;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+    }
+    .amb-orb-1 {
+      width: 82vw; height: 82vw; max-width: 560px; max-height: 560px;
+      top: -22vw; left: -24vw; background: var(--orb1);
+      animation: orbDriftA 16s ease-in-out infinite alternate;
+    }
+    .amb-orb-2 {
+      width: 86vw; height: 86vw; max-width: 580px; max-height: 580px;
+      top: -18vw; right: -26vw; background: var(--orb2);
+      animation: orbDriftB 19s ease-in-out infinite alternate;
+    }
+    .amb-orb-3 {
+      width: 64vw; height: 64vw; max-width: 440px; max-height: 440px;
+      top: 38vh; right: -26vw; background: var(--orb3);
+      animation: orbDriftC 22s ease-in-out infinite alternate;
+    }
+    @keyframes orbDriftA {
+      0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+      100% { transform: translate3d(18px, 16px, 0) scale(1.07); opacity: 1; }
+    }
+    @keyframes orbDriftB {
+      0%   { transform: translate3d(0, 0, 0) scale(1.02); opacity: 0.76; }
+      100% { transform: translate3d(-20px, 14px, 0) scale(1.08); opacity: 1; }
+    }
+    @keyframes orbDriftC {
+      0%   { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.55; }
+      100% { transform: translate3d(-12px, -18px, 0) scale(1.06); opacity: 0.92; }
+    }
+
+    /* 4 Delicate Starlight Twinkles strictly in upper ambient area */
+    .star-dot {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: var(--star-color);
+      box-shadow: 0 0 8px 1px var(--star-glow);
+      will-change: opacity, transform;
+      animation: starBlink 6.5s ease-in-out infinite;
+    }
+    .star-1 { top: 8%; left: 16%; animation-delay: 0s; animation-duration: 6.2s; }
+    .star-2 { top: 13%; right: 17%; animation-delay: 2.1s; animation-duration: 7.4s; }
+    .star-3 { top: 21%; left: 82%; width: 2.5px; height: 2.5px; animation-delay: 3.8s; animation-duration: 8.1s; }
+    .star-4 { top: 5.5%; left: 66%; width: 2px; height: 2px; animation-delay: 1.4s; animation-duration: 5.8s; }
+    @keyframes starBlink {
+      0%, 100% { opacity: 0.14; transform: scale(0.75); }
+      50%      { opacity: 0.88; transform: scale(1.22); }
+    }
+
+    @keyframes edgeBreathe {
+      0%, 100% { opacity: 0.32; }
+      50%      { opacity: 0.86; }
+    }
+    @keyframes edgeSideBreathe {
+      0%, 100% { opacity: 0.18; }
+      50%      { opacity: 0.68; }
+    }
+    @keyframes orbHaloPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.58; }
+      50%      { transform: scale(1.06); opacity: 0.95; }
+    }
+
+    body.calm-motion .amb-orb,
+    body.calm-motion .star-dot,
+    body.calm-motion .card::before,
+    body.calm-motion .card::after,
+    body.calm-motion .welcome-orb-wrap::before {
+      animation: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .amb-orb, .star-dot, .card::before, .card::after, .welcome-orb-wrap::before { animation: none !important; }
+    }
 
     .tap { transition: transform var(--ease), opacity var(--ease); will-change: transform; }
-    .tap:active { transform: scale(0.97); }
+    .tap:active { transform: scale(0.972); }
 
-    .screen { display: none; max-width: 540px; margin: 0 auto; padding: 16px 16px 12px; animation: fadeIn 150ms ease-out; }
+    .screen {
+      position: relative; z-index: 2;
+      display: none; max-width: 540px; margin: 0 auto; padding: 14px 16px 14px;
+      animation: fadeIn 140ms ease-out;
+    }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* HEADER */
+    /* =========================================================================
+       100% PURE CIRCULAR 3D GUNMETAL LOGO (ZERO SQUARE CONTAINER ANYWHERE!)
+       ========================================================================= */
     .hdr {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 14px;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-mark {
-      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
-      background: var(--brand-grad);
+      width: 36px; height: 36px; border-radius: 50% !important; flex-shrink: 0;
+      background: transparent !important; border: none !important; padding: 0 !important;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.32);
       position: relative; overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52);
     }
     .logo-mark img.brand-icon-img {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; border-radius: inherit; background: #FFFFFF; display: block;
+      object-fit: cover; border-radius: 50% !important;
+      background: transparent !important; display: block;
+      transform: scale(1.10);
     }
     .brand-name {
-      margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.4px;
-      color: var(--ink);
+      margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.45px;
+      color: var(--ink); white-space: nowrap;
     }
+    .ver-chip {
+      font-size: 10px; font-weight: 700; color: var(--muted);
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line);
+    }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-    /* BADGES */
+    /* BADGES & COMPACT CHIPS */
     .badge {
       display: inline-flex; align-items: center; gap: 5px;
-      font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
       white-space: nowrap; border: 1px solid transparent;
     }
-    .badge-neutral { background: var(--surface); color: var(--muted); border-color: var(--line); }
-    .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(5,150,105,0.22); }
-    .badge-indigo { background: var(--accent-soft); color: var(--accent); border-color: rgba(55,48,163,0.18); }
+    .badge-neutral { background: rgba(255, 255, 255, 0.06); color: var(--ink-2); border-color: var(--line); }
+    .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(52, 211, 153, 0.28); }
+    .badge-indigo { background: var(--accent-soft); color: var(--accent); border-color: rgba(165, 180, 252, 0.28); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 
-    /* CARDS (APPLE MATTE DEPTH — NO RAINBOW STRIPES) */
+    /* LUXURY CARDS WITH BREATHING EDGE SPECULAR GLINTS (EXACT RED-CARPET SHINE) */
     .card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 13px;
       box-shadow: var(--shadow-card);
+      overflow: hidden;
     }
+    /* Subtle breathing top-center starlight beam */
+    .card::before {
+      content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+      background: var(--card-glint-top); pointer-events: none;
+      animation: edgeBreathe 6.8s ease-in-out infinite;
+    }
+    /* Subtle breathing right-side rim glint */
+    .card::after {
+      content: ""; position: absolute; top: 14%; bottom: 14%; right: 0; width: 1px;
+      background: var(--card-glint-side); pointer-events: none;
+      animation: edgeSideBreathe 8.4s ease-in-out infinite;
+    }
+    .card:nth-of-type(2n)::before { animation-delay: 2.2s; }
+    .card:nth-of-type(2n)::after { left: 0; right: auto; animation-delay: 3.1s; }
+
     .card-hd {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin-bottom: 10px;
     }
     .label-caps {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
       color: var(--muted);
     }
-    .h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.25px; color: var(--ink); }
-    .sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.25px; color: var(--ink); }
+    .sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
 
-    /* SEGMENTED CONTROL (APPLE STYLE) */
+    /* SEGMENTED CONTROL (SLEEK DARK GRAPHITE) */
     .seg {
       display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-      background: #E2E8F0; border-radius: 14px; padding: 4px;
-      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line);
+      border-radius: 13px; padding: 3px; margin-bottom: 13px;
     }
     .seg-btn {
-      border: none; background: transparent; border-radius: 11px;
-      padding: 9px 10px; font-size: 13px; font-weight: 700; color: var(--muted);
+      border: none; background: transparent; border-radius: 10px;
+      padding: 8px 10px; font-size: 12.8px; font-weight: 700; color: var(--muted);
       cursor: pointer; transition: all var(--ease);
     }
     .seg-btn.active {
-      background: var(--surface); color: var(--accent); font-weight: 800;
-      box-shadow: 0 2px 10px rgba(79, 70, 229, 0.12);
+      background: rgba(255, 255, 255, 0.12); color: #FFFFFF; font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
-    /* INPUTS */
+    /* INPUTS (DARK SATIN MATTE — CALM READING & WRITING ZONE) */
     .field, .select-pill {
       width: 100%; background: var(--matte); border: 1px solid var(--line-strong);
       border-radius: 13px; padding: 11px 12px; font-size: 13.5px; font-weight: 500;
       color: var(--ink); outline: none; transition: border-color var(--ease), background var(--ease);
     }
-    .field:focus, .select-pill:focus { border-color: var(--accent); background: #FFFFFF; }
-    textarea.field { resize: vertical; line-height: 1.5; }
+    .field::placeholder { color: rgba(148, 163, 184, 0.56); }
+    .field:focus, .select-pill:focus { border-color: var(--accent); background: rgba(255, 255, 255, 0.04); }
+    textarea.field { resize: vertical; line-height: 1.55; }
 
-    /* BUTTONS */
+    /* BUTTONS (PLATINUM IN OBSIDIAN / SILK GRADIENT IN AURORA) */
     .btn {
-      width: 100%; border: none; border-radius: 14px; padding: 13px 16px;
+      width: 100%; border: none; border-radius: 15px; padding: 13px 16px;
       font-size: 14.5px; font-weight: 800; letter-spacing: -0.15px;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-primary {
-      background: var(--brand-grad); color: #FFFFFF;
-      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.30);
+      background: var(--cta-bg); color: var(--cta-ink);
+      box-shadow: var(--cta-shadow);
     }
     .btn-accent {
-      background: var(--accent); color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(55, 48, 163, 0.24);
+      background: var(--accent-solid); color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.30);
     }
     .btn-green {
-      background: var(--green); color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
     }
     .btn-ghost {
-      background: var(--matte); color: var(--ink); border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.06); color: var(--ink); border: 1px solid var(--line-strong);
     }
-    .btn-sm { padding: 9px 12px; font-size: 12.5px; border-radius: 11px; font-weight: 700; }
+    .btn-sm { padding: 8px 12px; font-size: 12.2px; border-radius: 11px; font-weight: 700; }
     .btn-icon {
-      width: 36px; height: 36px; padding: 0; border-radius: 11px; flex-shrink: 0;
-      background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink);
+      width: 34px; height: 34px; padding: 0; border-radius: 11px; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--ink-2);
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
-    /* WELCOME HERO */
-    .hero-box {
-      background: var(--brand-grad); color: #FFFFFF; border-radius: 24px;
-      padding: 26px 20px; text-align: center; margin-bottom: 16px;
-      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.28);
+    /* WELCOME SCREEN (ZERO BOXY HEADER — PURE FLOATING CIRCULAR 3D ORB) */
+    .welcome-hero {
+      text-align: center; padding: 18px 8px 20px; position: relative;
     }
-    .hero-box h1 { margin: 12px 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -0.5px; }
-    .hero-box p { margin: 0; font-size: 13px; color: #CBD5E1; font-weight: 500; }
+    .welcome-orb-wrap {
+      width: 82px; height: 82px; margin: 0 auto 14px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .welcome-orb-wrap::before {
+      content: ""; position: absolute; inset: -16px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.34) 0%, rgba(236, 72, 153, 0.16) 48%, transparent 72%);
+      pointer-events: none; will-change: transform, opacity;
+      animation: orbHaloPulse 5.5s ease-in-out infinite;
+    }
+    .welcome-orb-wrap .logo-mark {
+      width: 82px; height: 82px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .welcome-hero h1 {
+      margin: 0 0 4px; font-size: 27px; font-weight: 900; letter-spacing: -0.6px; color: var(--ink);
+    }
+    .welcome-hero p { margin: 0; font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    /* THEME PILL SWITCHER (OBSIDIAN PRO / AURORA) */
+    .theme-pills {
+      display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      margin-top: 14px; padding: 3px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line);
+    }
+    .theme-pill-btn {
+      border: none; background: transparent; color: var(--muted);
+      border-radius: 999px; padding: 6px 13px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      transition: all var(--ease);
+    }
+    .theme-pill-btn.active {
+      background: rgba(255, 255, 255, 0.14); color: #FFFFFF;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
 
     .region-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .region-btn {
@@ -176,315 +379,261 @@
       display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;
     }
     .region-btn small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
-    .region-btn strong { display: block; font-size: 13.5px; font-weight: 800; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 112px; }
+    .region-btn strong { display: block; font-size: 13.5px; font-weight: 800; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 112px; color: var(--ink); }
 
-    /* APK DROPZONE */
+    /* SETUP BENTO: APK + HORIZONTAL VAULT FILMSTRIP */
     .dropzone {
-      border: 1.5px dashed rgba(79, 70, 229, 0.42); background: linear-gradient(180deg, #F5F7FF 0%, #EEF2FF 100%);
-      border-radius: 16px; padding: 22px 14px; text-align: center; cursor: pointer;
+      border: 1px dashed var(--line-strong); background: rgba(255, 255, 255, 0.025);
+      border-radius: 14px; padding: 16px 12px; text-align: center; cursor: pointer;
+      transition: border-color var(--ease), background var(--ease);
     }
-    .dropzone h3 { margin: 8px 0 4px; font-size: 15px; font-weight: 800; }
+    .dropzone h3 { margin: 6px 0 3px; font-size: 14px; font-weight: 800; }
     .apk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .apk-meta { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .apk-meta img { width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--line); flex-shrink: 0; }
-    .apk-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .apk-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .apk-meta img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); flex-shrink: 0; }
+    .apk-name { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .bento-divider { height: 1px; background: var(--line); margin: 13px 0; }
+
+    /* HORIZONTAL UI VAULT STRIP (CLEAN & ZERO CLUTTER) */
+    .vault-strip-wrap {
+      display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px;
+      scrollbar-width: none;
+    }
+    .vault-strip-wrap::-webkit-scrollbar { display: none; }
+    .vault-add-tile {
+      width: 74px; height: 116px; flex-shrink: 0; border-radius: 12px;
+      border: 1px dashed var(--line-strong); background: rgba(255, 255, 255, 0.03);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; cursor: pointer; text-align: center; padding: 6px;
+      color: var(--ink-2); font-size: 10.5px; font-weight: 700;
+    }
+    .vault-add-tile.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+    .vault-strip-items { display: flex; gap: 8px; }
+    .vault-item {
+      width: 74px; flex-shrink: 0;
+      background: var(--matte); border: 1px solid var(--line); border-radius: 12px;
+      padding: 4px; cursor: pointer; position: relative;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .vault-item.tagged { border-color: rgba(52, 211, 153, 0.32); }
+    .vault-item.selected { border: 1.5px solid var(--accent); background: var(--accent-soft); }
+    .vault-thumb {
+      width: 100%; aspect-ratio: 9/14; border-radius: 8px; overflow: hidden;
+      background: #1E2230; position: relative;
+    }
+    .vault-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vault-del-x {
+      position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%;
+      border: none; background: rgba(9, 10, 15, 0.78); color: #FFFFFF;
+      font-size: 12px; line-height: 1; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; z-index: 3;
+    }
+    .vault-cat-tag {
+      position: absolute; left: 3px; bottom: 3px; padding: 1px 4px; border-radius: 4px;
+      background: rgba(9, 10, 15, 0.78); color: #FFFFFF; font-size: 7.5px;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .vault-dot {
+      position: absolute; top: 4px; left: 4px; width: 7px; height: 7px; border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.5); background: var(--amber); z-index: 2;
+    }
+    .vault-item.tagged .vault-dot { background: var(--green); }
+    .vault-lbl {
+      font-size: 9.5px; font-weight: 700; color: var(--ink-2); line-height: 1.2;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .vault-bar { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+
+    /* SETUP ENGINE SUMMARY ROWS (PROGRESSIVE DISCLOSURE — ZERO FORM CLUTTER) */
+    .engine-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 2px; border-bottom: 1px solid var(--line); cursor: pointer;
+    }
+    .engine-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .engine-row:first-of-type { padding-top: 4px; }
+    .engine-row-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .engine-ico {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line);
+      color: var(--ink-2); display: flex; align-items: center; justify-content: center;
+    }
+    .engine-row-sub { font-size: 10.8px; color: var(--muted); font-weight: 600; }
+    .engine-row-val {
+      font-size: 13.5px; font-weight: 800; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .engine-chev { color: var(--muted); font-size: 16px; flex-shrink: 0; }
 
     /* MIND SYNC */
     .mind-wrap { position: relative; }
     .mic-inline {
-      position: absolute; right: 8px; bottom: 8px;
-      width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line);
-      background: var(--surface); color: var(--ink); cursor: pointer;
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06); color: var(--ink-2); cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .mic-inline.listening { background: var(--red); color: #FFFFFF; border-color: var(--red); }
+    .mic-inline.listening { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
 
-    /* EPISODE HEADER BAR */
-    .ep-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 12px;
+    /* STUDIO HEADER CONTROLS */
+    .power-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 999px; cursor: pointer;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line-strong);
+      color: var(--ink); font-size: 11.8px; font-weight: 800; white-space: nowrap;
     }
-    .ep-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -0.4px; }
-    .ep-controls { display: flex; align-items: center; gap: 6px; }
+    .power-chip.iconic {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(236, 72, 153, 0.24) 100%);
+      border-color: rgba(244, 114, 182, 0.42); color: #FFF7ED;
+    }
+    .power-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .power-chip.creator .power-chip-dot { background: var(--accent); }
+    .power-chip.iconic .power-chip-dot { background: #FBBF24; box-shadow: 0 0 8px #FBBF24; }
+
     .lang-mini {
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 11px;
-      padding: 7px 10px; font-size: 12.5px; font-weight: 700; color: var(--ink);
-      max-width: 138px; outline: none;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-strong); border-radius: 999px;
+      padding: 6px 9px; font-size: 11.8px; font-weight: 700; color: var(--ink);
+      max-width: 108px; outline: none;
     }
 
-    /* GUIDED VISUAL SHOT SLOTS (NO CLIPPING, SCRIPT-MATCHED) */
-    .shots-row { display: flex; flex-direction: column; gap: 10px; }
-    .shot-card {
-      background: #F6F8FF; border: 1.5px dashed rgba(79, 70, 229, 0.28); border-radius: 15px;
-      padding: 10px; cursor: pointer; position: relative;
-      display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 11px; align-items: start;
-      transition: border-color var(--ease), background var(--ease), transform var(--ease);
-    }
-    .shot-card.filled { border-style: solid; border-color: rgba(5, 150, 105, 0.45); background: #F0FDF4; }
-    .shot-card.stale { border-color: #F59E0B; background: #FFFBEB; }
-    .shot-box {
-      width: 62px; height: 96px; border-radius: 10px; background: var(--surface);
-      border: 1px solid var(--line); overflow: hidden; position: relative; flex-shrink: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #64748B; gap: 2px;
-    }
-    .shot-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .shot-check {
-      position: absolute; top: 5px; left: 5px; width: 18px; height: 18px; border-radius: 50%;
-      background: var(--green); color: #FFFFFF; font-size: 10px; font-weight: 900;
-      display: none; align-items: center; justify-content: center; z-index: 2;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
-    }
-    .shot-card.filled .shot-check { display: flex; }
-    .shot-card.stale .shot-check { background: #D97706; }
-    .shot-info { min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left; }
-    .shot-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-    .shot-pill {
-      display: inline-flex; align-items: center; font-size: 10px; font-weight: 800;
-      padding: 2px 7px; border-radius: 999px; letter-spacing: 0.2px;
-    }
-    .shot-pill-num { background: var(--accent-soft); color: var(--accent); }
-    .shot-pill-time { background: #E2E8F0; color: #334155; }
-    .shot-pill-apk { background: var(--green-soft); color: var(--green); border: 1px solid rgba(5,150,105,0.2); }
-    .shot-pill-sug { background: #F1F5F9; color: var(--muted); border: 1px solid var(--line); }
-    .shot-pill-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
-    .shot-name {
-      font-size: 13.5px; font-weight: 800; line-height: 1.3; color: var(--ink);
-      word-break: break-word;
-    }
-    .shot-desc { font-size: 11.8px; color: var(--muted); line-height: 1.38; }
-    .shot-quote {
-      margin-top: 2px; padding: 5px 8px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.85); border-left: 2.5px solid var(--accent);
-      font-size: 11.2px; color: #334155; line-height: 1.35;
-    }
-    .shot-card.filled .shot-quote { border-left-color: var(--green); }
-    .shot-card.stale .shot-quote { border-left-color: #D97706; }
-    .shot-quote b { color: var(--ink); font-weight: 800; }
-    .shot-actions { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-    .shot-act-btn {
-      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
-      border-radius: 9px; padding: 5px 10px; font-size: 11.2px; font-weight: 800; cursor: pointer;
-    }
-    .shot-act-btn.primary { border-color: rgba(79, 70, 229, 0.28); color: var(--accent); background: #FFFFFF; }
-    .shot-act-del {
-      border: 1px solid rgba(220, 38, 38, 0.25); background: #FEF2F2; color: #B91C1C;
-      border-radius: 9px; padding: 5px 9px; font-size: 11.2px; font-weight: 800; cursor: pointer;
-    }
-    .shot-stale-note {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px; padding: 8px 10px; border-radius: 11px;
-      background: #FFFBEB; border: 1px solid #FCD34D; color: #92400E;
-      font-size: 11.5px; font-weight: 700; line-height: 1.35;
-    }
-    .shot-stale-note.show { display: flex; }
-
-    /* UI SCREEN VAULT (SETUP + PICKER MODAL) */
-    .vault-drop {
-      border: 1.5px dashed rgba(79, 70, 229, 0.36);
-      background: linear-gradient(180deg, #F8FAFF 0%, #F1F5FF 100%);
-      border-radius: 15px; padding: 14px 12px; text-align: center; cursor: pointer;
-      transition: border-color var(--ease), background var(--ease), transform var(--ease);
-    }
-    .vault-drop.drag-over { border-color: var(--accent); background: #E0E7FF; transform: scale(1.01); }
-    .vault-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-top: 10px; flex-wrap: wrap;
-    }
-    .vault-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      margin-top: 11px; max-height: 310px; overflow-y: auto; padding-right: 2px;
-    }
-    .vault-item {
-      background: var(--matte); border: 1px solid var(--line-strong); border-radius: 12px;
-      padding: 5px; cursor: pointer; position: relative;
-      display: flex; flex-direction: column; gap: 5px; min-width: 0;
-      transition: border-color var(--ease), transform var(--ease);
-    }
-    .vault-item.tagged { border-color: rgba(5, 150, 105, 0.32); background: #F7FEF9; }
-    .vault-item.selected { border: 2px solid var(--accent); background: #EEF2FF; }
-    .vault-thumb {
-      width: 100%; aspect-ratio: 9/15; border-radius: 8px; overflow: hidden;
-      background: #E2E8F0; position: relative;
-    }
-    .vault-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .vault-del-x {
-      position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%;
-      border: none; background: rgba(15, 23, 42, 0.72); color: #FFFFFF;
-      font-size: 13px; line-height: 1; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; z-index: 3;
-    }
-    .vault-cat-tag {
-      position: absolute; left: 4px; bottom: 4px; padding: 2px 5px; border-radius: 6px;
-      background: rgba(15, 23, 42, 0.78); color: #FFFFFF; font-size: 8.5px;
-      font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;
-    }
-    .vault-dot {
-      position: absolute; top: 5px; left: 5px; width: 9px; height: 9px; border-radius: 50%;
-      border: 1.5px solid #FFFFFF; background: #F59E0B; z-index: 2;
-    }
-    .vault-item.tagged .vault-dot { background: var(--green); }
-    .vault-lbl {
-      font-size: 10.5px; font-weight: 800; color: var(--ink); line-height: 1.25;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-      overflow: hidden; min-height: 26px; word-break: break-word;
-    }
-    .vault-filter-row {
-      display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-    }
-    .vault-chip {
-      border: 1px solid var(--line-strong); background: var(--matte); color: var(--muted);
-      border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 800;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    }
-    .vault-chip.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
-    .vault-tip-link {
-      margin-top: 9px; padding: 8px 10px; border-radius: 11px;
-      background: #F5F7FF; border: 1px solid rgba(79, 70, 229, 0.16);
-      font-size: 11.3px; color: #3730A3; font-weight: 700;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .shot-pill-vault { background: #ECFDF5; color: #047857; border: 1px solid rgba(5, 150, 105, 0.28); }
-
-    /* STUDIO VOICE ENGINE & RECORDER */
-    .voice-panel {
-      margin-top: 10px; padding: 10px; border-radius: 14px;
-      background: #F8FAFF; border: 1px solid rgba(79, 70, 229, 0.16);
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .voice-top-row {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; align-items: center;
+    /* STUDIO SINGLE-ROW VOICE BAR (CLEAN APPLE PRO LAYOUT) */
+    .voice-strip {
+      display: flex; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: nowrap;
     }
     .voice-select {
-      width: 100%; background: var(--surface); border: 1px solid var(--line-strong);
-      border-radius: 10px; padding: 8px 9px; font-size: 12px; font-weight: 700;
+      min-width: 0; flex: 1; background: var(--matte); border: 1px solid var(--line-strong);
+      border-radius: 11px; padding: 8px 8px; font-size: 11.8px; font-weight: 700;
       color: var(--ink); outline: none;
     }
-    .voice-btn-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    .voice-ai-btn {
+      border: none; border-radius: 11px; padding: 8px 11px;
+      background: var(--cta-bg); color: var(--cta-ink);
+      font-size: 11.8px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .voice-rec-btn {
-      border: 1px solid rgba(220, 38, 38, 0.28); background: #FFFFFF; color: #B91C1C;
-      border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    .voice-icon-btn {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative;
     }
-    .voice-rec-btn.recording {
-      background: #DC2626; color: #FFFFFF; border-color: #DC2626;
+    .voice-icon-btn.mic { border-color: rgba(248, 113, 113, 0.34); color: var(--red); background: var(--red-soft); }
+    .voice-icon-btn.mic.recording {
+      background: #DC2626; color: #FFFFFF; border-color: #DC2626; width: auto; padding: 0 10px; gap: 5px;
+      font-size: 11px; font-weight: 800;
       animation: pulseRec 1.1s infinite ease-in-out;
     }
     @keyframes pulseRec {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.42); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
       50% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
-    }
-    .voice-rec-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0;
     }
     .voice-preview-bar {
       display: none; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 10px; border-radius: 11px;
-      background: #ECFDF5; border: 1px solid rgba(5, 150, 105, 0.28);
+      margin-top: 9px; padding: 7px 10px; border-radius: 11px;
+      background: var(--green-soft); border: 1px solid rgba(52, 211, 153, 0.28);
     }
     .voice-preview-bar.show { display: flex; }
     .voice-play-btn {
-      width: 30px; height: 30px; border-radius: 50%; border: none;
-      background: var(--green); color: #FFFFFF; font-size: 12px; font-weight: 900;
+      width: 28px; height: 28px; border-radius: 50%; border: none;
+      background: var(--green); color: #052E16; font-size: 11px; font-weight: 900;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0;
     }
     .voice-meta { min-width: 0; flex: 1; }
-    .voice-meta-title {
-      font-size: 11.8px; font-weight: 800; color: #065F46;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .voice-meta-title { font-size: 11.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .voice-meta-sub { font-size: 10.2px; color: var(--green); font-weight: 600; }
+
+    /* STUDIO 3-CARD HORIZONTAL STORYBOARD STRIP (ZERO BHASAD, TAP FOR INSPECTOR) */
+    .shots-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .shot-card {
+      background: var(--matte); border: 1px solid var(--line); border-radius: 14px;
+      padding: 8px; cursor: pointer; position: relative;
+      display: flex; flex-direction: column; gap: 6px; min-width: 0;
+      transition: border-color var(--ease), transform var(--ease);
     }
-    .voice-meta-sub { font-size: 10.5px; color: #047857; font-weight: 600; }
-    .shot-pill-clip { background: #EDE9FE; color: #6D28D9; border: 1px solid rgba(109, 40, 217, 0.25); }
+    .shot-card.filled { border-color: rgba(52, 211, 153, 0.36); }
+    .shot-card.stale { border-color: rgba(251, 191, 36, 0.55); }
+    .shot-card.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+    .shot-card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    }
+    .shot-num { font-size: 10px; font-weight: 800; color: var(--muted); }
+    .shot-mini-pill {
+      font-size: 8.8px; font-weight: 800; padding: 2px 5px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .shot-mini-pill.vault { background: var(--green-soft); color: var(--green); }
+    .shot-mini-pill.clip { background: var(--accent-soft); color: var(--accent); }
+    .shot-mini-pill.warn { background: var(--amber-soft); color: var(--amber); }
+    .shot-mini-pill.sug { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+    .shot-box {
+      width: 100%; aspect-ratio: 9/14; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--line-strong);
+      overflow: hidden; position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--muted); gap: 2px;
+    }
+    .shot-card.filled .shot-box { border-style: solid; border-color: var(--line); }
+    .shot-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .shot-clip-badge {
       position: absolute; bottom: 4px; left: 4px; right: 4px; text-align: center;
-      background: rgba(15, 23, 42, 0.82); color: #FFFFFF; font-size: 8.5px;
+      background: rgba(9, 10, 15, 0.84); color: #FFFFFF; font-size: 8.5px;
       font-weight: 900; padding: 2px 4px; border-radius: 5px; letter-spacing: 0.4px;
     }
+    .shot-name {
+      font-size: 10.8px; font-weight: 700; color: var(--ink-2); line-height: 1.25;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; min-height: 27px; word-break: break-word;
+    }
 
-    /* 3-TIER STUDIO POWER MODE (SAVER / CREATOR / ICONIC) */
-    .power-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
-      background: #E2E8F0; border-radius: 14px; padding: 4px;
-      margin-bottom: 12px;
+    .shot-stale-note {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding: 8px 10px; border-radius: 11px;
+      background: var(--amber-soft); border: 1px solid rgba(251, 191, 36, 0.35); color: var(--amber);
+      font-size: 11.2px; font-weight: 700; line-height: 1.35;
     }
-    .power-btn {
-      border: none; background: transparent; border-radius: 10px;
-      padding: 8px 6px; font-size: 12px; font-weight: 800; color: var(--muted);
-      cursor: pointer; transition: all var(--ease);
-      display: flex; flex-direction: column; align-items: center; gap: 1px;
+    .shot-stale-note.show { display: flex; }
+
+    .shot-act-btn {
+      border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.06); color: var(--ink);
+      border-radius: 9px; padding: 5px 10px; font-size: 11.2px; font-weight: 800; cursor: pointer;
     }
-    .power-btn small { font-size: 9.5px; font-weight: 700; opacity: 0.78; }
-    .power-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(15,23,42,0.10); }
-    .power-btn.active[data-pmode="saver"] { color: #047857; }
-    .power-btn.active[data-pmode="creator"] { color: var(--accent); }
-    .power-btn.active[data-pmode="iconic"] {
-      background: linear-gradient(135deg, #1E1B4B 0%, #4F46E5 55%, #E11D48 100%);
-      color: #FFFFFF; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.34);
+    .shot-act-btn.primary { border-color: rgba(165, 180, 252, 0.34); color: var(--accent); background: var(--accent-soft); }
+    .shot-act-del {
+      border: 1px solid rgba(248, 113, 113, 0.32); background: var(--red-soft); color: var(--red);
+      border-radius: 9px; padding: 5px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-    .power-btn.active[data-pmode="iconic"] small { opacity: 0.92; color: #FDE68A; }
-    .power-hint-row {
+    .vault-tip-link {
+      margin-top: 10px; padding: 8px 10px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+      font-size: 11.2px; color: var(--ink-2); font-weight: 600;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin: -6px 0 12px; padding: 7px 11px; border-radius: 11px;
-      background: var(--surface); border: 1px solid var(--line);
-      font-size: 11.2px; color: var(--muted); font-weight: 700;
     }
-    .power-hint-row.iconic {
-      background: linear-gradient(90deg, #EEF2FF 0%, #FFF1F2 100%);
-      border-color: rgba(79, 70, 229, 0.28); color: #312E81;
-    }
-    .model-fetch-row {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin-top: 6px;
-    }
-    .tool-link-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
-    }
-    .tool-link-card {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; padding: 10px 6px; border-radius: 12px; text-decoration: none;
-      background: var(--matte); border: 1px solid var(--line-strong); color: var(--ink);
-      font-size: 12px; font-weight: 800; text-align: center;
-    }
-    .tool-link-card small { font-size: 9.8px; color: var(--muted); font-weight: 700; }
-    .iconic-err-box {
-      padding: 11px 12px; border-radius: 12px; background: #FEF2F2;
-      border: 1px solid #FECACA; color: #991B1B; font-size: 12px;
-      font-weight: 700; line-height: 1.45; margin-bottom: 12px; word-break: break-word;
-    }
-
-
-    @media (min-width: 960px) {
-      .vault-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
 
     /* DETAILS / ACCORDION */
     details summary {
       cursor: pointer; list-style: none;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 13px; font-weight: 700; color: var(--ink);
+      font-size: 12.2px; font-weight: 700; color: var(--muted);
     }
     details summary::-webkit-details-marker { display: none; }
     .drawer-body {
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
-      font-size: 12.5px; color: var(--muted); line-height: 1.5;
+      margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line);
+      font-size: 12px; color: var(--muted); line-height: 1.5;
     }
     .hub-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .hub-block:first-child { margin-top: 0; padding-top: 0; border-top: none; }
     .hub-lbl { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
     .haptic-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .haptic-btn {
       border: 1px solid var(--line-strong); background: var(--matte); border-radius: 10px;
-      padding: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 8px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
     }
-    .haptic-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .haptic-btn.active { background: var(--cta-bg); color: var(--cta-ink); border-color: transparent; }
 
-    /* ERROR BANNER (NEVER HIDE REAL GEMINI ERRORS) */
+    /* ERROR BANNER */
     .err-banner {
       display: none; margin-bottom: 12px; padding: 11px 13px; border-radius: 13px;
-      background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B;
+      background: var(--red-soft); border: 1px solid rgba(248, 113, 113, 0.35); color: #FECACA;
       font-size: 12px; font-weight: 700; line-height: 1.4;
     }
     .err-banner.show { display: block; }
@@ -492,25 +641,25 @@
     /* PREVIEW */
     .stage {
       width: min(62vw, 232px); aspect-ratio: 9/16; margin: 0 auto 14px;
-      border-radius: 22px; padding: 5px; background: var(--surface);
-      border: 1px solid var(--line); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+      border-radius: 22px; padding: 4px; background: var(--surface);
+      border: 1px solid var(--line-strong); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
     }
     .stage video, .stage-empty {
-      width: 100%; height: 100%; border-radius: 17px; object-fit: cover; display: block;
+      width: 100%; height: 100%; border-radius: 18px; object-fit: cover; display: block;
     }
     .stage-empty {
-      background: linear-gradient(155deg, #1E1B4B 0%, #3730A3 55%, #9D174D 100%); color: #FFFFFF;
+      background: linear-gradient(155deg, #121426 0%, #1E1B4B 58%, #3B1230 100%); color: #FFFFFF;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 18px; gap: 8px;
     }
     .plat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .plat-btn {
       border: 1px solid var(--line-strong); background: var(--matte); border-radius: 12px;
-      padding: 9px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+      padding: 9px 8px; font-size: 12px; font-weight: 800; color: var(--muted); cursor: pointer;
       display: flex; align-items: center; justify-content: space-between; gap: 4px;
     }
-    .plat-btn.on { background: var(--green-soft); border-color: rgba(5,150,105,0.35); color: #065F46; }
-    .dot-ind { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; flex-shrink: 0; }
+    .plat-btn.on { background: var(--green-soft); border-color: rgba(52, 211, 153, 0.35); color: var(--green); }
+    .dot-ind { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); flex-shrink: 0; }
     .plat-btn.on .dot-ind { background: var(--green); }
 
     /* SAVED */
@@ -521,119 +670,156 @@
     .pref-item:last-child { border-bottom: none; padding-bottom: 0; }
 
     /* PROGRESS */
-    .prog-box { display: none; margin-top: 12px; }
+    .prog-box { display: none; margin-top: 10px; }
     .prog-box.show { display: block; }
-    .prog-bar { width: 100%; height: 7px; border-radius: 99px; background: #CBD5E1; overflow: hidden; }
-    .prog-fill { height: 100%; width: 0%; background: var(--brand-grad); transition: width 150ms linear; }
+    .prog-bar { width: 100%; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--cta-bg); transition: width 150ms linear; }
 
-    /* APPLE MATTE FLOATING PILL DOCK */
+    /* FLOATING DARK FROSTED-GLASS PILL DOCK */
     .dock-wrap {
       position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-      z-index: 60; padding: 0 14px; pointer-events: none;
+      z-index: 60; padding: 0 16px; pointer-events: none;
       display: none; justify-content: center;
     }
     .dock-wrap.show { display: flex; }
     .dock {
-      pointer-events: auto; width: 100%; max-width: 500px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      border-radius: 22px; padding: 5px;
+      pointer-events: auto; width: 100%; max-width: 460px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line-strong);
+      border-radius: 26px; padding: 5px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
       box-shadow: var(--shadow-dock);
     }
     .dock-btn {
-      border: none; background: transparent; border-radius: 17px;
-      padding: 10px 4px; display: flex; align-items: center; justify-content: center; gap: 5px;
-      cursor: pointer; color: var(--muted); font-size: 12.5px; font-weight: 700;
+      border: none; background: transparent; border-radius: 20px;
+      padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      cursor: pointer; color: var(--muted); font-size: 10.5px; font-weight: 700;
       transition: all var(--ease); min-width: 0;
     }
-    .dock-btn svg { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; }
+    .dock-btn svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; }
     .dock-btn.active {
-      background: var(--brand-grad); color: #FFFFFF; font-weight: 800;
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.34);
+      background: var(--dock-active-bg); color: var(--dock-active-ink); font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
-    /* MODAL */
+    /* MODALS & BOTTOM SHEETS (DARK OBSIDIAN GLASS) */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 120; background: rgba(15,23,42,0.45);
+      position: fixed; inset: 0; z-index: 120; background: rgba(3, 4, 10, 0.68);
       display: none; align-items: flex-end; justify-content: center;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%; max-width: 540px; max-height: 78vh; background: var(--surface);
-      border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden;
+      width: 100%; max-width: 540px; max-height: 84vh;
+      background: #13151E; border: 1px solid var(--line-strong); border-bottom: none;
+      border-radius: 24px 24px 0 0; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.62);
     }
+    body[data-ui-theme="aurora"] .modal { background: #141026; }
     .modal-hd {
       padding: 15px 16px; border-bottom: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .modal-hd h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .modal-hd h3 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); }
     .modal-list { overflow-y: auto; padding: 10px 14px 18px; display: flex; flex-direction: column; gap: 6px; }
     .modal-opt {
       width: 100%; text-align: left; padding: 11px 13px; border-radius: 12px;
       border: 1px solid var(--line); background: var(--matte); font-size: 13.5px; font-weight: 700;
-      cursor: pointer; display: flex; justify-content: space-between;
+      color: var(--ink); cursor: pointer; display: flex; justify-content: space-between;
+    }
+
+    .engine-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 10px 14px 0;
+    }
+    .engine-tab-btn {
+      border: 1px solid var(--line); background: var(--matte); color: var(--muted);
+      border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .engine-tab-btn.active { background: var(--cta-bg); color: var(--cta-ink); border-color: transparent; }
+
+    .power-opt-card {
+      border: 1px solid var(--line-strong); background: var(--matte); border-radius: 14px;
+      padding: 12px 13px; cursor: pointer; text-align: left; width: 100%;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .power-opt-card.active {
+      border-color: var(--accent); background: var(--accent-soft);
+    }
+    .power-opt-card[data-pmode="iconic"].active {
+      border-color: rgba(244, 114, 182, 0.55);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.24) 0%, rgba(236, 72, 153, 0.22) 100%);
+    }
+
+    .vault-filter-row {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .vault-chip {
+      border: 1px solid var(--line-strong); background: var(--matte); color: var(--muted);
+      border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .vault-chip.active { background: var(--cta-bg); color: var(--cta-ink); border-color: transparent; }
+    .vault-modal-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .vault-modal-grid .vault-item { width: 100%; }
+
+    .model-fetch-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin-top: 6px; }
+    .tool-link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .tool-link-card {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 10px 6px; border-radius: 12px; text-decoration: none;
+      background: var(--matte); border: 1px solid var(--line-strong); color: var(--ink);
+      font-size: 12px; font-weight: 800; text-align: center;
+    }
+    .tool-link-card small { font-size: 9.8px; color: var(--muted); font-weight: 700; }
+    .iconic-err-box {
+      padding: 11px 12px; border-radius: 12px; background: var(--red-soft);
+      border: 1px solid rgba(248, 113, 113, 0.35); color: #FECACA; font-size: 12px;
+      font-weight: 700; line-height: 1.45; margin-bottom: 12px; word-break: break-word;
+    }
+    .shot-quote {
+      padding: 8px 10px; border-radius: 10px;
+      background: var(--matte); border-left: 2.5px solid var(--accent);
+      font-size: 12px; color: var(--ink-2); line-height: 1.4;
     }
 
     .toast {
-      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%) translateY(10px);
-      background: #0F172A; color: #FFFFFF; font-size: 12.5px; font-weight: 700;
-      padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%) translateY(10px);
+      background: #F8FAFC; color: #090A0F; font-size: 12.2px; font-weight: 800;
+      padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
       transition: all 150ms ease; z-index: 160; max-width: 90vw; text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  
-    /* USE ON PC CARD (MOBILE) */
-    .pc-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      border: 1.5px solid rgba(79, 70, 229, 0.22);
-      background: linear-gradient(135deg, #FFFFFF 0%, #F7F8FF 100%);
-    }
-    .pc-card-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .pc-ico {
-      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-      background: var(--accent-soft); color: var(--accent);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pc-link-btn {
-      flex-shrink: 0; width: auto; padding: 9px 14px; font-size: 12.5px; border-radius: 12px;
-      background: var(--brand-grad); color: #FFFFFF; border: none; font-weight: 800; cursor: pointer;
-      box-shadow: 0 5px 14px rgba(79, 70, 229, 0.26); white-space: nowrap;
-    }
 
-    /* DESKTOP SIDEBAR & LIVE PREVIEW PANEL (HIDDEN ON MOBILE) */
+    /* DESKTOP SIDEBAR & LIVE PREVIEW PANEL */
     .pc-sidebar { display: none; }
     .pc-studio-right { display: none; }
     .pc-only-card { display: none; }
 
-    /* =========================================================================
-       PC / DESKTOP WIDESCREEN STUDIO MODE (>= 960px)
-       ========================================================================= */
     @media (min-width: 960px) {
-      body {
-        padding-bottom: 24px;
-        background: #EEF2F7;
-      }
-      body.app-ready {
-        padding-left: 248px;
-      }
+      body { padding-bottom: 24px; }
+      body.app-ready { padding-left: 248px; }
       .dock-wrap, .dock-wrap.show { display: none !important; }
-      .mobile-only-pc-card { display: none !important; }
+      .mobile-only-pc-btn { display: none !important; }
       .pc-only-card { display: block !important; }
 
       .pc-sidebar {
         display: none;
         position: fixed; top: 0; left: 0; bottom: 0; width: 248px; z-index: 70;
-        background: #FFFFFF; border-right: 1px solid var(--line);
+        background: rgba(14, 16, 23, 0.92); backdrop-filter: blur(16px);
+        border-right: 1px solid var(--line);
         padding: 20px 14px; flex-direction: column; justify-content: space-between;
-        box-shadow: 2px 0 18px rgba(15, 23, 42, 0.04);
       }
+      body[data-ui-theme="aurora"] .pc-sidebar { background: rgba(15, 11, 28, 0.90); }
       body.app-ready .pc-sidebar { display: flex; }
 
       .pc-side-brand {
-        display: flex; align-items: center; gap: 11px; padding: 4px 8px 20px;
+        display: flex; align-items: center; gap: 11px; padding: 4px 8px 18px;
         border-bottom: 1px solid var(--line); margin-bottom: 14px;
       }
       .pc-side-nav { display: flex; flex-direction: column; gap: 5px; }
@@ -644,80 +830,71 @@
         transition: all var(--ease); text-align: left;
       }
       .pc-nav-btn svg { width: 18px; height: 18px; stroke: currentColor; flex-shrink: 0; }
-      .pc-nav-btn:hover { background: var(--matte); color: var(--ink); }
-      .pc-nav-btn.active {
-        background: var(--brand-grad); color: #FFFFFF; font-weight: 800;
-        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
-      }
+      .pc-nav-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--ink); }
+      .pc-nav-btn.active { background: var(--dock-active-bg); color: #FFFFFF; font-weight: 800; }
       .pc-side-foot {
         padding: 12px; border-radius: 14px; background: var(--matte); border: 1px solid var(--line);
       }
-      .pc-status-line {
-        display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: #065F46;
-      }
-      .pc-green-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+      .pc-status-line { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: var(--green); }
+      .pc-green-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 
-      .screen {
-        max-width: 1180px; padding: 26px 32px;
-      }
-      #screen-welcome { max-width: 520px; margin-top: 28px; }
+      .screen { max-width: 1180px; padding: 26px 32px; }
+      #screen-welcome { max-width: 500px; margin-top: 22px; }
       .screen .hdr .brand .logo-mark { display: none; }
-
-      /* PC SETUP: 2-COLUMN GRID */
-      .pc-setup-grid {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start;
-      }
-
-      /* PC STUDIO: MAIN WORKSPACE + DEDICATED LIVE 9:16 PREVIEW COLUMN */
-      .pc-studio-grid {
-        display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start;
-      }
-      .pc-studio-right {
-        display: block; position: sticky; top: 24px;
-      }
+      .pc-setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+      .pc-studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start; }
+      .pc-studio-right { display: block; position: sticky; top: 24px; }
       .pc-live-stage {
         width: 220px; aspect-ratio: 9/16; margin: 0 auto 14px;
-        border-radius: 20px; padding: 5px; background: var(--surface);
-        border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+        border-radius: 20px; padding: 4px; background: var(--matte);
+        border: 1px solid var(--line-strong); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
       }
       .pc-live-stage video, .pc-live-stage .stage-empty {
-        width: 100%; height: 100%; border-radius: 15px; object-fit: cover; display: block;
+        width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block;
       }
-      .dropzone.drag-over, .shot-card.drag-over {
-        border-color: var(--accent) !important; background: #EEF2FF !important; transform: scale(1.01);
-      }
+      .vault-modal-grid { grid-template-columns: repeat(4, 1fr); }
     }
-
   </style>
 </head>
-<body>
-  <!-- PC / DESKTOP SIDEBAR (AUTO-SHOWN ON >= 960px SCREENS) -->
+<body data-ui-theme="obsidian">
+  <!-- GPU-ONLY RED-CARPET AMBIENT BACKDROP (ZERO JS, 60FPS, ZERO DISTRACTION) -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="amb-orb amb-orb-1"></div>
+    <div class="amb-orb amb-orb-2"></div>
+    <div class="amb-orb amb-orb-3"></div>
+    <div class="star-dot star-1"></div>
+    <div class="star-dot star-2"></div>
+    <div class="star-dot star-3"></div>
+    <div class="star-dot star-4"></div>
+  </div>
+
+  <!-- PC / DESKTOP SIDEBAR -->
   <aside class="pc-sidebar" id="pcSidebar">
     <div>
       <div class="pc-side-brand">
         <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
         </div>
         <div>
-          <div style="font-size:16px;font-weight:900;letter-spacing:-0.3px">AppReel AI</div>
-          <div style="font-size:11px;color:var(--muted);font-weight:600">Creator Studio v2.4</div>
+          <div style="font-size:15.5px;font-weight:900;letter-spacing:-0.3px">AppReel AI</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:600">Director Studio v2.5</div>
         </div>
       </div>
       <nav class="pc-side-nav">
         <button type="button" class="pc-nav-btn active" data-tab="setup">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Setup</span>
         </button>
         <button type="button" class="pc-nav-btn" data-tab="today">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20"/><path d="M8 4l2 4"/><path d="M14 4l2 4"/></svg>
           <span>Studio</span>
         </button>
         <button type="button" class="pc-nav-btn" data-tab="preview">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
           <span>Preview</span>
         </button>
         <button type="button" class="pc-nav-btn" data-tab="saved">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           <span>Saved Local</span>
         </button>
       </nav>
@@ -725,30 +902,35 @@
     <div class="pc-side-foot">
       <div class="pc-status-line"><span class="pc-green-dot"></span><span>Local PC Storage</span></div>
       <div style="font-size:11px;color:var(--muted);margin-top:4px;font-weight:600">Zero cloud sync &bull; 100% private</div>
-      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
-        <span class="badge badge-neutral" style="font-size:10px;padding:3px 8px">v2.4 Signed</span>
+      <div style="margin-top:9px;display:flex;gap:6px">
+        <button type="button" class="shot-act-btn tap" data-toggle-theme style="flex:1;font-size:11px">Switch Theme</button>
       </div>
     </div>
   </aside>
 
-
-  <!-- SCREEN 0: WELCOME (SET REGION & DEFAULT REEL LANGUAGE ONCE) -->
+  <!-- SCREEN 0: WELCOME -->
   <section id="screen-welcome" class="screen active">
-    <div class="hero-box">
-      <div class="logo-mark" style="width:52px;height:52px;border-radius:15px;margin:0 auto;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25)"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+    <div class="welcome-hero">
+      <div class="welcome-orb-wrap">
+        <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+        </div>
       </div>
       <h1>AppReel AI</h1>
-      <p>APK-to-Reel Creative Studio</p>
+      <p>APK-to-Reel Director Studio</p>
+      <div class="theme-pills" role="group" aria-label="Studio Theme">
+        <button type="button" class="theme-pill-btn active" data-set-theme="obsidian" data-haptic="pill">Obsidian Pro</button>
+        <button type="button" class="theme-pill-btn" data-set-theme="aurora" data-haptic="pill">Aurora</button>
+      </div>
     </div>
 
     <div class="card">
       <div class="card-hd"><span class="label-caps">Region</span></div>
       <div class="region-grid">
-        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnContinent"><span><small>Continent</small><strong id="wValContinent">Asia</strong></span><span>&#9662;</span></button>
-        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnCountry"><span><small>Country</small><strong id="wValCountry">India</strong></span><span>&#9662;</span></button>
-        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnState"><span><small>State</small><strong id="wValState">Bihar</strong></span><span>&#9662;</span></button>
-        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnDistrict"><span><small>District</small><strong id="wValDistrict">Patna</strong></span><span>&#9662;</span></button>
+        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnContinent"><span><small>Continent</small><strong id="wValContinent">Asia</strong></span><span style="color:var(--muted)">&#9662;</span></button>
+        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnCountry"><span><small>Country</small><strong id="wValCountry">India</strong></span><span style="color:var(--muted)">&#9662;</span></button>
+        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnState"><span><small>State</small><strong id="wValState">Bihar</strong></span><span style="color:var(--muted)">&#9662;</span></button>
+        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnDistrict"><span><small>District</small><strong id="wValDistrict">Patna</strong></span><span style="color:var(--muted)">&#9662;</span></button>
       </div>
     </div>
 
@@ -761,434 +943,363 @@
     <button id="welcomeContinueBtn" type="button" class="btn btn-primary tap" data-haptic="click">Continue</button>
   </section>
 
-  <!-- TAB 1: SETUP (CLEAN 3-CARD LAYOUT) -->
+  <!-- TAB 1: SETUP (ULTRA-CLEAN 3-CARD BENTO — ZERO BHASAD) -->
   <section id="screen-setup" class="screen">
     <div class="hdr">
       <div class="brand">
         <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
         </div>
         <h1 class="brand-name">AppReel AI</h1>
+        <span class="ver-chip">v2.5</span>
       </div>
-      <span id="apkStatusPill" class="badge badge-neutral">No APK</span>
+      <div class="hdr-actions">
+        <button type="button" class="btn-icon tap" data-toggle-theme data-haptic="pill" title="Switch Theme (Obsidian / Aurora)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+        </button>
+        <button id="openPcLinkBtn" type="button" class="btn-icon mobile-only-pc-btn tap" data-haptic="click" title="Open on PC / Desktop">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </button>
+        <span id="apkStatusPill" class="badge badge-neutral">No APK</span>
+      </div>
     </div>
 
     <div class="pc-setup-grid">
       <div>
-    <!-- CARD 1: APK SCANNER -->
-    <div class="card">
-      <div id="apkDropEmpty" class="dropzone tap" data-haptic="click">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3730A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <h3>Upload .APK File</h3>
-        <div class="sub">Auto-reads app name, icon, screens &amp; core features</div>
-        <input id="browserApkInput" type="file" accept=".apk,application/vnd.android.package-archive" style="display:none" />
-      </div>
+        <!-- CARD 1: UNIFIED APP & UI VAULT BENTO -->
+        <div class="card">
+          <div class="card-hd">
+            <span class="label-caps">App &amp; UI Vault</span>
+            <span id="vaultCountPill" class="badge badge-neutral">0 Screens</span>
+          </div>
 
-      <div id="apkScanDone" style="display:none">
-        <div class="apk-row">
-          <div class="apk-meta">
-            <img id="scannedAppIcon" src="" alt="" style="display:none" />
-            <div style="min-width:0">
-              <div class="apk-name" id="scannedAppName">App</div>
-              <div class="sub" id="scannedApkSub">Scanned</div>
+          <div id="apkDropEmpty" class="dropzone tap" data-haptic="click">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <h3>Upload .APK File</h3>
+            <div class="sub">Auto-reads app name, icon, tabs &amp; core features</div>
+            <input id="browserApkInput" type="file" accept=".apk,application/vnd.android.package-archive" style="display:none" />
+          </div>
+
+          <div id="apkScanDone" style="display:none">
+            <div class="apk-row">
+              <div class="apk-meta">
+                <img id="scannedAppIcon" src="" alt="" style="display:none" />
+                <div style="min-width:0">
+                  <div class="apk-name" id="scannedAppName">App</div>
+                  <div class="sub" id="scannedApkSub">Scanned</div>
+                </div>
+              </div>
+              <button id="reuploadApkBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto">Change</button>
             </div>
+            <details style="margin-top:10px">
+              <summary><span>Extracted App Signals</span><span>&#9662;</span></summary>
+              <div id="apkExtractPreview" class="drawer-body" style="white-space:pre-wrap;font-size:11.2px"></div>
+            </details>
           </div>
-          <button id="reuploadApkBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto">Change</button>
-        </div>
-        <details style="margin-top:12px">
-          <summary><span style="color:var(--muted);font-size:12px">Extracted App Signals</span><span>&#9662;</span></summary>
-          <div id="apkExtractPreview" class="drawer-body" style="white-space:pre-wrap;font-size:11.5px"></div>
-        </details>
-      </div>
-    </div>
 
-    <!-- CARD 1B: ONE-TIME UI SCREEN VAULT (AI AUTO-TAGGED) -->
-    <div class="card">
-      <div class="card-hd">
-        <div>
-          <h2 class="h2">UI Screen Vault</h2>
-          <div class="sub" style="font-size:11.5px">Upload all tabs, popups &amp; banners once — AI auto-picks daily</div>
-        </div>
-        <span id="vaultCountPill" class="badge badge-neutral">0 Screens</span>
-      </div>
+          <div class="bento-divider"></div>
 
-      <div id="vaultDropZone" class="vault-drop tap" data-haptic="click">
-        <div style="font-size:13.5px;font-weight:800;color:var(--accent)">+ Upload All App Screens</div>
-        <div class="sub" style="font-size:11.3px;margin-top:2px">Select multiple screenshots at once (Home, every tab, popups, banners)</div>
-        <input id="vaultFilesInput" type="file" accept="image/*" multiple style="display:none" />
-      </div>
+          <!-- Horizontal UI Screen Vault Strip -->
+          <div class="vault-strip-wrap">
+            <div id="vaultDropZone" class="vault-add-tile tap" data-haptic="click">
+              <span style="font-size:20px;line-height:1;color:var(--accent)">+</span>
+              <span>Add<br/>Screens</span>
+              <input id="vaultFilesInput" type="file" accept="image/*" multiple style="display:none" />
+            </div>
+            <div id="vaultGrid" class="vault-strip-items" style="display:none"></div>
+          </div>
 
-      <div id="vaultTagProgWrap" class="prog-box" style="margin-top:10px">
-        <div class="prog-bar"><div id="vaultTagProgFill" class="prog-fill"></div></div>
-        <div id="vaultTagProgText" class="sub" style="text-align:center;margin-top:5px;font-size:11.5px;font-weight:700">Analyzing screens...</div>
-      </div>
+          <div id="vaultTagProgWrap" class="prog-box">
+            <div class="prog-bar"><div id="vaultTagProgFill" class="prog-fill"></div></div>
+            <div id="vaultTagProgText" class="sub" style="text-align:center;margin-top:5px;font-size:11.2px;font-weight:700">Analyzing screens...</div>
+          </div>
 
-      <div id="vaultControlsBar" class="vault-bar" style="display:none">
-        <button id="vaultAutoTagBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="click" style="width:auto;flex:1">Auto-Tag with AI</button>
-        <button id="vaultClearBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="warn" style="width:auto;color:#B91C1C">Clear</button>
-      </div>
-
-      <div id="vaultGrid" class="vault-grid" style="display:none"></div>
-    </div>
-
-    <!-- CARD 2: OPTIONAL FOUNDER VISION -->
-    <div class="card">
-      <div class="card-hd">
-        <h2 class="h2">Brand Tone &amp; Vision</h2>
-        <span class="badge badge-neutral">Optional</span>
-      </div>
-      <div class="mind-wrap">
-        <textarea id="mindSyncInput" class="field" rows="2" placeholder="e.g. Fast, trustworthy, built for Indian shopkeepers..." style="padding-right:46px"></textarea>
-        <button id="micVisionBtn" type="button" class="mic-inline tap" data-haptic="click" title="Voice">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-        </button>
-      </div>
-    </div>
-
-
-    <!-- USE ON PC / DESKTOP CARD (MOBILE) -->
-    <div class="card pc-card mobile-only-pc-card">
-      <div class="pc-card-left">
-        <div class="pc-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <div style="min-width:0">
-          <div style="font-size:14.5px;font-weight:800;letter-spacing:-0.2px">Use on PC / Desktop</div>
-          <div class="sub" style="font-size:11.5px">Open full studio in your computer browser</div>
+          <div id="vaultControlsBar" class="vault-bar" style="display:none">
+            <button id="vaultAutoTagBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="click" style="flex:1">Auto-Tag with AI</button>
+            <button id="vaultClearBtn" type="button" class="shot-act-del tap" data-haptic="warn">Clear</button>
+          </div>
         </div>
       </div>
-      <button id="openPcLinkBtn" type="button" class="pc-link-btn tap" data-haptic="click">Get PC Link</button>
-    </div>
-      </div>
+
       <div>
-    <!-- CARD 3: AI & BACKEND HUB (COLLAPSED BY DEFAULT) -->
-    <div class="card">
-      <details id="aiHubDetails">
-        <summary>
-          <span style="font-size:14.5px;font-weight:800">AI Engine &amp; Backend</span>
-          <span id="hubStatusPill" class="badge badge-neutral">Setup &#9662;</span>
-        </summary>
+        <!-- CARD 2: STUDIO ENGINE (3 CLEAN SUMMARY ROWS — TAP TO CONFIGURE) -->
+        <div class="card">
+          <div class="card-hd">
+            <span class="label-caps">Studio Engine</span>
+            <span id="hubStatusPill" class="badge badge-neutral">Setup &#9662;</span>
+          </div>
 
-        <div class="hub-block">
-          <label class="hub-lbl">1. Brain, Live Model Picker &amp; Reasoning</label>
-          <div class="row2" style="margin-bottom:6px">
-            <select id="hubBrainProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
-              <option value="gemini">Google Gemini</option>
-              <option value="openai">OpenAI GPT-4o</option>
-            </select>
-            <input id="hubBrainKey" class="field" style="padding:9px 10px;font-size:12.5px" type="password" placeholder="API Key" />
+          <div class="engine-row tap" data-open-engine="brain" data-haptic="pill">
+            <div class="engine-row-left">
+              <div class="engine-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg>
+              </div>
+              <div style="min-width:0">
+                <div class="engine-row-sub">AI Brain &amp; Live Models</div>
+                <div class="engine-row-val" id="sumBrainVal">Tap to add Gemini / OpenAI Key</div>
+              </div>
+            </div>
+            <span class="engine-chev">&#8250;</span>
           </div>
-          <div class="model-fetch-row">
-            <select id="hubBrainModel" class="select-pill" style="padding:8px 10px;font-size:12px">
-              <option value="auto">Auto Best Model (by Power Mode)</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro (Pro High Power)</option>
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Fast Studio)</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra Fast)</option>
-            </select>
-            <button id="fetchLiveModelsBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="click" style="width:auto;white-space:nowrap;padding:8px 10px;font-size:11.5px">Fetch Models</button>
-          </div>
-          <div class="row2" style="margin-top:6px;margin-bottom:6px">
-            <input id="hubCustomModel" class="field" style="padding:8px 10px;font-size:12px" type="text" placeholder="Custom Model ID (opt)" />
-            <select id="hubReasoningMode" class="select-pill" style="padding:8px 10px;font-size:12px">
-              <option value="auto">Reasoning: Auto</option>
-              <option value="fast">Reasoning: Fast</option>
-              <option value="high">Reasoning: High Pro</option>
-            </select>
-          </div>
-          <div id="liveModelsStatus" class="sub" style="font-size:10.8px">Tap Fetch Models to load all live Pro &amp; Flash models unlocked on your key.</div>
-        </div>
 
-        <div class="hub-block">
-          <label class="hub-lbl">2. Video Engine &amp; Multi-API Waterfall</label>
-          <div class="row2" style="margin-bottom:6px">
-            <select id="hubVideoProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
-              <option value="local">On-Device (Free)</option>
-              <option value="veo">Google Veo</option>
-              <option value="fal">fal.ai (Kling Pro / Std)</option>
-              <option value="runway">Runway (Gen-3 / Gen-4)</option>
-              <option value="huggingface">Hugging Face (Wan / LTX)</option>
-            </select>
-            <input id="hubVideoKey" class="field" style="padding:9px 10px;font-size:12.5px" type="password" placeholder="Primary Video Key" />
+          <div class="engine-row tap" data-open-engine="video" data-haptic="pill">
+            <div class="engine-row-left">
+              <div class="engine-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="22 7 17 12 22 17 22 7"/></svg>
+              </div>
+              <div style="min-width:0">
+                <div class="engine-row-sub">Video Engine &amp; Waterfall</div>
+                <div class="engine-row-val" id="sumVideoVal">On-Device (&#8377;0 Free)</div>
+              </div>
+            </div>
+            <span class="engine-chev">&#8250;</span>
           </div>
-          <div class="row2" style="margin-bottom:8px">
-            <select id="hubFallbackProvider" class="select-pill" style="padding:8px 10px;font-size:12px">
-              <option value="none">Backup Waterfall: None</option>
-              <option value="fal">Backup: fal.ai</option>
-              <option value="veo">Backup: Google Veo</option>
-              <option value="runway">Backup: Runway</option>
-              <option value="huggingface">Backup: Hugging Face</option>
-            </select>
-            <input id="hubFallbackKey" class="field" style="padding:8px 10px;font-size:12px" type="password" placeholder="Backup Key (opt)" />
-          </div>
-          <select id="hubVisualStyle" class="select-pill" style="padding:9px 10px;font-size:12.5px;margin-bottom:8px">
-            <option value="irl_synthetic">Photorealistic IRL Synthetic (Default)</option>
-            <option value="irl_hybrid">Hybrid: IRL + Real App UI</option>
-            <option value="product_3d">3D Commercial Showcase</option>
-            <option value="anime">Anime (Opt-in)</option>
-          </select>
-          <input id="hubRelayUrl" class="field" style="padding:9px 10px;font-size:12.5px" type="url" placeholder="Custom Relay URL (optional — built-in relay active)" />
-        </div>
 
-        <div class="hub-block">
-          <label class="hub-lbl">3. Voiceover Engine (Human-Like AI Voice)</label>
-          <div class="row2" style="margin-bottom:8px">
-            <select id="hubVoiceProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
-              <option value="gemini_tts">Gemini Expressive TTS</option>
-              <option value="sarvam">Sarvam AI (Indian Voice)</option>
-              <option value="manual">Manual Only (Mic / MP3)</option>
-            </select>
-            <select id="hubVoicePersona" class="select-pill" style="padding:9px 10px;font-size:12.5px">
-              <option value="Puck">Puck (Energetic Male)</option>
-              <option value="Charon">Charon (Deep Warm Male)</option>
-              <option value="Fenrir">Fenrir (Bold Punchy Male)</option>
-              <option value="Orus">Orus (Crisp Studio Male)</option>
-              <option value="Kore">Kore (Warm Natural Female)</option>
-              <option value="Aoede">Aoede (Friendly Female)</option>
-            </select>
-          </div>
-          <input id="hubVoiceKey" class="field" style="padding:9px 10px;font-size:12.5px;margin-bottom:6px;display:none" type="password" placeholder="Sarvam API Subscription Key" />
-          <label style="display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer">
-            <input id="hubVoiceAuto" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--accent)" />
-            <span>Auto-generate AI Voice when clicking Generate Reel</span>
-          </label>
-          <div class="sub" style="font-size:10.8px;margin-top:4px">Gemini TTS uses your existing Gemini API Key — expressive natural creator tone, never robotic.</div>
-        </div>
-
-        <div class="hub-block">
-          <label class="hub-lbl">4. Tactile Haptics</label>
-          <div class="haptic-bar" id="hapticSegBar">
-            <button type="button" class="haptic-btn" data-hlevel="off">Off</button>
-            <button type="button" class="haptic-btn" data-hlevel="soft">Soft</button>
-            <button type="button" class="haptic-btn active" data-hlevel="crisp">Crisp</button>
+          <div class="engine-row tap" data-open-engine="voice" data-haptic="pill">
+            <div class="engine-row-left">
+              <div class="engine-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/></svg>
+              </div>
+              <div style="min-width:0">
+                <div class="engine-row-sub">Voiceover &amp; Haptics</div>
+                <div class="engine-row-val" id="sumVoiceVal">Puck &bull; Expressive AI</div>
+              </div>
+            </div>
+            <span class="engine-chev">&#8250;</span>
           </div>
         </div>
 
-        <button id="saveHubBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="success" style="margin-top:12px">Save Settings</button>
-      </details>
-    </div>
-
-
-    <!-- LOCAL PC STORAGE CARD (DESKTOP ONLY) -->
-    <div class="card pc-only-card">
-      <div class="card-hd">
-        <h2 class="h2">Local PC Storage</h2>
-        <span class="badge badge-green">100% Local</span>
-      </div>
-      <div class="sub" style="margin-bottom:10px">Reels and settings stay directly in your PC browser storage — zero cloud sync or Google Drive needed.</div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--matte);border-radius:12px;border:1px solid var(--line)">
-        <div>
-          <div id="pcSetupSavedName" style="font-size:13px;font-weight:800">No reel saved yet</div>
-          <div id="pcSetupSavedMeta" class="sub" style="font-size:11.5px">Generate from Studio tab</div>
+        <!-- CARD 3: BRAND TONE (SINGLE COMPACT FIELD) -->
+        <div class="card">
+          <div class="card-hd">
+            <span class="label-caps">Brand Tone</span>
+            <span class="sub" style="font-size:11px">Optional</span>
+          </div>
+          <div class="mind-wrap">
+            <input id="mindSyncInput" class="field" type="text" placeholder="e.g. Fast, trustworthy, built for Indian shopkeepers..." style="padding-right:44px" />
+            <button id="micVisionBtn" type="button" class="mic-inline tap" data-haptic="click" title="Voice Input">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            </button>
+          </div>
         </div>
-        <button id="pcSetupDownloadBtn" type="button" class="btn btn-ghost btn-sm tap" style="width:auto">Download</button>
+
+        <!-- LOCAL PC STORAGE CARD (DESKTOP ONLY) -->
+        <div class="card pc-only-card">
+          <div class="card-hd">
+            <span class="label-caps">Local PC Storage</span>
+            <span class="badge badge-green">100% Local</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;background:var(--matte);border-radius:12px;border:1px solid var(--line)">
+            <div>
+              <div id="pcSetupSavedName" style="font-size:12.8px;font-weight:800">No reel saved yet</div>
+              <div id="pcSetupSavedMeta" class="sub" style="font-size:11px">Generate from Studio tab</div>
+            </div>
+            <button id="pcSetupDownloadBtn" type="button" class="btn btn-ghost btn-sm tap" style="width:auto">Download</button>
+          </div>
+        </div>
       </div>
     </div>
-      </div>
-    </div>
-    <button id="startStudioBtn" type="button" class="btn btn-primary tap" data-haptic="click">Open Daily Studio</button>
+
+    <button id="startStudioBtn" type="button" class="btn btn-primary tap" data-haptic="click">Open Studio &rarr;</button>
   </section>
 
-  <!-- TAB 2: TODAY (ULTRA-CLEAN, SMART AI AUDIO DETECTION, ZERO BHASAD) -->
+  <!-- TAB 2: STUDIO (CLEAN DIRECTOR WORKSPACE — ZERO CLUTTER) -->
   <section id="screen-today" class="screen">
     <div class="hdr">
       <div class="brand">
         <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
         </div>
         <h1 class="brand-name">Studio</h1>
       </div>
-      <button id="shuffleThemePill" type="button" class="badge badge-neutral tap" data-haptic="pill" style="cursor:pointer">Matte Slate</button>
-    </div>
-
-    <div class="pc-studio-grid">
-      <div>
-    <div class="seg">
-      <button id="btnModeDaily" type="button" class="seg-btn active" data-haptic="tab">Daily Episode</button>
-      <button id="btnModeRemix" type="button" class="seg-btn" data-haptic="tab">Viral Remix</button>
-    </div>
-
-    <!-- 3-TIER STUDIO POWER MODE (ZERO THROTTLE FOR PRO DEVS) -->
-    <div class="power-bar" id="studioPowerBar">
-      <button type="button" class="power-btn tap" data-pmode="saver" data-haptic="pill">
-        <span>Saver</span><small>&#8377;0 Free</small>
-      </button>
-      <button type="button" class="power-btn tap" data-pmode="creator" data-haptic="pill">
-        <span>Creator</span><small>Balanced</small>
-      </button>
-      <button type="button" class="power-btn tap" data-pmode="iconic" data-haptic="pill">
-        <span>Iconic</span><small>Full Pro</small>
-      </button>
-    </div>
-    <div id="powerHintRow" class="power-hint-row">
-      <span id="powerHintText">Saver Mode: &#8377;0 Free &bull; Vault Screens + 5s Hook + AI Voice</span>
-      <span id="powerModelBadge" class="badge badge-neutral" style="font-size:10px;padding:2px 7px">Auto</span>
-    </div>
-
-    <!-- VIRAL REMIX CARD (ONLY IN REMIX MODE) -->
-    <div id="viralRemixCard" class="card" style="display:none">
-      <div class="card-hd">
-        <h2 class="h2">Reference Reel</h2>
-        <span class="badge badge-green">100% Original Remix</span>
-      </div>
-      <div class="row2" style="margin-bottom:9px">
-        <label id="remixClipBtn" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="cursor:pointer">
-          <span id="remixClipTxt">Upload Clip</span>
-          <input id="remixClipInput" type="file" accept="video/*" style="display:none" />
-        </label>
-        <input id="remixLinkInput" class="field" style="padding:8px 10px;font-size:12.5px" type="url" placeholder="Paste YouTube / Reel URL" />
-      </div>
-      <button id="runViralRemixBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="click">Analyze &amp; Remix</button>
-    </div>
-
-    <!-- REAL API ERROR BANNER (NEVER FAKES SUCCESS!) -->
-    <div id="aiErrorBanner" class="err-banner"></div>
-
-    <!-- CLEAN EPISODE HEADER + CONTENT-ONLY LANGUAGE SELECTOR -->
-    <div class="ep-bar">
-      <h2 class="ep-title">Episode <span id="todayEpNum">01</span></h2>
-      <div class="ep-controls">
-        <select id="todayContentLang" class="lang-mini" data-haptic="pill" title="Reel Language (Script & Caption only)"></select>
-        <button id="regenEpisodeBtn" type="button" class="btn-icon tap" data-haptic="pill" title="Regenerate Idea">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      <div class="hdr-actions">
+        <button id="openPowerSheetBtn" type="button" class="power-chip tap" data-haptic="pill" title="Power Mode">
+          <span class="power-chip-dot"></span>
+          <span id="powerChipLabel">Saver</span>
+          <span style="opacity:0.65">&#9662;</span>
+        </button>
+        <select id="todayContentLang" class="lang-mini" data-haptic="pill" title="Reel Language"></select>
+        <button type="button" class="btn-icon tap" data-toggle-theme data-haptic="pill" title="Switch Theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- SMART CREATIVE BRIEF CARD (ADAPTS TO VISUAL-ONLY vs VOICEOVER!) -->
-    <div class="card">
-      <div class="card-hd">
-        <h2 class="h2" id="todayTopicTitle">Ready to Plan</h2>
-        <span id="audioModeBadge" class="badge badge-indigo">Auto</span>
-      </div>
-
-      <!-- Visual-Only Notice (shown when AI detects no voiceover is needed, like miniature ads!) -->
-      <div id="visualOnlyBox" style="display:none;background:var(--matte);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:10px">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px">
-          <div style="font-size:12.5px;font-weight:800;color:var(--ink)">Visual + Music / SFX Reel (No Voiceover)</div>
-          <button id="visualMusicBtn" type="button" class="shot-act-btn primary tap" data-haptic="pill">+ Music .MP3</button>
+    <div class="pc-studio-grid">
+      <div>
+        <div class="seg">
+          <button id="btnModeDaily" type="button" class="seg-btn active" data-haptic="tab">Daily</button>
+          <button id="btnModeRemix" type="button" class="seg-btn" data-haptic="tab">Remix</button>
         </div>
-        <div id="visualConceptTxt" class="sub" style="font-size:12px"></div>
-      </div>
 
-      <!-- Voiceover Script Area (ONLY shown when AI decides voiceover is needed) -->
-      <div id="voiceoverSection">
-        <textarea id="todayScriptBox" class="field" rows="4" placeholder="Tap refresh to generate AI script..."></textarea>
-
-        <!-- SMART 3-WAY VOICE STUDIO (AUTO AI VOICE + RECORD MY VOICE + UPLOAD MP3) -->
-        <div class="voice-panel">
-          <div class="voice-top-row">
-            <select id="studioVoiceSelect" class="voice-select" data-haptic="pill" title="AI Voice Persona">
-              <option value="Puck">Puck &bull; Energetic Male</option>
-              <option value="Charon">Charon &bull; Deep Warm Male</option>
-              <option value="Fenrir">Fenrir &bull; Bold Punchy Male</option>
-              <option value="Orus">Orus &bull; Crisp Studio Male</option>
-              <option value="Kore">Kore &bull; Warm Female</option>
-              <option value="Aoede">Aoede &bull; Friendly Female</option>
-            </select>
-            <button id="genAiVoiceBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="click" style="width:auto;white-space:nowrap">Auto AI Voice</button>
+        <!-- VIRAL REMIX CARD (ONLY IN REMIX MODE) -->
+        <div id="viralRemixCard" class="card" style="display:none">
+          <div class="card-hd">
+            <h2 class="h2">Reference Reel</h2>
+            <span class="badge badge-green">100% Original</span>
           </div>
-
-          <div class="voice-btn-row">
-            <button id="recordVoiceBtn" type="button" class="voice-rec-btn tap" data-haptic="click">
-              <span class="voice-rec-dot"></span>
-              <span id="recordVoiceTxt">Record My Voice</span>
-            </button>
-            <label id="audioUploadBtn" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto;cursor:pointer;padding:7px 11px;font-size:12px">
-              <span id="audioBtnText">+ Upload .MP3</span>
-              <input id="audioFileInput" type="file" accept="audio/*" style="display:none" />
+          <div class="row2" style="margin-bottom:9px">
+            <label id="remixClipBtn" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="cursor:pointer">
+              <span id="remixClipTxt">Upload Clip</span>
+              <input id="remixClipInput" type="file" accept="video/*" style="display:none" />
             </label>
-            <button id="copyScriptBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto;padding:7px 10px;font-size:12px;margin-left:auto">Copy</button>
+            <input id="remixLinkInput" class="field" style="padding:8px 10px;font-size:12.2px" type="url" placeholder="Paste YouTube / Reel URL" />
           </div>
+          <button id="runViralRemixBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="click">Analyze &amp; Remix</button>
+        </div>
 
-          <div id="voicePreviewBar" class="voice-preview-bar">
-            <button id="voicePlayBtn" type="button" class="voice-play-btn tap" data-haptic="pill" title="Play Voice">&#9654;</button>
-            <div class="voice-meta">
-              <div id="voiceMetaTitle" class="voice-meta-title">AI Voice Ready</div>
-              <div id="voiceMetaSub" class="voice-meta-sub">0.0s &bull; Auto-synced to reel</div>
+        <!-- REAL API ERROR BANNER -->
+        <div id="aiErrorBanner" class="err-banner"></div>
+
+        <!-- FOCAL CARD: EPISODE + SCRIPT + STREAMLINED SINGLE-ROW VOICE -->
+        <div class="card">
+          <div class="card-hd" style="margin-bottom:8px">
+            <div style="min-width:0">
+              <div style="display:flex;align-items:center;gap:7px">
+                <h2 class="h2">Episode <span id="todayEpNum">01</span></h2>
+                <span id="audioModeBadge" class="badge badge-indigo" style="padding:2px 8px;font-size:10px">Auto</span>
+              </div>
+              <div id="todayTopicTitle" class="sub" style="margin-top:2px;font-weight:600;color:var(--ink-2)">Tap Refresh to Generate</div>
             </div>
-            <button id="voiceClearBtn" type="button" class="shot-act-del tap" data-haptic="pill">Remove</button>
-            <audio id="voicePreviewAudio" style="display:none"></audio>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+              <button id="shuffleThemePill" type="button" class="badge badge-neutral tap" data-haptic="pill" style="cursor:pointer;font-size:10.5px">Matte Slate</button>
+              <button id="regenEpisodeBtn" type="button" class="btn-icon tap" data-haptic="pill" title="Generate Fresh Episode">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+            </div>
           </div>
+
+          <!-- Visual-Only Notice -->
+          <div id="visualOnlyBox" style="display:none;background:var(--matte);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:8px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px">
+              <div style="font-size:12px;font-weight:800;color:var(--ink)">Visual + Music / SFX Reel</div>
+              <button id="visualMusicBtn" type="button" class="shot-act-btn primary tap" data-haptic="pill">+ Music .MP3</button>
+            </div>
+            <div id="visualConceptTxt" class="sub" style="font-size:11.8px"></div>
+          </div>
+
+          <!-- Voiceover Script + Single-Row Control Strip -->
+          <div id="voiceoverSection">
+            <textarea id="todayScriptBox" class="field" rows="4" placeholder="Tap refresh to generate AI script..."></textarea>
+
+            <div class="voice-strip">
+              <select id="studioVoiceSelect" class="voice-select" data-haptic="pill" title="AI Voice Persona">
+                <option value="Puck">Puck &bull; Male</option>
+                <option value="Charon">Charon &bull; Deep</option>
+                <option value="Fenrir">Fenrir &bull; Bold</option>
+                <option value="Orus">Orus &bull; Crisp</option>
+                <option value="Kore">Kore &bull; Female</option>
+                <option value="Aoede">Aoede &bull; Soft</option>
+              </select>
+              <button id="genAiVoiceBtn" type="button" class="voice-ai-btn tap" data-haptic="click">AI Voice</button>
+              <button id="recordVoiceBtn" type="button" class="voice-icon-btn mic tap" data-haptic="click" title="Record My Voice">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                <span id="recordVoiceTxt" style="display:none"></span>
+              </button>
+              <label id="audioUploadBtn" class="voice-icon-btn tap" data-haptic="pill" title="Upload MP3" style="cursor:pointer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span id="audioBtnText" style="display:none"></span>
+                <input id="audioFileInput" type="file" accept="audio/*" style="display:none" />
+              </label>
+              <button id="copyScriptBtn" type="button" class="voice-icon-btn tap" data-haptic="pill" title="Copy Script">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+
+            <div id="voicePreviewBar" class="voice-preview-bar">
+              <button id="voicePlayBtn" type="button" class="voice-play-btn tap" data-haptic="pill" title="Play Voice">&#9654;</button>
+              <div class="voice-meta">
+                <div id="voiceMetaTitle" class="voice-meta-title">AI Voice Ready</div>
+                <div id="voiceMetaSub" class="voice-meta-sub">0.0s &bull; Synced</div>
+              </div>
+              <button id="voiceClearBtn" type="button" class="shot-act-del tap" data-haptic="pill">Remove</button>
+              <audio id="voicePreviewAudio" style="display:none"></audio>
+            </div>
+          </div>
+
+          <details id="directorNotesDrawer" style="margin-top:11px">
+            <summary><span>Director Notes &amp; AI Video Prompts</span><span>&#9662;</span></summary>
+            <div class="drawer-body">
+              <div id="todayCastLine" style="font-weight:700;color:var(--ink-2);margin-bottom:8px"></div>
+              <div id="irlPromptsBody" style="white-space:pre-wrap;font-size:11.2px;margin-bottom:8px"></div>
+              <button id="copyPromptsBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto">Copy Veo / Kling Prompts</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- APP VISUALS: CLEAN 3-CARD HORIZONTAL STORYBOARD -->
+        <div class="card">
+          <div class="card-hd" style="margin-bottom:9px">
+            <span class="label-caps">App Visuals</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button id="autoPickVaultBtn" type="button" class="shot-act-btn primary tap" data-haptic="click" style="display:none;padding:3px 8px;font-size:10.5px">Auto-Pick</button>
+              <span id="shotsProgressBadge" class="badge badge-neutral" style="padding:3px 8px;font-size:10.5px">0/3</span>
+            </div>
+          </div>
+          <div id="shotsSubtitleTxt" class="sub" style="font-size:11.2px;margin-bottom:9px">Tap any shot to inspect script match, swap from Vault, or copy its 5s AI clip prompt.</div>
+          <div id="shotStaleBanner" class="shot-stale-note">
+            <span>Script updated — verify screenshots match.</span>
+            <button id="clearStaleShotsBtn" type="button" class="shot-act-del tap" data-haptic="pill" style="flex-shrink:0">Clear</button>
+          </div>
+          <div class="shots-row" id="shotsGrid"></div>
+          <div id="vaultEmptyTipBox" class="vault-tip-link" style="display:none">
+            <span>Upload screens once in Setup for automatic daily matching.</span>
+            <button id="goToVaultSetupBtn" type="button" class="shot-act-btn primary tap" data-haptic="pill" style="flex-shrink:0">Vault</button>
+          </div>
+          <input id="shotFileInput" type="file" accept="image/*,video/*" style="display:none" />
+        </div>
+
+        <button id="renderReelBtn" type="button" class="btn btn-primary tap" data-haptic="click">
+          <span id="renderBtnLabel">Generate Reel &rarr;</span>
+        </button>
+
+        <div id="renderProgWrap" class="prog-box">
+          <div class="prog-bar"><div id="renderProgFill" class="prog-fill"></div></div>
+          <div id="renderProgText" class="sub" style="text-align:center;margin-top:6px;font-weight:700">Rendering...</div>
         </div>
       </div>
 
-      <!-- Tucked-away Director Notes (Cast + Veo/Kling Prompts — keeps UI ultra-clean!) -->
-      <details id="directorNotesDrawer" style="margin-top:12px">
-        <summary><span style="color:var(--muted);font-size:12px">Director Notes &amp; AI Video Prompts</span><span>&#9662;</span></summary>
-        <div class="drawer-body">
-          <div id="todayCastLine" style="font-weight:700;color:var(--ink);margin-bottom:8px"></div>
-          <div id="irlPromptsBody" style="white-space:pre-wrap;font-size:11.5px;margin-bottom:8px"></div>
-          <button id="copyPromptsBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto">Copy Veo / Kling Prompts</button>
-        </div>
-      </details>
-    </div>
-
-    <!-- SCREENSHOTS CARD (AI VAULT AUTO-PICK + GUIDED FALLBACK) -->
-    <div class="card">
-      <div class="card-hd">
-        <h2 class="h2">App Visuals</h2>
-        <div style="display:flex;align-items:center;gap:6px">
-          <button id="autoPickVaultBtn" type="button" class="shot-act-btn primary tap" data-haptic="click" style="display:none">Auto-Pick</button>
-          <span id="shotsProgressBadge" class="badge badge-neutral">0/3 Attached</span>
-        </div>
-      </div>
-      <div id="shotsSubtitleTxt" class="sub" style="font-size:11.5px;margin-bottom:10px">Each slot shows the exact tab/screen and matching script moment.</div>
-      <div id="shotStaleBanner" class="shot-stale-note">
-        <span>Script updated — check that these screenshots still match the new guide.</span>
-        <button id="clearStaleShotsBtn" type="button" class="shot-act-del tap" data-haptic="pill" style="flex-shrink:0">Clear Old</button>
-      </div>
-      <div class="shots-row" id="shotsGrid"></div>
-      <div id="vaultEmptyTipBox" class="vault-tip-link" style="display:none">
-        <span>Upload all app tabs &amp; popups once in Setup for automatic daily matching.</span>
-        <button id="goToVaultSetupBtn" type="button" class="shot-act-btn primary tap" data-haptic="pill" style="flex-shrink:0">Open Vault</button>
-      </div>
-      <input id="shotFileInput" type="file" accept="image/*,video/*" style="display:none" />
-    </div>
-
-    <button id="renderReelBtn" type="button" class="btn btn-primary tap" data-haptic="click">
-      <span id="renderBtnLabel">Generate Reel</span>
-    </button>
-
-    <div id="renderProgWrap" class="prog-box">
-      <div class="prog-bar"><div id="renderProgFill" class="prog-fill"></div></div>
-      <div id="renderProgText" class="sub" style="text-align:center;margin-top:6px;font-weight:700">Rendering...</div>
-    </div>
-      </div>
+      <!-- PC RIGHT STICKY LIVE PREVIEW -->
       <div class="pc-studio-right">
         <div class="card">
           <div class="card-hd">
-            <h2 class="h2">Live Reel Preview</h2>
+            <span class="label-caps">Live Preview</span>
             <span id="pcLiveBadge" class="badge badge-green">9:16 HD</span>
           </div>
           <div class="pc-live-stage">
             <video id="pcPreviewVideoEl" playsinline controls style="display:none"></video>
             <div id="pcPreviewPlaceholder" class="stage-empty">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4" fill="#FFFFFF"/></svg>
-              <div style="font-weight:800;font-size:13.5px">Live Preview</div>
-              <div style="font-size:11px;color:#CBD5E1">Drop screenshots &amp; click Generate Reel</div>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4" fill="#FFFFFF"/></svg>
+              <div style="font-weight:800;font-size:13px">Live Preview</div>
+              <div style="font-size:11px;color:var(--muted)">Attach visuals &amp; Generate Reel</div>
             </div>
           </div>
           <div class="label-caps" style="margin-bottom:6px">Post Caption</div>
-          <textarea id="pcCaptionMirror" class="field" rows="3" style="font-size:12px;margin-bottom:10px" placeholder="Generated caption will appear here..."></textarea>
-          <button id="pcSaveToPcBtn" type="button" class="btn btn-ghost btn-sm tap" style="margin-bottom:4px">Save to PC (.webm / .mp4)</button>
+          <textarea id="pcCaptionMirror" class="field" rows="3" style="font-size:12px;margin-bottom:10px" placeholder="Generated caption appears here..."></textarea>
+          <button id="pcSaveToPcBtn" type="button" class="btn btn-ghost btn-sm tap">Save to PC</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: PREVIEW (CLEAN STAGE + CAPTION + 1-TAP PUBLISH) -->
+  <!-- TAB 3: PREVIEW -->
   <section id="screen-preview" class="screen">
     <div class="hdr">
-      <h1 class="brand-name">Preview</h1>
+      <div class="brand">
+        <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+        </div>
+        <h1 class="brand-name">Preview</h1>
+      </div>
       <span id="previewFilePill" class="badge badge-green">Ready</span>
     </div>
 
     <div class="stage">
       <video id="previewVideoEl" playsinline controls style="display:none"></video>
       <div id="previewPlaceholder" class="stage-empty">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4" fill="#FFFFFF"/></svg>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4" fill="#FFFFFF"/></svg>
         <div style="font-weight:800;font-size:14px">No Reel Yet</div>
-        <div style="font-size:11.5px;color:#94A3B8">Generate from Studio tab</div>
+        <div style="font-size:11.5px;color:var(--muted)">Generate from Studio tab</div>
       </div>
     </div>
 
@@ -1206,22 +1317,27 @@
     </div>
 
     <div class="row2">
-      <button id="previewChangeThemeBtn" type="button" class="btn btn-ghost tap" data-haptic="pill">Switch Theme</button>
-      <button id="approvePublishBtn" type="button" class="btn btn-green tap" data-haptic="success">Publish</button>
+      <button id="previewChangeThemeBtn" type="button" class="btn btn-ghost tap" data-haptic="pill">Switch Backdrop</button>
+      <button id="approvePublishBtn" type="button" class="btn btn-primary tap" data-haptic="success">Publish &rarr;</button>
     </div>
   </section>
 
-  <!-- TAB 4: SAVED (MINIMAL STORAGE + ALERT + PREFERENCES) -->
+  <!-- TAB 4: SAVED & APPEARANCE -->
   <section id="screen-saved" class="screen">
     <div class="hdr">
-      <h1 class="brand-name">Saved</h1>
+      <div class="brand">
+        <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+        </div>
+        <h1 class="brand-name">Saved</h1>
+      </div>
       <span class="badge badge-green">Zero Lag</span>
     </div>
 
     <div class="card">
       <div class="card-hd">
-        <h2 class="h2">Today's Backup</h2>
-        <span id="savedFileMeta" class="sub">None</span>
+        <span class="label-caps">Today's Backup</span>
+        <span id="savedFileMeta" class="sub">Empty</span>
       </div>
       <div style="font-size:15px;font-weight:800;margin-bottom:12px" id="savedFileName">Ep01_Reel.webm</div>
       <div class="row2">
@@ -1231,9 +1347,21 @@
     </div>
 
     <div class="card">
+      <div class="card-hd"><span class="label-caps">Studio Appearance</span></div>
+      <div class="row2" style="margin-bottom:10px">
+        <button type="button" class="btn btn-ghost btn-sm tap" data-set-theme="obsidian" data-haptic="pill" id="savedThemeObsidian">Obsidian Pro</button>
+        <button type="button" class="btn btn-ghost btn-sm tap" data-set-theme="aurora" data-haptic="pill" id="savedThemeAurora">Aurora Red-Carpet</button>
+      </div>
+      <div class="pref-item" id="prefMotionRow" data-haptic="pill" style="padding-bottom:0">
+        <span style="font-size:13px">Ambient Starlight Motion</span>
+        <span id="prefMotionVal" class="badge badge-green">Live</span>
+      </div>
+    </div>
+
+    <div class="card">
       <div class="card-hd">
-        <h2 class="h2">Daily Reminder</h2>
-        <input id="alertTimeInput" type="time" value="19:00" style="border:1px solid var(--line-strong);background:var(--matte);font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:10px;outline:none" />
+        <span class="label-caps">Daily Reminder</span>
+        <input id="alertTimeInput" type="time" value="19:00" style="border:1px solid var(--line-strong);background:var(--matte);color:var(--ink);font-weight:800;font-size:12px;padding:5px 9px;border-radius:10px;outline:none" />
       </div>
       <div class="sub">Notifies when Episode <span id="alertNextEp">02</span> is ready to create.</div>
     </div>
@@ -1242,7 +1370,7 @@
       <div class="card-hd"><span class="label-caps">Preferences</span></div>
       <div class="pref-item" id="prefRegionRow" data-haptic="pill">
         <span>Region</span>
-        <span id="prefRegionVal" class="sub" style="font-weight:700">India &#9656;</span>
+        <span id="prefRegionVal" class="sub" style="font-weight:700">India &#8250;</span>
       </div>
       <div class="pref-item" id="prefNextEpRow" data-haptic="click">
         <span>Advance to Next Episode</span>
@@ -1251,26 +1379,216 @@
     </div>
   </section>
 
-  <!-- APPLE MATTE FLOATING PILL DOCK -->
+  <!-- FLOATING DARK FROSTED-GLASS PILL DOCK -->
   <div id="pillDockWrap" class="dock-wrap">
     <nav class="dock">
       <button type="button" class="dock-btn active" data-tab="setup" data-haptic="tab">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Setup</span>
       </button>
       <button type="button" class="dock-btn" data-tab="today" data-haptic="tab">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20"/><path d="M8 4l2 4"/><path d="M14 4l2 4"/></svg>
         <span>Studio</span>
       </button>
       <button type="button" class="dock-btn" data-tab="preview" data-haptic="tab">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
         <span>Preview</span>
       </button>
       <button type="button" class="dock-btn" data-tab="saved" data-haptic="tab">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
         <span>Saved</span>
       </button>
     </nav>
+  </div>
+
+  <!-- =========================================================================
+       CLEAN BOTTOM SHEETS (PROGRESSIVE DISCLOSURE — ZERO MAIN-SCREEN CLUTTER)
+       ========================================================================= -->
+
+  <!-- STUDIO ENGINE SETTINGS BOTTOM SHEET (AI BRAIN | VIDEO | VOICE) -->
+  <div id="engineSettingsModal" class="modal-bg">
+    <div class="modal" style="max-height:86vh">
+      <div class="modal-hd">
+        <h3>Studio Engine</h3>
+        <button type="button" class="btn-icon" id="engModalClose" data-haptic="pill">&times;</button>
+      </div>
+      <div class="engine-tabs" id="engineSheetTabs">
+        <button type="button" class="engine-tab-btn active" data-etab="brain" data-haptic="pill">AI Brain</button>
+        <button type="button" class="engine-tab-btn" data-etab="video" data-haptic="pill">Video</button>
+        <button type="button" class="engine-tab-btn" data-etab="voice" data-haptic="pill">Voice</button>
+      </div>
+      <div style="padding:14px 16px 18px;overflow-y:auto">
+        <!-- PANEL 1: BRAIN & LIVE MODELS -->
+        <div id="enginePanel-brain">
+          <div class="hub-block">
+            <label class="hub-lbl">Provider &amp; API Key</label>
+            <div class="row2" style="margin-bottom:6px">
+              <select id="hubBrainProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI GPT-4o</option>
+              </select>
+              <input id="hubBrainKey" class="field" style="padding:9px 10px;font-size:12.5px" type="password" placeholder="API Key" />
+            </div>
+            <div class="model-fetch-row">
+              <select id="hubBrainModel" class="select-pill" style="padding:8px 10px;font-size:12px">
+                <option value="auto">Auto Best Model (by Power Mode)</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro (Pro High Power)</option>
+                <option value="gemini-2.5-flash">gemini-2.5-flash (Fast Studio)</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra Fast)</option>
+              </select>
+              <button id="fetchLiveModelsBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="click" style="width:auto;white-space:nowrap;padding:8px 10px;font-size:11.5px">Fetch Models</button>
+            </div>
+            <div class="row2" style="margin-top:6px;margin-bottom:6px">
+              <input id="hubCustomModel" class="field" style="padding:8px 10px;font-size:12px" type="text" placeholder="Custom Model ID (opt)" />
+              <select id="hubReasoningMode" class="select-pill" style="padding:8px 10px;font-size:12px">
+                <option value="auto">Reasoning: Auto</option>
+                <option value="fast">Reasoning: Fast</option>
+                <option value="high">Reasoning: High Pro</option>
+              </select>
+            </div>
+            <div id="liveModelsStatus" class="sub" style="font-size:10.8px">Tap Fetch Models to load all live Pro &amp; Flash models unlocked on your key.</div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: VIDEO ENGINE & MULTI-API WATERFALL -->
+        <div id="enginePanel-video" style="display:none">
+          <div class="hub-block">
+            <label class="hub-lbl">Primary Video Provider</label>
+            <div class="row2" style="margin-bottom:8px">
+              <select id="hubVideoProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
+                <option value="local">On-Device (Free)</option>
+                <option value="veo">Google Veo</option>
+                <option value="fal">fal.ai (Kling Pro / Std)</option>
+                <option value="runway">Runway (Gen-3 / Gen-4)</option>
+                <option value="huggingface">Hugging Face (Wan / LTX)</option>
+              </select>
+              <input id="hubVideoKey" class="field" style="padding:9px 10px;font-size:12.5px" type="password" placeholder="Primary Video Key" />
+            </div>
+            <label class="hub-lbl">Backup Waterfall Provider (Optional)</label>
+            <div class="row2" style="margin-bottom:8px">
+              <select id="hubFallbackProvider" class="select-pill" style="padding:8px 10px;font-size:12px">
+                <option value="none">Backup: None</option>
+                <option value="fal">Backup: fal.ai</option>
+                <option value="veo">Backup: Google Veo</option>
+                <option value="runway">Backup: Runway</option>
+                <option value="huggingface">Backup: Hugging Face</option>
+              </select>
+              <input id="hubFallbackKey" class="field" style="padding:8px 10px;font-size:12px" type="password" placeholder="Backup Key (opt)" />
+            </div>
+            <label class="hub-lbl">Visual Direction &amp; Relay</label>
+            <select id="hubVisualStyle" class="select-pill" style="padding:9px 10px;font-size:12.5px;margin-bottom:8px">
+              <option value="irl_synthetic">Photorealistic IRL Synthetic (Default)</option>
+              <option value="irl_hybrid">Hybrid: IRL + Real App UI</option>
+              <option value="product_3d">3D Commercial Showcase</option>
+              <option value="anime">Anime (Opt-in)</option>
+            </select>
+            <input id="hubRelayUrl" class="field" style="padding:9px 10px;font-size:12.5px" type="url" placeholder="Custom Relay URL (optional — built-in relay active)" />
+          </div>
+        </div>
+
+        <!-- PANEL 3: VOICEOVER & HAPTICS -->
+        <div id="enginePanel-voice" style="display:none">
+          <div class="hub-block">
+            <label class="hub-lbl">Voiceover Engine (Human-Like AI Voice)</label>
+            <div class="row2" style="margin-bottom:8px">
+              <select id="hubVoiceProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
+                <option value="gemini_tts">Gemini Expressive TTS</option>
+                <option value="sarvam">Sarvam AI (Indian Voice)</option>
+                <option value="manual">Manual Only (Mic / MP3)</option>
+              </select>
+              <select id="hubVoicePersona" class="select-pill" style="padding:9px 10px;font-size:12.5px">
+                <option value="Puck">Puck (Energetic Male)</option>
+                <option value="Charon">Charon (Deep Warm Male)</option>
+                <option value="Fenrir">Fenrir (Bold Punchy Male)</option>
+                <option value="Orus">Orus (Crisp Studio Male)</option>
+                <option value="Kore">Kore (Warm Female)</option>
+                <option value="Aoede">Aoede (Friendly Female)</option>
+              </select>
+            </div>
+            <input id="hubVoiceKey" class="field" style="padding:9px 10px;font-size:12.5px;margin-bottom:8px;display:none" type="password" placeholder="Sarvam API Subscription Key" />
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;margin-bottom:14px">
+              <input id="hubVoiceAuto" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--accent-solid)" />
+              <span>Auto-generate AI Voice when clicking Generate Reel</span>
+            </label>
+            <label class="hub-lbl">Tactile Haptics</label>
+            <div class="haptic-bar" id="hapticSegBar">
+              <button type="button" class="haptic-btn" data-hlevel="off">Off</button>
+              <button type="button" class="haptic-btn" data-hlevel="soft">Soft</button>
+              <button type="button" class="haptic-btn active" data-hlevel="crisp">Crisp</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="saveHubBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="success" style="margin-top:16px">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POWER MODE BOTTOM SHEET (SAVER | CREATOR | ICONIC) -->
+  <div id="powerModeModal" class="modal-bg">
+    <div class="modal" style="max-height:78vh">
+      <div class="modal-hd">
+        <div>
+          <h3>Studio Power Mode</h3>
+          <div id="powerModelBadge" class="sub" style="font-size:11px;margin-top:2px">Model: Auto</div>
+        </div>
+        <button type="button" class="btn-icon" id="pmModalClose" data-haptic="pill">&times;</button>
+      </div>
+      <div style="padding:14px 16px 20px;display:flex;flex-direction:column;gap:9px" id="studioPowerBar">
+        <button type="button" class="power-opt-card tap" data-pmode="saver" data-haptic="pill">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:14px;color:var(--ink)">Saver</strong>
+            <span class="badge badge-green" style="padding:2px 8px;font-size:10px">&#8377;0 Free</span>
+          </div>
+          <span class="sub">Fast Flash models, 5s hook prompts, UI Screen Vault &amp; AI Voiceover on-device.</span>
+        </button>
+        <button type="button" class="power-opt-card tap" data-pmode="creator" data-haptic="pill">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:14px;color:var(--ink)">Creator</strong>
+            <span class="badge badge-indigo" style="padding:2px 8px;font-size:10px">Balanced Daily</span>
+          </div>
+          <span class="sub">1–2 cloud shots (5s) + Multi-API Waterfall backup + Vault UI screens + AI Voice.</span>
+        </button>
+        <button type="button" class="power-opt-card tap" data-pmode="iconic" data-haptic="pill">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:14px;color:var(--ink)">Iconic</strong>
+            <span class="badge badge-neutral" style="padding:2px 8px;font-size:10px;color:#FBBF24;border-color:rgba(251,191,36,0.35)">Full Unchained Pro</span>
+          </div>
+          <span class="sub">Highest Pro model, High Reasoning, Pro 8–10s multi-shot endpoints &amp; Zero Silent Downgrade.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOT INSPECTOR BOTTOM SHEET (CLEAN DETAILS, SWAP, UPLOAD, 5S PROMPT) -->
+  <div id="shotInspectorModal" class="modal-bg">
+    <div class="modal" style="max-height:82vh">
+      <div class="modal-hd">
+        <div style="min-width:0">
+          <h3 id="siModalTitle">Shot 01</h3>
+          <div id="siModalTiming" class="sub" style="font-size:11.5px;margin-top:2px">0–4s</div>
+        </div>
+        <button type="button" class="btn-icon" id="siModalClose" data-haptic="pill">&times;</button>
+      </div>
+      <div style="padding:14px 16px 20px;overflow-y:auto">
+        <div style="display:grid;grid-template-columns:86px minmax(0,1fr);gap:13px;align-items:start;margin-bottom:13px">
+          <div id="siThumbBox" style="width:86px;aspect-ratio:9/15;border-radius:12px;overflow:hidden;border:1px solid var(--line-strong);background:var(--matte);display:flex;align-items:center;justify-content:center;color:var(--muted)"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+            <div id="siScreenName" style="font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.3"></div>
+            <div id="siMustShow" class="sub" style="font-size:12px"></div>
+            <div id="siQuoteBox" class="shot-quote" style="display:none"></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button id="siVaultBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="pill" style="display:none">Swap from UI Vault</button>
+          <div class="row2">
+            <button id="siUploadBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill">Upload Photo / Clip</button>
+            <button id="siPromptBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill">5s AI Clip Prompt</button>
+          </div>
+          <button id="siRemoveBtn" type="button" class="shot-act-del tap" data-haptic="warn" style="display:none;width:100%;padding:9px;text-align:center">Remove Shot</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- REGION MODAL -->
@@ -1300,14 +1618,14 @@
       </div>
       <div style="padding:16px">
         <div class="sub" style="margin-bottom:14px">
-          Open AppReel AI in Chrome or Edge on your PC / Laptop to unlock the full widescreen Desktop Studio. All work stays <b>100% local on your PC</b> (zero cloud sync or Google Drive).
+          Open AppReel AI in Chrome or Edge on your PC / Laptop for the full widescreen Desktop Studio. All work stays <b>100% local on your PC</b> (zero cloud sync).
         </div>
         <div class="row2" style="margin-bottom:12px">
           <button id="copyPcLinkBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="success">Copy PC Link</button>
           <button id="sharePcLinkBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill">Share to PC</button>
         </div>
         <div class="sub" style="font-size:11.5px;background:var(--matte);padding:10px 12px;border-radius:12px;border:1px solid var(--line)">
-          <b>Pro Tip:</b> After opening on PC Chrome/Edge, click the <b>Install App</b> icon in the browser bar to run AppReel AI as a clean standalone desktop window.
+          <b>Pro Tip:</b> Click the <b>Install App</b> icon in PC Chrome/Edge to run AppReel AI as a clean standalone desktop app.
         </div>
       </div>
     </div>
@@ -1332,8 +1650,8 @@
         <button type="button" class="vault-chip" data-vcat="checkout">Flow</button>
         <button type="button" class="vault-chip" data-vcat="other">Other</button>
       </div>
-      <div style="padding:10px 14px 16px;overflow-y:auto">
-        <div id="vpGrid" class="vault-grid" style="margin-top:0;max-height:none"></div>
+      <div style="padding:12px 14px 18px;overflow-y:auto">
+        <div id="vpGrid" class="vault-modal-grid"></div>
       </div>
     </div>
   </div>
@@ -1347,7 +1665,7 @@
       </div>
       <div style="padding:14px 16px 18px;overflow-y:auto">
         <div style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:12px">
-          <div style="width:84px;aspect-ratio:9/16;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#E2E8F0">
+          <div style="width:84px;aspect-ratio:9/16;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#1E2230">
             <img id="vePreviewImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
           </div>
           <div style="display:flex;flex-direction:column;gap:8px">
@@ -1370,12 +1688,12 @@
           </div>
         </div>
         <div style="margin-bottom:12px">
-          <label class="hub-lbl" style="margin-bottom:4px">What this screen shows (helps AI match accurately)</label>
-          <textarea id="veSummaryInput" class="field" rows="2" style="font-size:12.5px" placeholder="e.g. Shows barcode scanner, item list, GST total, and WhatsApp receipt button"></textarea>
+          <label class="hub-lbl" style="margin-bottom:4px">What this screen shows</label>
+          <textarea id="veSummaryInput" class="field" rows="2" style="font-size:12.5px" placeholder="e.g. Shows barcode scanner, GST total, and WhatsApp receipt button"></textarea>
         </div>
         <div class="row2">
-          <button id="veDeleteBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="warn" style="color:#B91C1C">Delete Screen</button>
-          <button id="veSaveBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="success">Save Details</button>
+          <button id="veDeleteBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="warn" style="color:var(--red)">Delete Screen</button>
+          <button id="veSaveBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="success">Save Details</button>
         </div>
       </div>
     </div>
@@ -1415,7 +1733,7 @@
       <div style="padding:14px 16px 18px">
         <div id="igErrorDetail" class="iconic-err-box">Cloud video API returned an error.</div>
         <div class="sub" style="margin-bottom:14px">
-          <b>Zero Silent Downgrade is ON:</b> AppReel AI will not silently swap your Iconic Pro render to static screens without your permission. Choose how to continue:
+          <b>Zero Silent Downgrade is ON:</b> AppReel AI will not silently swap your Iconic Pro render to static screens without your permission.
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <button id="igRetryBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="click">Retry Cloud Pro Render</button>
@@ -1459,6 +1777,8 @@
           if (!Array.isArray(p.pastCasts)) p.pastCasts = [];
           if (!Array.isArray(p.pastTopics)) p.pastTopics = [];
           if (!Array.isArray(p.vaultIndex)) p.vaultIndex = [];
+          if (!p.uiTheme) p.uiTheme = 'obsidian';
+          if (!p.uiMotion) p.uiMotion = 'live';
           return p;
         }
       } catch (e) {}
@@ -1473,6 +1793,8 @@
         pastTopics: [],
         pastCasts: [],
         vaultIndex: [],
+        uiTheme: 'obsidian',
+        uiMotion: 'live',
         todayEp: null,
         alert: { enabled: true, hour: 19, minute: 0 },
         todayBackup: { exists: false, fileName: 'Ep01_Reel.webm', sizeMb: '' },
@@ -1566,10 +1888,7 @@
         document.getElementById('screen-' + tab).classList.add('active');
         document.getElementById('pillDockWrap').classList.add('show');
         document.querySelectorAll('.dock-btn, .pc-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-        if (window.innerWidth >= 960 && tab === 'setup') {
-          const hubDet = document.getElementById('aiHubDetails');
-          if (hubDet) hubDet.open = true;
-        }
+
       }
       window.scrollTo(0, 0);
     }
@@ -1703,6 +2022,27 @@
       document.querySelectorAll('#hapticSegBar .haptic-btn').forEach(b => b.classList.toggle('active', b.dataset.hlevel === (h.hapticLevel || 'crisp')));
 
       const conn = (h.brainKey ? 1 : 0) + (h.videoKey ? 1 : 0) + (h.fallbackKey ? 1 : 0) + (h.voiceKey ? 1 : 0) + (h.relayUrl ? 1 : 0);
+      const sumBrain = document.getElementById('sumBrainVal');
+      const sumVideo = document.getElementById('sumVideoVal');
+      const sumVoice = document.getElementById('sumVoiceVal');
+      if (sumBrain) {
+        if (!h.brainKey) sumBrain.textContent = 'Tap to add Gemini / OpenAI Key';
+        else {
+          const mLabel = h.customModel || (h.brainModel && h.brainModel !== 'auto' ? h.brainModel : ((h.brainProvider || 'gemini') === 'openai' ? 'GPT-4o Auto' : 'Gemini Auto'));
+          sumBrain.textContent = mLabel + (h.reasoningMode === 'high' ? ' • High Pro' : '');
+        }
+      }
+      if (sumVideo) {
+        if (!h.videoProvider || h.videoProvider === 'local') sumVideo.textContent = 'On-Device (₹0 Free)';
+        else {
+          const hasBk = h.fallbackProvider && h.fallbackProvider !== 'none' && h.fallbackKey;
+          sumVideo.textContent = h.videoProvider.toUpperCase() + (hasBk ? (' + ' + h.fallbackProvider.toUpperCase() + ' Waterfall') : ' Cloud');
+        }
+      }
+      if (sumVoice) {
+        const vpLbl = h.voiceProvider === 'manual' ? 'Manual (Mic / MP3)' : ((h.voicePersona || 'Puck') + (h.voiceProvider === 'sarvam' ? ' • Sarvam Indian' : ' • Expressive AI'));
+        sumVoice.textContent = vpLbl;
+      }
       const hp = document.getElementById('hubStatusPill');
       hp.className = conn > 0 ? 'badge badge-green' : 'badge badge-neutral';
       hp.textContent = conn > 0 ? (conn + ' Connected \u25BE') : 'Setup \u25BE';
@@ -1758,7 +2098,7 @@
       state.hub.voiceKey = document.getElementById('hubVoiceKey').value.trim();
       state.hub.voiceAuto = !!document.getElementById('hubVoiceAuto').checked;
       saveState(); renderSetup(); renderToday();
-      document.getElementById('aiHubDetails').open = false;
+      closeEngineSheet();
       showToast('Settings saved');
     });
 
@@ -2414,20 +2754,19 @@
       document.getElementById('shuffleThemePill').textContent = th.name;
 
       const effPower = getEffectivePowerMode();
-      document.querySelectorAll('#studioPowerBar .power-btn').forEach(b => b.classList.toggle('active', b.dataset.pmode === effPower));
-      const pRow = document.getElementById('powerHintRow');
-      const pTxtEl = document.getElementById('powerHintText');
+      document.querySelectorAll('#studioPowerBar .power-opt-card').forEach(b => b.classList.toggle('active', b.dataset.pmode === effPower));
+      const pChip = document.getElementById('openPowerSheetBtn');
+      const pChipLbl = document.getElementById('powerChipLabel');
       const pModelBadge = document.getElementById('powerModelBadge');
-      if (pRow) pRow.classList.toggle('iconic', effPower === 'iconic');
-      if (pTxtEl) {
-        if (effPower === 'iconic') pTxtEl.textContent = 'Iconic Pro: Full Pro Model + High Reasoning + Zero Silent Downgrade';
-        else if (effPower === 'creator') pTxtEl.textContent = 'Creator Mode: Balanced Daily • Multi-API Waterfall + Vault UI + AI Voice';
-        else pTxtEl.textContent = 'Saver Mode: ₹0 Free • 5s Hook Prompts + Vault Screens + AI Voice';
+      if (pChip) {
+        pChip.className = 'power-chip tap ' + effPower;
+      }
+      if (pChipLbl) {
+        pChipLbl.textContent = effPower === 'iconic' ? 'Iconic' : (effPower === 'creator' ? 'Creator' : 'Saver');
       }
       if (pModelBadge) {
         const activeM = (state.todayEp && state.todayEp._modelUsed) || (state.hub.customModel) || (state.hub.brainModel !== 'auto' ? state.hub.brainModel : (effPower === 'iconic' ? 'Pro Auto' : 'Flash Auto'));
-        pModelBadge.textContent = activeM.replace(/^gemini-/, 'G-').slice(0, 18);
-        pModelBadge.className = 'badge ' + (effPower === 'iconic' ? 'badge-indigo' : 'badge-neutral');
+        pModelBadge.textContent = 'Active Brain: ' + activeM;
       }
 
       const tLang = document.getElementById('todayContentLang');
@@ -2474,7 +2813,7 @@
       const genVoiceBtn = document.getElementById('genAiVoiceBtn');
       if (genVoiceBtn) {
         genVoiceBtn.disabled = voiceGenBusy;
-        genVoiceBtn.textContent = voiceGenBusy ? 'Generating...' : (sessionAudio && sessionAudio.source === 'ai' ? 'Regenerate Voice' : 'Auto AI Voice');
+        genVoiceBtn.textContent = voiceGenBusy ? 'Working...' : (sessionAudio && sessionAudio.source === 'ai' ? 'Regen Voice' : 'AI Voice');
       }
 
       const audioTxt = document.getElementById('audioBtnText');
@@ -2507,7 +2846,7 @@
         ? (effPower === 'iconic'
             ? ('Render ICONIC via ' + vp.toUpperCase() + (hasFallback ? ' + Waterfall' : ''))
             : ('Render via ' + vp.toUpperCase() + (hasFallback ? ' + Backup' : '')))
-        : (effPower === 'iconic' ? 'Generate Iconic Reel (Local)' : 'Generate Reel');
+        : (effPower === 'iconic' ? 'Generate Iconic Reel →' : 'Generate Reel →');
 
       const epKey = getEpKey(ep);
       const plan = normalizeShotPlan(ep);
@@ -2545,6 +2884,7 @@
 
       const grid = document.getElementById('shotsGrid');
       grid.innerHTML = '';
+      const slotHints = ['01 Hook', '02 Demo', '03 Result'];
       plan.forEach((item, idx) => {
         const shotData = sessionShots[idx];
         const isStale = !!(shotData && epKey && sessionShotEpKeys[idx] && sessionShotEpKeys[idx] !== epKey);
@@ -2552,116 +2892,34 @@
         slot.className = 'shot-card tap' + (shotData ? ' filled' : '') + (isStale ? ' stale' : '');
         slot.setAttribute('data-haptic', 'pill');
 
-        const srcPill = isStale
-          ? '<span class="shot-pill shot-pill-warn">Script Changed</span>'
+        const pillHtml = isStale
+          ? '<span class="shot-mini-pill warn">Check</span>'
           : (shotData
               ? (shotData.type === 'video'
-                  ? '<span class="shot-pill shot-pill-clip">Video Clip</span>'
+                  ? '<span class="shot-mini-pill clip">CLIP</span>'
                   : (shotData.source === 'vault'
-                      ? '<span class="shot-pill shot-pill-vault">AI Auto-Picked</span>'
-                      : '<span class="shot-pill shot-pill-apk">Attached</span>'))
-              : (item.confidence === 'vault'
-                  ? '<span class="shot-pill shot-pill-vault">Vault Match</span>'
-                  : (item.confidence === 'apk'
-                      ? '<span class="shot-pill shot-pill-apk">Exact APK Tab</span>'
-                      : (ep ? '<span class="shot-pill shot-pill-sug">Suggested Screen</span>' : '<span class="shot-pill shot-pill-sug">Waiting</span>'))));
-
-        const quoteLabel = (ep && (ep.audioMode === 'music_only' || (!ep.script && ep.visualConcept))) ? 'Visual beat: ' : 'Script line: ';
-        const quoteHtml = item.scriptLine
-          ? '<div class="shot-quote"><b>' + quoteLabel + '</b>&ldquo;' + escapeHtml(item.scriptLine) + '&rdquo;</div>'
-          : '';
+                      ? '<span class="shot-mini-pill vault">&#10003; Vault</span>'
+                      : '<span class="shot-mini-pill vault">&#10003; Ready</span>'))
+              : '<span class="shot-mini-pill sug">' + escapeHtml(item.timing) + '</span>');
 
         const thumbHtml = shotData
-          ? ('<span class="shot-check">' + (isStale ? '!' : '&#10003;') + '</span>' +
-             (shotData.dataUrl ? '<img src="' + shotData.dataUrl + '" alt="Shot ' + (idx + 1) + '" />' : '<span style="font-size:18px;font-weight:900;color:var(--accent)">&#9654;</span>') +
+          ? ((shotData.dataUrl ? '<img src="' + shotData.dataUrl + '" alt="Shot ' + (idx + 1) + '" />' : '<span style="font-size:18px;font-weight:900;color:var(--accent)">&#9654;</span>') +
              (shotData.type === 'video' ? '<span class="shot-clip-badge">CLIP</span>' : ''))
-          : '<span style="font-size:20px;font-weight:700;color:var(--accent)">+</span><span style="font-size:9.5px;font-weight:800;color:#64748B">9:16</span>';
+          : '<span style="font-size:18px;font-weight:700;color:var(--accent)">+</span><span style="font-size:9px;font-weight:700">9:16</span>';
 
-        const removeBtnHtml = shotData
-          ? '<button type="button" class="shot-act-del" data-remove="' + idx + '" data-haptic="pill">Remove</button>'
-          : '';
-
-        const shotPromptBtnHtml = (ep && Array.isArray(ep.irlShots) && ep.irlShots[idx])
-          ? '<button type="button" class="shot-act-btn" data-shot-prompt="' + idx + '" data-haptic="pill" title="Copy 5s AI Clip Prompt">5s Prompt</button>'
-          : '';
-
-        const actionsHtml = hasVault
-          ? ('<button type="button" class="shot-act-btn primary" data-vault-swap="' + idx + '" data-haptic="pill">' + (shotData ? 'Swap Vault' : 'Pick Vault') + '</button>' +
-             '<button type="button" class="shot-act-btn" data-upload="' + idx + '" data-haptic="pill">Photo / Clip</button>' +
-             shotPromptBtnHtml +
-             removeBtnHtml)
-          : ('<button type="button" class="shot-act-btn primary" data-upload="' + idx + '" data-haptic="pill">' + (shotData ? 'Replace' : 'Photo / Clip') + '</button>' +
-             shotPromptBtnHtml +
-             removeBtnHtml);
-
-        const displayScreenTitle = (shotData && (shotData.source === 'vault' || shotData.type === 'video') && shotData.screenName)
+        const displayTitle = (shotData && (shotData.source === 'vault' || shotData.type === 'video') && shotData.screenName)
           ? shotData.screenName
           : item.exactScreen;
 
         slot.innerHTML =
+          '<div class="shot-card-top">' +
+            '<span class="shot-num">' + slotHints[idx] + '</span>' +
+            pillHtml +
+          '</div>' +
           '<div class="shot-box">' + thumbHtml + '</div>' +
-          '<div class="shot-info">' +
-            '<div class="shot-meta">' +
-              '<span class="shot-pill shot-pill-num">SHOT ' + (idx + 1) + '</span>' +
-              '<span class="shot-pill shot-pill-time">' + escapeHtml(item.timing) + '</span>' +
-              srcPill +
-            '</div>' +
-            '<div class="shot-name">' + escapeHtml(displayScreenTitle) + '</div>' +
-            '<div class="shot-desc">' + escapeHtml(item.mustShow) + '</div>' +
-            quoteHtml +
-            '<div class="shot-actions">' + actionsHtml + '</div>' +
-          '</div>';
+          '<div class="shot-name">' + escapeHtml(displayTitle) + '</div>';
 
-        const openFilePicker = () => {
-          pendingShotIdx = idx;
-          showToast('Shot ' + (idx + 1) + ': ' + item.exactScreen);
-          document.getElementById('shotFileInput').click();
-        };
-
-        slot.addEventListener('click', (e) => {
-          if (e.target && e.target.closest && (e.target.closest('[data-remove]') || e.target.closest('[data-upload]') || e.target.closest('[data-vault-swap]') || e.target.closest('[data-shot-prompt]'))) return;
-          if (hasVault) openVaultPicker(idx, item.exactScreen);
-          else openFilePicker();
-        });
-
-        const swapBtn = slot.querySelector('[data-vault-swap]');
-        if (swapBtn) {
-          swapBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openVaultPicker(idx, item.exactScreen);
-          });
-        }
-
-        const upBtn = slot.querySelector('[data-upload]');
-        if (upBtn) {
-          upBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openFilePicker();
-          });
-        }
-
-        const spBtn = slot.querySelector('[data-shot-prompt]');
-        if (spBtn) {
-          spBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const promptTxt = (ep && Array.isArray(ep.irlShots) && ep.irlShots[idx]) || '';
-            document.getElementById('spModalTitle').textContent = 'Shot ' + (idx + 1) + ' • Free 5s Clip Prompt';
-            document.getElementById('spModalSub').textContent = item.exactScreen + ' (' + item.timing + ')';
-            document.getElementById('spPromptBox').value = promptTxt;
-            document.getElementById('shotPromptModal').classList.add('open');
-          });
-        }
-
-        const delBtn = slot.querySelector('[data-remove]');
-        if (delBtn) {
-          delBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            releaseShotResources(sessionShots[idx]);
-            sessionShots[idx] = null;
-            sessionShotEpKeys[idx] = null;
-            renderToday();
-          });
-        }
+        slot.addEventListener('click', () => openShotInspector(idx, item));
 
         slot.addEventListener('dragover', (e) => { e.preventDefault(); slot.classList.add('drag-over'); });
         slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
@@ -2796,8 +3054,7 @@
         if (!h.voiceKey) {
           if (!silentMode) {
             showToast('Add Sarvam API Key in Setup -> AI Engine & Backend');
-            const det = document.getElementById('aiHubDetails');
-            if (det) det.open = true;
+            openEngineSheet('voice');
           }
           return false;
         }
@@ -2805,8 +3062,7 @@
         if (!h.brainKey || (h.brainProvider || 'gemini') !== 'gemini') {
           if (!silentMode) {
             showToast('Paste your Gemini API Key in Setup -> AI Engine & Backend');
-            const det = document.getElementById('aiHubDetails');
-            if (det) det.open = true;
+            openEngineSheet('voice');
           }
           return false;
         }
@@ -2997,7 +3253,7 @@
         micRecorder.onstop = async () => {
           clearInterval(micTimerId); micTimerId = null;
           if (btn) btn.classList.remove('recording');
-          if (txt) txt.textContent = 'Record My Voice';
+          if (txt) { txt.textContent = ''; txt.style.display = 'none'; }
           if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
           if (!micChunks.length) return;
           try {
@@ -3019,11 +3275,11 @@
         micStartedAt = Date.now();
         micRecorder.start(200);
         if (btn) btn.classList.add('recording');
-        if (txt) txt.textContent = '0:00 • Stop';
+        if (txt) { txt.style.display = 'inline'; txt.textContent = '0:00'; }
         fireHaptic('click', 0.8);
         micTimerId = setInterval(() => {
           const sec = Math.floor((Date.now() - micStartedAt) / 1000);
-          if (txt) txt.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') + ' • Stop';
+          if (txt) { txt.style.display = 'inline'; txt.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
           if (sec >= 55 && micRecorder && micRecorder.state === 'recording') micRecorder.stop();
         }, 300);
       } catch (err) {
@@ -3433,17 +3689,176 @@
         fireHaptic('warn', 0.75); showToast('Error: ' + err.message);
       }
     }
-    document.querySelectorAll('#studioPowerBar .power-btn').forEach(btn => {
+    // =========================================================================
+    // 9. LUXURY UI CONTROLLERS (DUAL THEME, MOTION, ENGINE SHEET, SHOT INSPECTOR)
+    // =========================================================================
+    function applyUiThemeAndMotion() {
+      const th = (state.uiTheme === 'aurora') ? 'aurora' : 'obsidian';
+      const calm = (state.uiMotion === 'calm');
+      document.body.setAttribute('data-ui-theme', th);
+      document.body.classList.toggle('calm-motion', calm);
+      const metaC = document.getElementById('metaThemeColor');
+      if (metaC) metaC.setAttribute('content', th === 'aurora' ? '#0A0716' : '#090A0F');
+      document.querySelectorAll('[data-set-theme]').forEach(b => {
+        const isAct = b.getAttribute('data-set-theme') === th;
+        b.classList.toggle('active', isAct);
+        if (b.id === 'savedThemeObsidian' || b.id === 'savedThemeAurora') {
+          b.className = 'btn ' + (isAct ? 'btn-primary' : 'btn-ghost') + ' btn-sm tap';
+        }
+      });
+      const mVal = document.getElementById('prefMotionVal');
+      if (mVal) {
+        mVal.textContent = calm ? 'Calm' : 'Live';
+        mVal.className = 'badge ' + (calm ? 'badge-neutral' : 'badge-green');
+      }
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.uiTheme = btn.getAttribute('data-set-theme') === 'aurora' ? 'aurora' : 'obsidian';
+        saveState();
+        applyUiThemeAndMotion();
+        showToast(state.uiTheme === 'aurora' ? 'Aurora Red-Carpet Theme' : 'Obsidian Pro Theme');
+      });
+    });
+
+    document.querySelectorAll('[data-toggle-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.uiTheme = (state.uiTheme === 'aurora') ? 'obsidian' : 'aurora';
+        saveState();
+        applyUiThemeAndMotion();
+        showToast(state.uiTheme === 'aurora' ? 'Aurora Red-Carpet Theme' : 'Obsidian Pro Theme');
+      });
+    });
+
+    document.getElementById('prefMotionRow').addEventListener('click', () => {
+      state.uiMotion = (state.uiMotion === 'calm') ? 'live' : 'calm';
+      saveState();
+      applyUiThemeAndMotion();
+      showToast(state.uiMotion === 'calm' ? 'Calm Motion (Zero Animation)' : 'Live Red-Carpet Motion');
+    });
+
+    // Engine Settings Bottom Sheet
+    function switchEngineTab(etab) {
+      ['brain', 'video', 'voice'].forEach(t => {
+        const panel = document.getElementById('enginePanel-' + t);
+        if (panel) panel.style.display = (t === etab) ? 'block' : 'none';
+      });
+      document.querySelectorAll('#engineSheetTabs .engine-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-etab') === etab);
+      });
+    }
+    function openEngineSheet(etab) {
+      switchEngineTab(etab || 'brain');
+      document.getElementById('engineSettingsModal').classList.add('open');
+    }
+    function closeEngineSheet() {
+      document.getElementById('engineSettingsModal').classList.remove('open');
+    }
+    document.querySelectorAll('[data-open-engine]').forEach(row => {
+      row.addEventListener('click', () => openEngineSheet(row.getAttribute('data-open-engine')));
+    });
+    document.querySelectorAll('#engineSheetTabs .engine-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchEngineTab(btn.getAttribute('data-etab')));
+    });
+    document.getElementById('engModalClose').addEventListener('click', closeEngineSheet);
+    document.getElementById('engineSettingsModal').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'engineSettingsModal') closeEngineSheet();
+    });
+
+    // Power Mode Sheet
+    document.getElementById('openPowerSheetBtn').addEventListener('click', () => {
+      document.getElementById('powerModeModal').classList.add('open');
+    });
+    document.getElementById('pmModalClose').addEventListener('click', () => {
+      document.getElementById('powerModeModal').classList.remove('open');
+    });
+    document.getElementById('powerModeModal').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'powerModeModal') document.getElementById('powerModeModal').classList.remove('open');
+    });
+    document.querySelectorAll('#studioPowerBar .power-opt-card').forEach(btn => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.pmode || 'saver';
         state.hub.powerMode = mode;
         saveState();
         renderToday();
+        document.getElementById('powerModeModal').classList.remove('open');
         const msg = mode === 'iconic'
-          ? 'Iconic Pro ON — full Pro model, high reasoning & zero silent downgrade'
+          ? 'Iconic Pro ON — Pro model, high reasoning & zero silent downgrade'
           : (mode === 'creator' ? 'Creator Mode ON — balanced daily + multi-API waterfall' : 'Saver Mode ON — ₹0 free Vault + 5s hook workflow');
         showToast(msg);
       });
+    });
+
+    // Shot Inspector Bottom Sheet
+    let inspectingShotIdx = 0;
+    let inspectingShotItem = null;
+    function openShotInspector(idx, item) {
+      inspectingShotIdx = idx;
+      inspectingShotItem = item;
+      const shotData = sessionShots[idx];
+      const ep = state.todayEp;
+      const hasVault = Array.isArray(state.vaultIndex) && state.vaultIndex.length > 0;
+      const labels = ['Shot 01 • Hook', 'Shot 02 • Demo', 'Shot 03 • Result'];
+
+      document.getElementById('siModalTitle').textContent = labels[idx] || ('Shot ' + (idx + 1));
+      document.getElementById('siModalTiming').textContent = (item.timing || '') + (shotData && shotData.source === 'vault' ? ' • AI Auto-Picked from Vault' : '');
+      document.getElementById('siScreenName').textContent = (shotData && shotData.screenName) || item.exactScreen || ('Screen ' + (idx + 1));
+      document.getElementById('siMustShow').textContent = item.mustShow || '';
+
+      const qBox = document.getElementById('siQuoteBox');
+      if (item.scriptLine) {
+        const qLbl = (ep && (ep.audioMode === 'music_only' || (!ep.script && ep.visualConcept))) ? 'Visual beat: ' : 'Script moment: ';
+        qBox.innerHTML = '<b style="color:var(--ink)">' + qLbl + '</b>&ldquo;' + escapeHtml(item.scriptLine) + '&rdquo;';
+        qBox.style.display = 'block';
+      } else {
+        qBox.style.display = 'none';
+      }
+
+      const tBox = document.getElementById('siThumbBox');
+      tBox.innerHTML = shotData
+        ? (shotData.dataUrl ? '<img src="' + shotData.dataUrl + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />' : '<span style="font-size:22px;color:var(--accent)">&#9654;</span>')
+        : '<span style="font-size:24px;color:var(--accent)">+</span>';
+
+      document.getElementById('siVaultBtn').style.display = hasVault ? 'inline-flex' : 'none';
+      document.getElementById('siVaultBtn').textContent = shotData ? 'Swap from UI Vault' : 'Pick from UI Vault';
+      document.getElementById('siPromptBtn').style.display = (ep && Array.isArray(ep.irlShots) && ep.irlShots[idx]) ? 'inline-flex' : 'none';
+      document.getElementById('siRemoveBtn').style.display = shotData ? 'block' : 'none';
+      document.getElementById('shotInspectorModal').classList.add('open');
+    }
+
+    function closeShotInspector() {
+      document.getElementById('shotInspectorModal').classList.remove('open');
+    }
+    document.getElementById('siModalClose').addEventListener('click', closeShotInspector);
+    document.getElementById('shotInspectorModal').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'shotInspectorModal') closeShotInspector();
+    });
+    document.getElementById('siVaultBtn').addEventListener('click', () => {
+      closeShotInspector();
+      openVaultPicker(inspectingShotIdx, (inspectingShotItem && inspectingShotItem.exactScreen) || '');
+    });
+    document.getElementById('siUploadBtn').addEventListener('click', () => {
+      closeShotInspector();
+      pendingShotIdx = inspectingShotIdx;
+      document.getElementById('shotFileInput').click();
+    });
+    document.getElementById('siPromptBtn').addEventListener('click', () => {
+      closeShotInspector();
+      const ep = state.todayEp;
+      const promptTxt = (ep && Array.isArray(ep.irlShots) && ep.irlShots[inspectingShotIdx]) || '';
+      document.getElementById('spModalTitle').textContent = 'Shot ' + (inspectingShotIdx + 1) + ' • Free 5s Clip Prompt';
+      document.getElementById('spModalSub').textContent = ((inspectingShotItem && inspectingShotItem.exactScreen) || '') + ' (' + ((inspectingShotItem && inspectingShotItem.timing) || '') + ')';
+      document.getElementById('spPromptBox').value = promptTxt;
+      document.getElementById('shotPromptModal').classList.add('open');
+    });
+    document.getElementById('siRemoveBtn').addEventListener('click', () => {
+      releaseShotResources(sessionShots[inspectingShotIdx]);
+      sessionShots[inspectingShotIdx] = null;
+      sessionShotEpKeys[inspectingShotIdx] = null;
+      closeShotInspector();
+      renderToday();
+      showToast('Shot removed');
     });
 
     document.getElementById('spModalClose').addEventListener('click', () => {
@@ -3701,7 +4116,7 @@
           : (untaggedCount > 0 ? ('Auto-Tag ' + untaggedCount + ' with AI') : 'Re-Tag All with AI');
       }
       if (!grid) return;
-      grid.style.display = list.length > 0 ? 'grid' : 'none';
+      grid.style.display = list.length > 0 ? 'flex' : 'none';
       grid.innerHTML = '';
 
       list.forEach(item => {
@@ -3808,8 +4223,7 @@
       if (!state.hub || !state.hub.brainKey) {
         fireHaptic('warn', 0.7);
         showToast('Add Gemini or OpenAI Key in AI Engine & Backend first');
-        const det = document.getElementById('aiHubDetails');
-        if (det) det.open = true;
+        openEngineSheet('brain');
         return;
       }
 
@@ -4234,7 +4648,7 @@
       if (state.todayEp && Array.isArray(state.vaultIndex) && state.vaultIndex.length && !sessionShots.some(Boolean)) {
         await autoApplyVaultToEpisode(state.todayEp);
       }
-      renderWelcome(); renderSetup(); renderVaultSetup(); renderToday(); renderPreview(); renderSaved();
+      applyUiThemeAndMotion(); renderWelcome(); renderSetup(); renderVaultSetup(); renderToday(); renderPreview(); renderSaved();
       const plugin = getPlugin();
       if (plugin && plugin.getTodayReelInfo) {
         try {
