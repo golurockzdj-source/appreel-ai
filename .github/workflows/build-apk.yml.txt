@@ -62,6 +62,76 @@ jobs:
           rm -rf android
           npx cap add android
 
+      - name: Generate & Inject 3D Android Launcher Icons
+        run: |
+          if [ ! -f "www/icon.png" ]; then
+            echo "NOTE: www/icon.png not found — using default Capacitor icon."
+            exit 0
+          fi
+
+          python3 -m pip install --quiet pillow
+          python3 - << 'PYICON'
+          import os
+          from PIL import Image, ImageOps
+
+          src_path = "www/icon.png"
+          img = Image.open(src_path).convert("RGBA")
+
+          # Smart-trim solid white or fully transparent outer margin so the 3D icon fills cleanly
+          bg = Image.new("RGBA", img.size, (255, 255, 255, 255))
+          diff = Image.new("L", img.size, 0)
+          px = img.load()
+          dpx = diff.load()
+          w, h = img.size
+          for y in range(h):
+              for x in range(w):
+                  r, g, b, a = px[x, y]
+                  if a > 15 and not (r > 246 and g > 246 and b > 246):
+                      dpx[x, y] = 255
+          bbox = diff.getbbox()
+          if bbox:
+              img = img.crop(bbox)
+
+          # Make square canvas with tiny crisp margin
+          side = max(img.size)
+          sq = Image.new("RGBA", (side, side), (255, 255, 255, 0))
+          sq.paste(img, ((side - img.width) // 2, (side - img.height) // 2), img)
+
+          # White-backed square for legacy ic_launcher & ic_launcher_round
+          sq_white = Image.new("RGBA", (side, side), (255, 255, 255, 255))
+          sq_white.paste(sq, (0, 0), sq)
+
+          # Adaptive foreground needs ~66% safe zone inside 108dp canvas
+          fg_side = int(round(side / 0.68))
+          fg_canvas = Image.new("RGBA", (fg_side, fg_side), (255, 255, 255, 0))
+          fg_canvas.paste(sq, ((fg_side - side) // 2, (fg_side - side) // 2), sq)
+
+          densities = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+
+          res_root = "android/app/src/main/res"
+          for folder, (leg_sz, fg_sz) in densities.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              leg = sq_white.resize((leg_sz, leg_sz), Image.LANCZOS)
+              leg.save(os.path.join(out_dir, "ic_launcher.png"), "PNG")
+              leg.save(os.path.join(out_dir, "ic_launcher_round.png"), "PNG")
+              fg = fg_canvas.resize((fg_sz, fg_sz), Image.LANCZOS)
+              fg.save(os.path.join(out_dir, "ic_launcher_foreground.png"), "PNG")
+
+          bg_xml = os.path.join(res_root, "values", "ic_launcher_background.xml")
+          os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
+          with open(bg_xml, "w", encoding="utf-8") as bf:
+              bf.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FFFFFF</color>\n</resources>\n')
+
+          print("Injected 3D launcher icons across all Android mipmap densities!")
+          PYICON
+
       - name: Inject Native AppReelPlugin, MainActivity & Permissions
         run: |
           JAVA_DIR="android/app/src/main/java/com/appreel/ai"
