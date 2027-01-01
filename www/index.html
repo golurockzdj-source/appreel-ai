@@ -405,6 +405,57 @@
       font-weight: 900; padding: 2px 4px; border-radius: 5px; letter-spacing: 0.4px;
     }
 
+    /* 3-TIER STUDIO POWER MODE (SAVER / CREATOR / ICONIC) */
+    .power-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: #E2E8F0; border-radius: 14px; padding: 4px;
+      margin-bottom: 12px;
+    }
+    .power-btn {
+      border: none; background: transparent; border-radius: 10px;
+      padding: 8px 6px; font-size: 12px; font-weight: 800; color: var(--muted);
+      cursor: pointer; transition: all var(--ease);
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+    }
+    .power-btn small { font-size: 9.5px; font-weight: 700; opacity: 0.78; }
+    .power-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(15,23,42,0.10); }
+    .power-btn.active[data-pmode="saver"] { color: #047857; }
+    .power-btn.active[data-pmode="creator"] { color: var(--accent); }
+    .power-btn.active[data-pmode="iconic"] {
+      background: linear-gradient(135deg, #1E1B4B 0%, #4F46E5 55%, #E11D48 100%);
+      color: #FFFFFF; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.34);
+    }
+    .power-btn.active[data-pmode="iconic"] small { opacity: 0.92; color: #FDE68A; }
+    .power-hint-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: -6px 0 12px; padding: 7px 11px; border-radius: 11px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 11.2px; color: var(--muted); font-weight: 700;
+    }
+    .power-hint-row.iconic {
+      background: linear-gradient(90deg, #EEF2FF 0%, #FFF1F2 100%);
+      border-color: rgba(79, 70, 229, 0.28); color: #312E81;
+    }
+    .model-fetch-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin-top: 6px;
+    }
+    .tool-link-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .tool-link-card {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 10px 6px; border-radius: 12px; text-decoration: none;
+      background: var(--matte); border: 1px solid var(--line-strong); color: var(--ink);
+      font-size: 12px; font-weight: 800; text-align: center;
+    }
+    .tool-link-card small { font-size: 9.8px; color: var(--muted); font-weight: 700; }
+    .iconic-err-box {
+      padding: 11px 12px; border-radius: 12px; background: #FEF2F2;
+      border: 1px solid #FECACA; color: #991B1B; font-size: 12px;
+      font-weight: 700; line-height: 1.45; margin-bottom: 12px; word-break: break-word;
+    }
+
+
     @media (min-width: 960px) {
       .vault-grid { grid-template-columns: repeat(4, 1fr); }
     }
@@ -819,7 +870,7 @@
         </summary>
 
         <div class="hub-block">
-          <label class="hub-lbl">1. Brain &amp; Video Analysis (Gemini / OpenAI)</label>
+          <label class="hub-lbl">1. Brain, Live Model Picker &amp; Reasoning</label>
           <div class="row2" style="margin-bottom:6px">
             <select id="hubBrainProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
               <option value="gemini">Google Gemini</option>
@@ -827,20 +878,47 @@
             </select>
             <input id="hubBrainKey" class="field" style="padding:9px 10px;font-size:12.5px" type="password" placeholder="API Key" />
           </div>
-          <div class="sub" style="font-size:11px">Saved locally on device. Free key: aistudio.google.com/apikey</div>
+          <div class="model-fetch-row">
+            <select id="hubBrainModel" class="select-pill" style="padding:8px 10px;font-size:12px">
+              <option value="auto">Auto Best Model (by Power Mode)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (Pro High Power)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Fast Studio)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra Fast)</option>
+            </select>
+            <button id="fetchLiveModelsBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="click" style="width:auto;white-space:nowrap;padding:8px 10px;font-size:11.5px">Fetch Models</button>
+          </div>
+          <div class="row2" style="margin-top:6px;margin-bottom:6px">
+            <input id="hubCustomModel" class="field" style="padding:8px 10px;font-size:12px" type="text" placeholder="Custom Model ID (opt)" />
+            <select id="hubReasoningMode" class="select-pill" style="padding:8px 10px;font-size:12px">
+              <option value="auto">Reasoning: Auto</option>
+              <option value="fast">Reasoning: Fast</option>
+              <option value="high">Reasoning: High Pro</option>
+            </select>
+          </div>
+          <div id="liveModelsStatus" class="sub" style="font-size:10.8px">Tap Fetch Models to load all live Pro &amp; Flash models unlocked on your key.</div>
         </div>
 
         <div class="hub-block">
-          <label class="hub-lbl">2. Video Render Engine (BYOK)</label>
-          <div class="row2" style="margin-bottom:8px">
+          <label class="hub-lbl">2. Video Engine &amp; Multi-API Waterfall</label>
+          <div class="row2" style="margin-bottom:6px">
             <select id="hubVideoProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
               <option value="local">On-Device (Free)</option>
               <option value="veo">Google Veo</option>
-              <option value="fal">fal.ai (Kling / Veo)</option>
-              <option value="kling">Kling Direct</option>
-              <option value="runway">Runway</option>
+              <option value="fal">fal.ai (Kling Pro / Std)</option>
+              <option value="runway">Runway (Gen-3 / Gen-4)</option>
+              <option value="huggingface">Hugging Face (Wan / LTX)</option>
             </select>
-            <input id="hubVideoKey" class="field" style="padding:9px 10px;font-size:12.5px" type="password" placeholder="Video Key (opt)" />
+            <input id="hubVideoKey" class="field" style="padding:9px 10px;font-size:12.5px" type="password" placeholder="Primary Video Key" />
+          </div>
+          <div class="row2" style="margin-bottom:8px">
+            <select id="hubFallbackProvider" class="select-pill" style="padding:8px 10px;font-size:12px">
+              <option value="none">Backup Waterfall: None</option>
+              <option value="fal">Backup: fal.ai</option>
+              <option value="veo">Backup: Google Veo</option>
+              <option value="runway">Backup: Runway</option>
+              <option value="huggingface">Backup: Hugging Face</option>
+            </select>
+            <input id="hubFallbackKey" class="field" style="padding:8px 10px;font-size:12px" type="password" placeholder="Backup Key (opt)" />
           </div>
           <select id="hubVisualStyle" class="select-pill" style="padding:9px 10px;font-size:12.5px;margin-bottom:8px">
             <option value="irl_synthetic">Photorealistic IRL Synthetic (Default)</option>
@@ -927,6 +1005,23 @@
     <div class="seg">
       <button id="btnModeDaily" type="button" class="seg-btn active" data-haptic="tab">Daily Episode</button>
       <button id="btnModeRemix" type="button" class="seg-btn" data-haptic="tab">Viral Remix</button>
+    </div>
+
+    <!-- 3-TIER STUDIO POWER MODE (ZERO THROTTLE FOR PRO DEVS) -->
+    <div class="power-bar" id="studioPowerBar">
+      <button type="button" class="power-btn tap" data-pmode="saver" data-haptic="pill">
+        <span>Saver</span><small>&#8377;0 Free</small>
+      </button>
+      <button type="button" class="power-btn tap" data-pmode="creator" data-haptic="pill">
+        <span>Creator</span><small>Balanced</small>
+      </button>
+      <button type="button" class="power-btn tap" data-pmode="iconic" data-haptic="pill">
+        <span>Iconic</span><small>Full Pro</small>
+      </button>
+    </div>
+    <div id="powerHintRow" class="power-hint-row">
+      <span id="powerHintText">Saver Mode: &#8377;0 Free &bull; Vault Screens + 5s Hook + AI Voice</span>
+      <span id="powerModelBadge" class="badge badge-neutral" style="font-size:10px;padding:2px 7px">Auto</span>
     </div>
 
     <!-- VIRAL REMIX CARD (ONLY IN REMIX MODE) -->
@@ -1286,6 +1381,51 @@
     </div>
   </div>
 
+  <!-- ZERO-COST SHOT PROMPT + FREE VIDEO TOOL HELPER MODAL -->
+  <div id="shotPromptModal" class="modal-bg">
+    <div class="modal" style="max-height:80vh">
+      <div class="modal-hd">
+        <div style="min-width:0">
+          <h3 id="spModalTitle">Shot 1 &bull; Free 5s Clip Prompt</h3>
+          <div id="spModalSub" class="sub" style="font-size:11.5px;margin-top:2px">Copy prompt, generate 5s 9:16 clip free, then drop back into this slot</div>
+        </div>
+        <button type="button" class="btn-icon" id="spModalClose" data-haptic="pill">&times;</button>
+      </div>
+      <div style="padding:14px 16px 18px;overflow-y:auto">
+        <label class="hub-lbl" style="margin-bottom:5px">AI Video Prompt (Optimized for 5s 9:16)</label>
+        <textarea id="spPromptBox" class="field" rows="4" style="font-size:12px;margin-bottom:10px"></textarea>
+        <button id="spCopyPromptBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="success">Copy Shot Prompt</button>
+        <div class="label-caps" style="margin-top:14px;margin-bottom:2px">Open Free Web Generator (9:16 &bull; 5s)</div>
+        <div class="tool-link-grid">
+          <a class="tool-link-card tap" href="https://klingai.com" target="_blank" rel="noopener noreferrer"><span>Kling AI</span><small>IRL + 5s</small></a>
+          <a class="tool-link-card tap" href="https://app.pixverse.ai" target="_blank" rel="noopener noreferrer"><span>PixVerse</span><small>Daily Free</small></a>
+          <a class="tool-link-card tap" href="https://hailuoai.video" target="_blank" rel="noopener noreferrer"><span>Hailuo AI</span><small>Cinematic</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ICONIC GUARD MODAL (ZERO SILENT DOWNGRADE IN PRO MODE) -->
+  <div id="iconicGuardModal" class="modal-bg">
+    <div class="modal" style="max-height:74vh">
+      <div class="modal-hd">
+        <h3>Iconic Mode &bull; Cloud Render Paused</h3>
+        <button type="button" class="btn-icon" id="igModalClose" data-haptic="pill">&times;</button>
+      </div>
+      <div style="padding:14px 16px 18px">
+        <div id="igErrorDetail" class="iconic-err-box">Cloud video API returned an error.</div>
+        <div class="sub" style="margin-bottom:14px">
+          <b>Zero Silent Downgrade is ON:</b> AppReel AI will not silently swap your Iconic Pro render to static screens without your permission. Choose how to continue:
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button id="igRetryBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="click">Retry Cloud Pro Render</button>
+          <button id="igVaultFallbackBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill">Use Vault Screens + AI Voice Instead</button>
+          <button id="igCancelBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="color:var(--muted)">Cancel &amp; Check API Keys</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast">Done</div>
 
   <script>
@@ -1311,7 +1451,9 @@
           p.hub = Object.assign({
             brainProvider: 'gemini', brainKey: '', videoProvider: 'local', videoKey: '',
             visualStyle: 'irl_synthetic', relayUrl: '', hapticLevel: 'crisp',
-            voiceProvider: 'gemini_tts', voiceKey: '', voicePersona: 'Puck', voiceAuto: true
+            voiceProvider: 'gemini_tts', voiceKey: '', voicePersona: 'Puck', voiceAuto: true,
+            powerMode: 'auto', brainModel: 'auto', customModel: '', reasoningMode: 'auto',
+            fallbackProvider: 'none', fallbackKey: '', fetchedModels: []
           }, p.hub || {});
           if (!p.pubLang) p.pubLang = 'hinglish';
           if (!Array.isArray(p.pastCasts)) p.pastCasts = [];
@@ -1338,7 +1480,9 @@
         hub: {
           brainProvider: 'gemini', brainKey: '', videoProvider: 'local', videoKey: '',
           visualStyle: 'irl_synthetic', relayUrl: '', hapticLevel: 'crisp',
-          voiceProvider: 'gemini_tts', voiceKey: '', voicePersona: 'Puck', voiceAuto: true
+          voiceProvider: 'gemini_tts', voiceKey: '', voicePersona: 'Puck', voiceAuto: true,
+          powerMode: 'auto', brainModel: 'auto', customModel: '', reasoningMode: 'auto',
+          fallbackProvider: 'none', fallbackKey: '', fetchedModels: []
         }
       };
     }
@@ -1542,6 +1686,15 @@
       document.getElementById('hubVideoKey').value = h.videoKey || '';
       document.getElementById('hubVisualStyle').value = h.visualStyle || 'irl_synthetic';
       document.getElementById('hubRelayUrl').value = h.relayUrl || '';
+      populateBrainModelSelect(h.fetchedModels || []);
+      document.getElementById('hubBrainModel').value = h.brainModel || 'auto';
+      if (document.getElementById('hubBrainModel').value !== (h.brainModel || 'auto')) {
+        document.getElementById('hubBrainModel').value = 'auto';
+      }
+      document.getElementById('hubCustomModel').value = h.customModel || '';
+      document.getElementById('hubReasoningMode').value = h.reasoningMode || 'auto';
+      document.getElementById('hubFallbackProvider').value = h.fallbackProvider || 'none';
+      document.getElementById('hubFallbackKey').value = h.fallbackKey || '';
       document.getElementById('hubVoiceProvider').value = h.voiceProvider || 'gemini_tts';
       document.getElementById('hubVoicePersona').value = h.voicePersona || 'Puck';
       document.getElementById('hubVoiceKey').value = h.voiceKey || '';
@@ -1549,7 +1702,7 @@
       document.getElementById('hubVoiceAuto').checked = h.voiceAuto !== false;
       document.querySelectorAll('#hapticSegBar .haptic-btn').forEach(b => b.classList.toggle('active', b.dataset.hlevel === (h.hapticLevel || 'crisp')));
 
-      const conn = (h.brainKey ? 1 : 0) + (h.videoKey ? 1 : 0) + (h.voiceKey ? 1 : 0) + (h.relayUrl ? 1 : 0);
+      const conn = (h.brainKey ? 1 : 0) + (h.videoKey ? 1 : 0) + (h.fallbackKey ? 1 : 0) + (h.voiceKey ? 1 : 0) + (h.relayUrl ? 1 : 0);
       const hp = document.getElementById('hubStatusPill');
       hp.className = conn > 0 ? 'badge badge-green' : 'badge badge-neutral';
       hp.textContent = conn > 0 ? (conn + ' Connected \u25BE') : 'Setup \u25BE';
@@ -1595,6 +1748,11 @@
       state.hub.videoKey = document.getElementById('hubVideoKey').value.trim();
       state.hub.visualStyle = document.getElementById('hubVisualStyle').value;
       state.hub.relayUrl = document.getElementById('hubRelayUrl').value.trim().replace(/\/+$/, '');
+      state.hub.brainModel = document.getElementById('hubBrainModel').value || 'auto';
+      state.hub.customModel = document.getElementById('hubCustomModel').value.trim();
+      state.hub.reasoningMode = document.getElementById('hubReasoningMode').value || 'auto';
+      state.hub.fallbackProvider = document.getElementById('hubFallbackProvider').value || 'none';
+      state.hub.fallbackKey = document.getElementById('hubFallbackKey').value.trim();
       state.hub.voiceProvider = document.getElementById('hubVoiceProvider').value;
       state.hub.voicePersona = document.getElementById('hubVoicePersona').value;
       state.hub.voiceKey = document.getElementById('hubVoiceKey').value.trim();
@@ -1664,9 +1822,135 @@
       return '';
     }
 
-    async function callBrainJson(promptText, extraParts) {
+    function getSuggestedPowerMode() {
+      const h = (state && state.hub) || {};
+      const hasPrimaryVid = h.videoProvider && h.videoProvider !== 'local' && !!(h.videoKey || (h.videoProvider === 'veo' && h.brainKey));
+      const hasBackupVid = h.fallbackProvider && h.fallbackProvider !== 'none' && !!h.fallbackKey;
+      const pickedPro = String(h.customModel || h.brainModel || '').toLowerCase().includes('pro');
+      if ((hasPrimaryVid && (hasBackupVid || pickedPro)) || h.reasoningMode === 'high') return 'iconic';
+      if (hasPrimaryVid) return 'creator';
+      return 'saver';
+    }
+
+    function getEffectivePowerMode() {
+      const saved = (state && state.hub && state.hub.powerMode) || 'auto';
+      if (saved === 'saver' || saved === 'creator' || saved === 'iconic') return saved;
+      return getSuggestedPowerMode();
+    }
+
+    function populateBrainModelSelect(fetchedList) {
+      const sel = document.getElementById('hubBrainModel');
+      if (!sel) return;
+      const prev = sel.value || (state.hub && state.hub.brainModel) || 'auto';
+      const prov = (document.getElementById('hubBrainProvider') && document.getElementById('hubBrainProvider').value) || (state.hub && state.hub.brainProvider) || 'gemini';
+      const baseOpts = (prov === 'openai')
+        ? [
+            { id: 'auto', label: 'Auto Best Model (by Power Mode)' },
+            { id: 'gpt-4o', label: 'gpt-4o (Pro High Power)' },
+            { id: 'gpt-4o-mini', label: 'gpt-4o-mini (Fast Saver)' }
+          ]
+        : [
+            { id: 'auto', label: 'Auto Best Model (by Power Mode)' },
+            { id: 'gemini-2.5-pro', label: 'gemini-2.5-pro (Pro High Power)' },
+            { id: 'gemini-2.5-flash', label: 'gemini-2.5-flash (Fast Studio)' },
+            { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (Ultra Fast)' }
+          ];
+      const seen = new Set(baseOpts.map(o => o.id));
+      const combined = baseOpts.slice();
+      (Array.isArray(fetchedList) ? fetchedList : []).forEach(mId => {
+        const clean = String(mId || '').replace(/^models\//, '').trim();
+        if (clean && !seen.has(clean)) {
+          seen.add(clean);
+          const tag = clean.includes('pro') ? ' (Live Pro)' : (clean.includes('lite') ? ' (Live Lite)' : ' (Live)');
+          combined.push({ id: clean, label: clean + tag });
+        }
+      });
+      sel.innerHTML = '';
+      combined.forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o.id;
+        opt.textContent = o.label;
+        sel.appendChild(opt);
+      });
+      sel.value = seen.has(prev) ? prev : 'auto';
+    }
+
+    async function fetchLiveModelsForKey() {
+      const btn = document.getElementById('fetchLiveModelsBtn');
+      const statusEl = document.getElementById('liveModelsStatus');
+      const prov = document.getElementById('hubBrainProvider').value || 'gemini';
+      const key = (document.getElementById('hubBrainKey').value || (state.hub && state.hub.brainKey) || '').trim();
+      if (!key) {
+        fireHaptic('warn', 0.7);
+        showToast('Paste your API Key first');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Fetching...';
+      if (statusEl) statusEl.textContent = 'Checking live models unlocked on your key...';
+
+      try {
+        let liveIds = [];
+        if (prov === 'openai') {
+          const resp = await fetch('https://api.openai.com/v1/models', {
+            headers: { 'Authorization': 'Bearer ' + key }
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + resp.status));
+          liveIds = (data.data || [])
+            .map(m => String(m.id || ''))
+            .filter(n => /^(gpt-4|gpt-5|o1|o3|o4)/i.test(n) && !n.includes('realtime') && !n.includes('audio') && !n.includes('transcribe') && !n.includes('tts'))
+            .sort((a, b) => b.localeCompare(a))
+            .slice(0, 20);
+        } else {
+          const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key));
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + resp.status));
+          liveIds = (data.models || [])
+            .filter(m => m && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map(m => String(m.name || '').replace(/^models\//, ''))
+            .filter(n => n.includes('gemini') && !n.includes('2.0') && !n.includes('1.5') && !n.includes('1.0') && !n.includes('image') && !n.includes('audio') && !n.includes('tts') && !n.includes('embedding'))
+            .sort((a, b) => {
+              const ap = a.includes('pro') ? 1 : 0;
+              const bp = b.includes('pro') ? 1 : 0;
+              if (ap !== bp) return bp - ap;
+              return b.localeCompare(a);
+            })
+            .slice(0, 25);
+        }
+
+        state.hub.fetchedModels = liveIds;
+        saveState();
+        populateBrainModelSelect(liveIds);
+        if (statusEl) {
+          const proCount = liveIds.filter(x => x.includes('pro') || x.startsWith('gpt-5') || x === 'gpt-4o').length;
+          statusEl.textContent = 'Loaded ' + liveIds.length + ' live models (' + proCount + ' Pro / high-power unlocked).';
+        }
+        fireHaptic('success', 0.7);
+        showToast('Loaded ' + liveIds.length + ' live models!');
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Fetch failed: ' + err.message.slice(0, 90);
+        fireHaptic('warn', 0.75);
+        showToast('Could not fetch models: ' + err.message.slice(0, 65));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Fetch Models';
+      }
+    }
+
+    document.getElementById('fetchLiveModelsBtn').addEventListener('click', fetchLiveModelsForKey);
+    document.getElementById('hubBrainProvider').addEventListener('change', () => populateBrainModelSelect([]));
+
+    async function callBrainJson(promptText, extraParts, opts) {
       const key = state.hub && state.hub.brainKey;
       if (!key) return { ok: false, error: 'No API Key configured. Open Setup -> AI Engine & Backend and paste your Gemini Key.' };
+
+      const taskType = (opts && opts.taskType) || 'creative';
+      const pMode = getEffectivePowerMode();
+      const customId = String((state.hub && state.hub.customModel) || '').replace(/^models\//, '').trim();
+      const pickedId = String((state.hub && state.hub.brainModel) || 'auto').replace(/^models\//, '').trim();
+      const reasonPref = (state.hub && state.hub.reasoningMode) || 'auto';
+      const useHighReason = (taskType !== 'vision_tag') && (reasonPref === 'high' || (reasonPref === 'auto' && pMode === 'iconic'));
 
       if ((state.hub.brainProvider || 'gemini') === 'openai') {
         try {
@@ -1676,33 +1960,50 @@
             extraParts.forEach(pt => {
               if (pt && pt.text) blocks.push({ type: 'text', text: pt.text });
               else if (pt && pt.inlineData && pt.inlineData.data && String(pt.inlineData.mimeType || '').startsWith('image/')) {
-                blocks.push({ type: 'image_url', image_url: { url: 'data:' + pt.inlineData.mimeType + ';base64,' + pt.inlineData.data, detail: 'low' } });
+                blocks.push({ type: 'image_url', image_url: { url: 'data:' + pt.inlineData.mimeType + ';base64,' + pt.inlineData.data, detail: pMode === 'iconic' ? 'high' : 'low' } });
               }
             });
             blocks.push({ type: 'text', text: promptText });
             userContent = blocks;
           }
+          const oaModel = customId || (pickedId !== 'auto' ? pickedId : (taskType === 'vision_tag' ? 'gpt-4o-mini' : (pMode === 'iconic' ? 'gpt-4o' : 'gpt-4o-mini')));
           const resp = await fetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
             body: JSON.stringify({
-              model: 'gpt-4o-mini',
+              model: oaModel,
               response_format: { type: 'json_object' },
               messages: [{ role: 'user', content: userContent }]
             })
           });
           const d = await resp.json();
-          if (!resp.ok) return { ok: false, error: 'OpenAI Error: ' + (d.error && d.error.message ? d.error.message : resp.status) };
+          if (!resp.ok) return { ok: false, error: 'OpenAI (' + oaModel + '): ' + (d.error && d.error.message ? d.error.message : resp.status) };
           const txt = d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-          if (txt) return { ok: true, data: JSON.parse(txt.replace(/```json|```/g, '').trim()) };
+          if (txt) return { ok: true, modelUsed: oaModel, data: JSON.parse(txt.replace(/```json|```/g, '').trim()) };
         } catch (e) {
           return { ok: false, error: 'Network error calling OpenAI: ' + e.message };
         }
         return { ok: false, error: 'Empty OpenAI response' };
       }
 
-      // Google Gemini — uses active Flash models + auto-discovers live models if Google retires an older ID
-      const defaultModels = ['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
+      // Google Gemini — honors Custom Model ID, Live Model Picker, Power Mode (Pro for Iconic, Flash for Saver/Vault) + High Reasoning!
+      const candidateModels = [];
+      if (customId) candidateModels.push(customId);
+      if (pickedId && pickedId !== 'auto') candidateModels.push(pickedId);
+
+      if (taskType === 'vision_tag') {
+        candidateModels.push('gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite');
+      } else if (pMode === 'iconic') {
+        // Iconic mode prioritizes highest Pro models first and NEVER silently downgrades to Flash-Lite!
+        const livePros = (state.hub.fetchedModels || []).filter(n => n.includes('pro')).slice(0, 2);
+        livePros.forEach(lp => candidateModels.push(lp));
+        candidateModels.push('gemini-2.5-pro', 'gemini-2.5-flash');
+      } else if (pMode === 'creator') {
+        candidateModels.push('gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-3.5-flash-lite');
+      } else {
+        candidateModels.push('gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite');
+      }
+
       const parts = (extraParts || []).concat([{ text: promptText }]);
       const tried = new Set();
       const errLog = [];
@@ -1711,25 +2012,38 @@
         const cleanId = String(modelId || '').replace(/^models\//, '').trim();
         if (!cleanId || tried.has(cleanId)) return null;
         tried.add(cleanId);
-        try {
+
+        async function executeReq(withThinking) {
+          const genCfg = { responseMimeType: 'application/json', temperature: pMode === 'iconic' ? 0.92 : 0.85 };
+          if (withThinking && !cleanId.includes('lite')) {
+            genCfg.thinkingConfig = { thinkingBudget: pMode === 'iconic' ? 4096 : 2048 };
+          }
           const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(cleanId) + ':generateContent?key=' + encodeURIComponent(key);
           const resp = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: parts }],
-              generationConfig: { responseMimeType: 'application/json', temperature: 0.85 }
-            })
+            body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: genCfg })
           });
           const data = await resp.json().catch(() => ({}));
-          if (!resp.ok) {
-            const msg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
+          return { ok: resp.ok, status: resp.status, data: data };
+        }
+
+        try {
+          let r = await executeReq(useHighReason);
+          // Graceful retry without thinkingConfig if this specific model rejects thinkingBudget
+          if (!r.ok && useHighReason && r.status === 400) {
+            r = await executeReq(false);
+          }
+          if (!r.ok) {
+            const msg = (r.data && r.data.error && r.data.error.message) ? r.data.error.message : ('HTTP ' + r.status);
             errLog.push(cleanId + ': ' + msg);
             return null;
           }
-          const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text;
+          const candParts = (r.data && r.data.candidates && r.data.candidates[0] && r.data.candidates[0].content && r.data.candidates[0].content.parts) || [];
+          const textPart = candParts.filter(p => p && typeof p.text === 'string' && !p.thought).pop() || candParts[candParts.length - 1];
+          const txt = textPart && textPart.text;
           if (txt) {
-            return { ok: true, data: JSON.parse(txt.replace(/```json|```/g, '').trim()) };
+            return { ok: true, modelUsed: cleanId, data: JSON.parse(txt.replace(/```json|```/g, '').trim()) };
           }
           errLog.push(cleanId + ': Empty response');
         } catch (e) {
@@ -1738,12 +2052,12 @@
         return null;
       }
 
-      for (const m of defaultModels) {
+      for (const m of candidateModels) {
         const hit = await tryGeminiModel(m);
         if (hit) return hit;
       }
 
-      // Dynamic model discovery fallback so retired model names never break the app
+      // Dynamic model discovery fallback (Pro-first in Iconic mode, Flash-first otherwise)
       try {
         const listResp = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key));
         if (listResp.ok) {
@@ -1751,8 +2065,14 @@
           const liveModels = (listData.models || [])
             .filter(m => m && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
             .map(m => String(m.name || '').replace(/^models\//, ''))
-            .filter(n => n.includes('gemini') && n.includes('flash') && !n.includes('2.0') && !n.includes('1.5') && !n.includes('1.0') && !n.includes('image') && !n.includes('audio') && !n.includes('tts'))
-            .sort((a, b) => b.localeCompare(a))
+            .filter(n => n.includes('gemini') && !n.includes('2.0') && !n.includes('1.5') && !n.includes('1.0') && !n.includes('image') && !n.includes('audio') && !n.includes('tts') && !n.includes('embedding'))
+            .filter(n => (pMode === 'iconic' && taskType !== 'vision_tag') ? !n.includes('lite') : true)
+            .sort((a, b) => {
+              const ap = a.includes('pro') ? 1 : 0;
+              const bp = b.includes('pro') ? 1 : 0;
+              if (pMode === 'iconic' && taskType !== 'vision_tag' && ap !== bp) return bp - ap;
+              return b.localeCompare(a);
+            })
             .slice(0, 3);
           for (const lm of liveModels) {
             const hit = await tryGeminiModel(lm);
@@ -1790,6 +2110,13 @@
         'Region: ' + state.region.district + ', ' + state.region.country + '\n' +
         'STRICT OUTPUT LANGUAGE FOR SCRIPT & CAPTION: ' + targetLang + ' (Write naturally in ' + targetLang + ' ONLY. If Alien Zorp-9, write hilarious sci-fi alien humor!).\n' +
         'Visual Rule: ' + getVisualStyleRule() + '\n' +
+        'Studio Power Tier: ' + getEffectivePowerMode().toUpperCase() + (
+          getEffectivePowerMode() === 'iconic'
+            ? ' (FULL UNCHAINED PRO COMMERCIAL MODE: Do NOT hold back or optimize for budget! Direct an iconic Apple/Nike-tier launch film — write 3 rich, high-craft cinematic Veo/Kling Pro shot prompts with exact camera lenses, macro hardware lighting, establishing hook, dynamic UI transitions, and sound design cues; aim for 8-10s clean hero pacing.)'
+            : (getEffectivePowerMode() === 'creator'
+                ? ' (CREATOR BALANCED MODE: Combine 1-2 crisp 5s cinematic hook/action shots with clean real App UI proof screens and punchy voiceover.)'
+                : ' (SAVER ZERO-COST MODE: Optimize for a tight 20-30s high-retention reel using 1 sharp 5s opening hook prompt plus 2-3 clear App UI Vault screens.)')
+        ) + '\n' +
         'Rules: Stay 100% relevant to the actual app features above (NEVER invent unrelated claims like "data security" unless it is a security/finance app). Zero real human/celebrity faces. Never repeat Previous Casts: ' + JSON.stringify(state.pastCasts || []) + '\n\n' +
         'Return STRICT JSON:\n' +
         '- topic (3-5 words)\n' +
@@ -1820,6 +2147,7 @@
         return;
       }
 
+      res.data._modelUsed = res.modelUsed || '';
       const autoPicked = await commitEpisode(res.data);
       fireHaptic('success', 0.65);
       showToast(autoPicked > 0 ? ('Episode Ready • ' + autoPicked + '/3 Vault Screens Auto-Picked') : ('AI Episode Ready (' + targetLang + ')'));
@@ -1865,7 +2193,8 @@
         '- App Name: ' + appInfo.appName + '\n' +
         '- Actual App Features: ' + (appInfo.extractedText || 'Mobile app').slice(0, 3200) + '\n' +
         '- Founder Optional Tone: ' + (state.mindVision || 'Clean, viral, high-craft.') + '\n' +
-        '- Language for any text/script/caption: ' + targetLang + '\n\n' +
+        '- Language for any text/script/caption: ' + targetLang + '\n' +
+        '- Studio Power Tier: ' + getEffectivePowerMode().toUpperCase() + (getEffectivePowerMode() === 'iconic' ? ' (FULL UNCHAINED PRO MODE: Write iconic high-budget cinematic commercial shots with lens specs, lighting, camera physics, and zero budget compromise!)' : ' (Keep shots crisp 5s-ready for seamless stitching with App UI screens.)') + '\n\n' +
         'CRITICAL INTELLIGENCE RULES:\n' +
         '1. If the reference video has NO spoken voiceover (e.g. purely visual miniature/3D/cinematic music reel), set audioMode to "music_only" and script to "". Do NOT force a voiceover!\n' +
         '2. If the reference video HAS spoken dialogue/narration, set audioMode to "voiceover" and write a punchy script in ' + targetLang + ' strictly about ' + appInfo.appName + '.\n' +
@@ -1881,6 +2210,7 @@
         return;
       }
 
+      res.data._modelUsed = res.modelUsed || '';
       const autoPicked = await commitEpisode(res.data);
       fireHaptic('success', 0.8);
       showToast(autoPicked > 0 ? ('Remix Ready • ' + autoPicked + '/3 Vault Screens Auto-Picked') : (res.data.audioMode === 'music_only' ? 'Visual-Only Remix Ready (No Voiceover Needed)!' : 'Viral Remix Ready!'));
@@ -2083,6 +2413,23 @@
       const th = REEL_THEMES[state.themeIdx % REEL_THEMES.length];
       document.getElementById('shuffleThemePill').textContent = th.name;
 
+      const effPower = getEffectivePowerMode();
+      document.querySelectorAll('#studioPowerBar .power-btn').forEach(b => b.classList.toggle('active', b.dataset.pmode === effPower));
+      const pRow = document.getElementById('powerHintRow');
+      const pTxtEl = document.getElementById('powerHintText');
+      const pModelBadge = document.getElementById('powerModelBadge');
+      if (pRow) pRow.classList.toggle('iconic', effPower === 'iconic');
+      if (pTxtEl) {
+        if (effPower === 'iconic') pTxtEl.textContent = 'Iconic Pro: Full Pro Model + High Reasoning + Zero Silent Downgrade';
+        else if (effPower === 'creator') pTxtEl.textContent = 'Creator Mode: Balanced Daily • Multi-API Waterfall + Vault UI + AI Voice';
+        else pTxtEl.textContent = 'Saver Mode: ₹0 Free • 5s Hook Prompts + Vault Screens + AI Voice';
+      }
+      if (pModelBadge) {
+        const activeM = (state.todayEp && state.todayEp._modelUsed) || (state.hub.customModel) || (state.hub.brainModel !== 'auto' ? state.hub.brainModel : (effPower === 'iconic' ? 'Pro Auto' : 'Flash Auto'));
+        pModelBadge.textContent = activeM.replace(/^gemini-/, 'G-').slice(0, 18);
+        pModelBadge.className = 'badge ' + (effPower === 'iconic' ? 'badge-indigo' : 'badge-neutral');
+      }
+
       const tLang = document.getElementById('todayContentLang');
       populateLangSelect(tLang);
       tLang.value = state.pubLang || 'hinglish';
@@ -2154,9 +2501,13 @@
 
       const vp = (state.hub && state.hub.videoProvider) || 'local';
       const vKey = (state.hub && (state.hub.videoKey || (vp === 'veo' && state.hub.brainKey))) || '';
-      document.getElementById('renderBtnLabel').textContent = (vp !== 'local' && vKey && _getActiveRelayUrl())
-        ? ('Render via ' + vp.toUpperCase())
-        : 'Generate Reel';
+      const hasFallback = state.hub && state.hub.fallbackProvider && state.hub.fallbackProvider !== 'none' && !!state.hub.fallbackKey;
+      const useCloudLabel = (effPower !== 'saver') && vp !== 'local' && vKey && _getActiveRelayUrl();
+      document.getElementById('renderBtnLabel').textContent = useCloudLabel
+        ? (effPower === 'iconic'
+            ? ('Render ICONIC via ' + vp.toUpperCase() + (hasFallback ? ' + Waterfall' : ''))
+            : ('Render via ' + vp.toUpperCase() + (hasFallback ? ' + Backup' : '')))
+        : (effPower === 'iconic' ? 'Generate Iconic Reel (Local)' : 'Generate Reel');
 
       const epKey = getEpKey(ep);
       const plan = normalizeShotPlan(ep);
@@ -2230,11 +2581,17 @@
           ? '<button type="button" class="shot-act-del" data-remove="' + idx + '" data-haptic="pill">Remove</button>'
           : '';
 
+        const shotPromptBtnHtml = (ep && Array.isArray(ep.irlShots) && ep.irlShots[idx])
+          ? '<button type="button" class="shot-act-btn" data-shot-prompt="' + idx + '" data-haptic="pill" title="Copy 5s AI Clip Prompt">5s Prompt</button>'
+          : '';
+
         const actionsHtml = hasVault
           ? ('<button type="button" class="shot-act-btn primary" data-vault-swap="' + idx + '" data-haptic="pill">' + (shotData ? 'Swap Vault' : 'Pick Vault') + '</button>' +
              '<button type="button" class="shot-act-btn" data-upload="' + idx + '" data-haptic="pill">Photo / Clip</button>' +
+             shotPromptBtnHtml +
              removeBtnHtml)
           : ('<button type="button" class="shot-act-btn primary" data-upload="' + idx + '" data-haptic="pill">' + (shotData ? 'Replace' : 'Photo / Clip') + '</button>' +
+             shotPromptBtnHtml +
              removeBtnHtml);
 
         const displayScreenTitle = (shotData && (shotData.source === 'vault' || shotData.type === 'video') && shotData.screenName)
@@ -2262,7 +2619,7 @@
         };
 
         slot.addEventListener('click', (e) => {
-          if (e.target && e.target.closest && (e.target.closest('[data-remove]') || e.target.closest('[data-upload]') || e.target.closest('[data-vault-swap]'))) return;
+          if (e.target && e.target.closest && (e.target.closest('[data-remove]') || e.target.closest('[data-upload]') || e.target.closest('[data-vault-swap]') || e.target.closest('[data-shot-prompt]'))) return;
           if (hasVault) openVaultPicker(idx, item.exactScreen);
           else openFilePicker();
         });
@@ -2280,6 +2637,18 @@
           upBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             openFilePicker();
+          });
+        }
+
+        const spBtn = slot.querySelector('[data-shot-prompt]');
+        if (spBtn) {
+          spBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const promptTxt = (ep && Array.isArray(ep.irlShots) && ep.irlShots[idx]) || '';
+            document.getElementById('spModalTitle').textContent = 'Shot ' + (idx + 1) + ' • Free 5s Clip Prompt';
+            document.getElementById('spModalSub').textContent = item.exactScreen + ' (' + item.timing + ')';
+            document.getElementById('spPromptBox').value = promptTxt;
+            document.getElementById('shotPromptModal').classList.add('open');
           });
         }
 
@@ -2740,15 +3109,67 @@
       if (cur) lines.push(cur); return lines;
     }
 
-    async function renderCinematicReel() {
-      const validShots = sessionShots.filter(Boolean);
+    function askIconicGuardDecision(errMsg) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('iconicGuardModal');
+        const errBox = document.getElementById('igErrorDetail');
+        if (!modal || !errBox) { resolve('cancel'); return; }
+        errBox.textContent = errMsg || 'Cloud video provider failed or hit quota limit.';
+        modal.classList.add('open');
+
+        function finish(choice) {
+          modal.classList.remove('open');
+          document.getElementById('igRetryBtn').onclick = null;
+          document.getElementById('igVaultFallbackBtn').onclick = null;
+          document.getElementById('igCancelBtn').onclick = null;
+          document.getElementById('igModalClose').onclick = null;
+          resolve(choice);
+        }
+        document.getElementById('igRetryBtn').onclick = () => finish('retry');
+        document.getElementById('igVaultFallbackBtn').onclick = () => finish('vault');
+        document.getElementById('igCancelBtn').onclick = () => finish('cancel');
+        document.getElementById('igModalClose').onclick = () => finish('cancel');
+      });
+    }
+
+    async function loadBlobAsVideoShot(blob, label) {
+      const vidUrl = URL.createObjectURL(blob);
+      const vid = document.createElement('video');
+      vid.src = vidUrl;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.loop = true;
+      vid.preload = 'auto';
+      await new Promise((resolve, reject) => {
+        let doneFlag = false;
+        const ok = () => { if (!doneFlag) { doneFlag = true; resolve(); } };
+        vid.addEventListener('loadeddata', ok, { once: true });
+        vid.addEventListener('error', () => { if (!doneFlag) { doneFlag = true; reject(new Error('Cloud clip decode failed')); } }, { once: true });
+        setTimeout(ok, 2800);
+      });
+      return {
+        type: 'video',
+        dataUrl: '',
+        videoEl: vid,
+        videoUrl: vidUrl,
+        duration: (isFinite(vid.duration) && vid.duration > 0.5) ? Math.min(12, vid.duration) : 5,
+        source: 'cloud',
+        screenName: label || 'Cloud Pro Clip'
+      };
+    }
+
+    async function renderCinematicReel(renderOpts) {
+      const forceLocalFallback = !!(renderOpts && renderOpts.forceLocalFallback);
+      const pMode = getEffectivePowerMode();
+      let validShots = sessionShots.filter(Boolean);
       const ep = state.todayEp || { topic: 'Showcase', script: '', audioMode: 'music_only' };
       const h = state.hub || {};
       const activeRelay = _getActiveRelayUrl();
-      const hasCloud = h.videoProvider !== 'local' && activeRelay && (h.videoKey || h.brainKey);
+      const primaryKey = h.videoKey || (h.videoProvider === 'veo' ? h.brainKey : '');
+      const hasCloud = !forceLocalFallback && (pMode !== 'saver') && h.videoProvider !== 'local' && activeRelay && primaryKey;
 
       if (!validShots.length && !hasCloud) {
-        fireHaptic('warn', 0.7); showToast('Add at least 1 screenshot first'); return;
+        fireHaptic('warn', 0.7); showToast('Add at least 1 screenshot or clip first'); return;
       }
 
       const btn = document.getElementById('renderReelBtn');
@@ -2768,22 +3189,92 @@
       fill.style.width = '14%';
 
       let audioCtx = null, audioSource = null;
+      const tempCloudShots = [];
       try {
         let finalBlob = null, chosenMime = 'video/webm';
 
         if (hasCloud) {
-          pTxt.textContent = 'Sending to ' + h.videoProvider.toUpperCase() + ' relay...';
+          const fallbackChain = [];
+          if (h.fallbackProvider && h.fallbackProvider !== 'none' && h.fallbackKey) {
+            fallbackChain.push({ provider: h.fallbackProvider, apiKey: h.fallbackKey });
+          }
+          const wantsMultiShot = (pMode === 'iconic') && Array.isArray(ep.irlShots) && ep.irlShots.length > 1;
+          pTxt.textContent = (pMode === 'iconic' ? 'ICONIC Pro Render via ' : 'Rendering via ') + h.videoProvider.toUpperCase() + (fallbackChain.length ? ' (+ Waterfall)...' : '...');
+
+          let cloudErr = '';
+          let cloudData = null;
           try {
             const resp = await fetch(activeRelay + '/generate-reel', {
-              method: 'POST', headers: { 'Content-Type': 'application/json', 'X-AppReel-Client': 'AppReel-Studio-v2.4' },
-              body: JSON.stringify({ provider: h.videoProvider, apiKey: h.videoKey || h.brainKey, aspectRatio: '9:16', shots: ep.irlShots || [] })
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-AppReel-Client': 'AppReel-Studio-v2.4' },
+              body: JSON.stringify({
+                provider: h.videoProvider,
+                apiKey: primaryKey,
+                fallbackChain: fallbackChain,
+                aspectRatio: '9:16',
+                powerMode: pMode,
+                duration: pMode === 'iconic' ? 8 : 5,
+                shotMode: wantsMultiShot ? 'multi' : 'single',
+                shots: ep.irlShots || []
+              })
             });
-            const d = await resp.json();
-            if (d && d.videoUrl) {
-              const vr = await fetch(d.videoUrl);
-              if (vr.ok) finalBlob = await vr.blob();
+            cloudData = await resp.json().catch(() => ({}));
+            if (!resp.ok || !cloudData.ok) {
+              cloudErr = (cloudData && cloudData.error) ? cloudData.error : ('Relay HTTP ' + resp.status);
             }
-          } catch (e) {}
+          } catch (e) {
+            cloudErr = e.message || 'Relay network error';
+          }
+
+          const returnedUrls = (cloudData && Array.isArray(cloudData.clipUrls) && cloudData.clipUrls.length)
+            ? cloudData.clipUrls
+            : ((cloudData && cloudData.videoUrl) ? [cloudData.videoUrl] : []);
+
+          if (!cloudErr && returnedUrls.length) {
+            // If we got 1 clip AND no voiceover/hybrid Vault stitching needed, save directly; otherwise stitch clips + Vault + AI Voiceover!
+            if (returnedUrls.length === 1 && !sessionAudio && !validShots.length) {
+              const vr = await fetch(returnedUrls[0]);
+              if (vr.ok) finalBlob = await vr.blob();
+              else cloudErr = 'Failed to fetch generated cloud video';
+            } else {
+              pTxt.textContent = 'Downloading ' + returnedUrls.length + ' cloud clip(s) for voice & UI mix...';
+              for (let ci = 0; ci < returnedUrls.length; ci++) {
+                try {
+                  const vr = await fetch(returnedUrls[ci]);
+                  if (vr.ok) {
+                    const cb = await vr.blob();
+                    const vShot = await loadBlobAsVideoShot(cb, 'Cloud Shot ' + (ci + 1));
+                    tempCloudShots.push(vShot);
+                  }
+                } catch (e) {}
+              }
+              if (tempCloudShots.length) {
+                // Mix cloud cinematic clips with Vault UI proof screens if in Creator/Hybrid, or full cloud sequence in Iconic
+                validShots = (pMode === 'iconic' && tempCloudShots.length >= 2)
+                  ? tempCloudShots.concat(validShots.slice(-1))
+                  : tempCloudShots.concat(validShots.slice(tempCloudShots.length));
+              } else {
+                cloudErr = 'Cloud clips could not be loaded for stitching';
+              }
+            }
+          }
+
+          // ZERO SILENT DOWNGRADE IN ICONIC MODE!
+          if (cloudErr && pMode === 'iconic') {
+            btn.disabled = false; wrap.classList.remove('show');
+            fireHaptic('warn', 0.8);
+            const decision = await askIconicGuardDecision(cloudErr);
+            if (decision === 'retry') {
+              return await renderCinematicReel({ forceLocalFallback: false });
+            }
+            if (decision === 'vault') {
+              return await renderCinematicReel({ forceLocalFallback: true });
+            }
+            showToast('Iconic render cancelled — check your API keys');
+            return;
+          } else if (cloudErr) {
+            showToast('Cloud skipped (' + cloudErr.slice(0, 48) + ') — using local Vault render');
+          }
         }
 
         if (!finalBlob) {
@@ -2929,18 +3420,46 @@
 
         state.todayBackup = { exists: true, fileName: fname, sizeMb: sizeMb };
         saveState();
+        tempCloudShots.forEach(releaseShotResources);
         btn.disabled = false; wrap.classList.remove('show');
         renderPreview(); renderSaved();
         if (window.innerWidth < 960) switchTab('preview');
         fireHaptic('success', 0.85); showToast('Reel Ready (' + sizeMb + ' MB)');
       } catch (err) {
+        tempCloudShots.forEach(releaseShotResources);
         if (audioSource) { try { audioSource.stop(); } catch (e) {} }
         if (audioCtx) { try { audioCtx.close(); } catch (e) {} }
         btn.disabled = false; wrap.classList.remove('show');
         fireHaptic('warn', 0.75); showToast('Error: ' + err.message);
       }
     }
-    document.getElementById('renderReelBtn').addEventListener('click', renderCinematicReel);
+    document.querySelectorAll('#studioPowerBar .power-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.pmode || 'saver';
+        state.hub.powerMode = mode;
+        saveState();
+        renderToday();
+        const msg = mode === 'iconic'
+          ? 'Iconic Pro ON — full Pro model, high reasoning & zero silent downgrade'
+          : (mode === 'creator' ? 'Creator Mode ON — balanced daily + multi-API waterfall' : 'Saver Mode ON — ₹0 free Vault + 5s hook workflow');
+        showToast(msg);
+      });
+    });
+
+    document.getElementById('spModalClose').addEventListener('click', () => {
+      document.getElementById('shotPromptModal').classList.remove('open');
+    });
+    document.getElementById('shotPromptModal').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'shotPromptModal') document.getElementById('shotPromptModal').classList.remove('open');
+    });
+    document.getElementById('spCopyPromptBtn').addEventListener('click', () => {
+      const txt = document.getElementById('spPromptBox').value || '';
+      if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).catch(() => {});
+      fireHaptic('success', 0.65);
+      showToast('Shot prompt copied — paste in Kling, PixVerse, or Hailuo!');
+    });
+
+    document.getElementById('renderReelBtn').addEventListener('click', () => renderCinematicReel());
 
     // =========================================================================
     // 6. PREVIEW & SAVED
@@ -3336,7 +3855,7 @@
           'Return STRICT JSON object: { "screens": [ { "id": "<exact SCREEN_ID>", "screenName": "<short exact UI screen/tab/popup title in English, max 42 chars, e.g. Billing Tab - New Invoice or WhatsApp Receipt Popup>", "category": "<one of: home, tab, popup, banner, checkout, settings, other>", "elements": "<comma-separated visible tabs, buttons, KPIs, or labels max 90 chars>", "summary": "<1 concise English sentence describing what feature or step this screenshot shows>" } ] }.\n' +
           'Return an entry for EVERY SCREEN_ID: ' + JSON.stringify(batchIds);
 
-        const res = await callBrainJson(tagPrompt, extraParts);
+        const res = await callBrainJson(tagPrompt, extraParts, { taskType: 'vision_tag' });
         if (!res.ok) {
           lastErr = res.error;
           break;
