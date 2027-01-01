@@ -212,27 +212,144 @@
       max-width: 138px; outline: none;
     }
 
-    /* COMPACT VISUAL SLOTS */
-    .shots-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    /* GUIDED VISUAL SHOT SLOTS (NO CLIPPING, SCRIPT-MATCHED) */
+    .shots-row { display: flex; flex-direction: column; gap: 10px; }
     .shot-card {
-      background: #F6F8FF; border: 1.5px dashed rgba(79, 70, 229, 0.30); border-radius: 14px;
-      padding: 7px; text-align: center; cursor: pointer; position: relative;
-      display: flex; flex-direction: column; gap: 6px; min-width: 0;
+      background: #F6F8FF; border: 1.5px dashed rgba(79, 70, 229, 0.28); border-radius: 15px;
+      padding: 10px; cursor: pointer; position: relative;
+      display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 11px; align-items: start;
+      transition: border-color var(--ease), background var(--ease), transform var(--ease);
     }
-    .shot-card.filled { border-style: solid; border-color: var(--green); background: #F0FDF4; }
+    .shot-card.filled { border-style: solid; border-color: rgba(5, 150, 105, 0.45); background: #F0FDF4; }
+    .shot-card.stale { border-color: #F59E0B; background: #FFFBEB; }
     .shot-box {
-      width: 100%; aspect-ratio: 9/13; border-radius: 9px; background: var(--surface);
-      border: 1px solid var(--line); overflow: hidden;
-      display: flex; align-items: center; justify-content: center; color: #94A3B8;
+      width: 62px; height: 96px; border-radius: 10px; background: var(--surface);
+      border: 1px solid var(--line); overflow: hidden; position: relative; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #64748B; gap: 2px;
     }
-    .shot-box img { width: 100%; height: 100%; object-fit: cover; }
-    .shot-name { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shot-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .shot-check {
-      position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%;
+      position: absolute; top: 5px; left: 5px; width: 18px; height: 18px; border-radius: 50%;
       background: var(--green); color: #FFFFFF; font-size: 10px; font-weight: 900;
-      display: none; align-items: center; justify-content: center;
+      display: none; align-items: center; justify-content: center; z-index: 2;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
     }
     .shot-card.filled .shot-check { display: flex; }
+    .shot-card.stale .shot-check { background: #D97706; }
+    .shot-info { min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+    .shot-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    .shot-pill {
+      display: inline-flex; align-items: center; font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; letter-spacing: 0.2px;
+    }
+    .shot-pill-num { background: var(--accent-soft); color: var(--accent); }
+    .shot-pill-time { background: #E2E8F0; color: #334155; }
+    .shot-pill-apk { background: var(--green-soft); color: var(--green); border: 1px solid rgba(5,150,105,0.2); }
+    .shot-pill-sug { background: #F1F5F9; color: var(--muted); border: 1px solid var(--line); }
+    .shot-pill-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .shot-name {
+      font-size: 13.5px; font-weight: 800; line-height: 1.3; color: var(--ink);
+      word-break: break-word;
+    }
+    .shot-desc { font-size: 11.8px; color: var(--muted); line-height: 1.38; }
+    .shot-quote {
+      margin-top: 2px; padding: 5px 8px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.85); border-left: 2.5px solid var(--accent);
+      font-size: 11.2px; color: #334155; line-height: 1.35;
+    }
+    .shot-card.filled .shot-quote { border-left-color: var(--green); }
+    .shot-card.stale .shot-quote { border-left-color: #D97706; }
+    .shot-quote b { color: var(--ink); font-weight: 800; }
+    .shot-actions { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .shot-act-btn {
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+      border-radius: 9px; padding: 5px 10px; font-size: 11.2px; font-weight: 800; cursor: pointer;
+    }
+    .shot-act-btn.primary { border-color: rgba(79, 70, 229, 0.28); color: var(--accent); background: #FFFFFF; }
+    .shot-act-del {
+      border: 1px solid rgba(220, 38, 38, 0.25); background: #FEF2F2; color: #B91C1C;
+      border-radius: 9px; padding: 5px 9px; font-size: 11.2px; font-weight: 800; cursor: pointer;
+    }
+    .shot-stale-note {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding: 8px 10px; border-radius: 11px;
+      background: #FFFBEB; border: 1px solid #FCD34D; color: #92400E;
+      font-size: 11.5px; font-weight: 700; line-height: 1.35;
+    }
+    .shot-stale-note.show { display: flex; }
+
+    /* UI SCREEN VAULT (SETUP + PICKER MODAL) */
+    .vault-drop {
+      border: 1.5px dashed rgba(79, 70, 229, 0.36);
+      background: linear-gradient(180deg, #F8FAFF 0%, #F1F5FF 100%);
+      border-radius: 15px; padding: 14px 12px; text-align: center; cursor: pointer;
+      transition: border-color var(--ease), background var(--ease), transform var(--ease);
+    }
+    .vault-drop.drag-over { border-color: var(--accent); background: #E0E7FF; transform: scale(1.01); }
+    .vault-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 10px; flex-wrap: wrap;
+    }
+    .vault-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 11px; max-height: 310px; overflow-y: auto; padding-right: 2px;
+    }
+    .vault-item {
+      background: var(--matte); border: 1px solid var(--line-strong); border-radius: 12px;
+      padding: 5px; cursor: pointer; position: relative;
+      display: flex; flex-direction: column; gap: 5px; min-width: 0;
+      transition: border-color var(--ease), transform var(--ease);
+    }
+    .vault-item.tagged { border-color: rgba(5, 150, 105, 0.32); background: #F7FEF9; }
+    .vault-item.selected { border: 2px solid var(--accent); background: #EEF2FF; }
+    .vault-thumb {
+      width: 100%; aspect-ratio: 9/15; border-radius: 8px; overflow: hidden;
+      background: #E2E8F0; position: relative;
+    }
+    .vault-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vault-del-x {
+      position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%;
+      border: none; background: rgba(15, 23, 42, 0.72); color: #FFFFFF;
+      font-size: 13px; line-height: 1; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; z-index: 3;
+    }
+    .vault-cat-tag {
+      position: absolute; left: 4px; bottom: 4px; padding: 2px 5px; border-radius: 6px;
+      background: rgba(15, 23, 42, 0.78); color: #FFFFFF; font-size: 8.5px;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .vault-dot {
+      position: absolute; top: 5px; left: 5px; width: 9px; height: 9px; border-radius: 50%;
+      border: 1.5px solid #FFFFFF; background: #F59E0B; z-index: 2;
+    }
+    .vault-item.tagged .vault-dot { background: var(--green); }
+    .vault-lbl {
+      font-size: 10.5px; font-weight: 800; color: var(--ink); line-height: 1.25;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; min-height: 26px; word-break: break-word;
+    }
+    .vault-filter-row {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .vault-chip {
+      border: 1px solid var(--line-strong); background: var(--matte); color: var(--muted);
+      border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .vault-chip.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .vault-tip-link {
+      margin-top: 9px; padding: 8px 10px; border-radius: 11px;
+      background: #F5F7FF; border: 1px solid rgba(79, 70, 229, 0.16);
+      font-size: 11.3px; color: #3730A3; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .shot-pill-vault { background: #ECFDF5; color: #047857; border: 1px solid rgba(5, 150, 105, 0.28); }
+    @media (min-width: 960px) {
+      .vault-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
 
     /* DETAILS / ACCORDION */
     details summary {
@@ -575,6 +692,35 @@
       </div>
     </div>
 
+    <!-- CARD 1B: ONE-TIME UI SCREEN VAULT (AI AUTO-TAGGED) -->
+    <div class="card">
+      <div class="card-hd">
+        <div>
+          <h2 class="h2">UI Screen Vault</h2>
+          <div class="sub" style="font-size:11.5px">Upload all tabs, popups &amp; banners once — AI auto-picks daily</div>
+        </div>
+        <span id="vaultCountPill" class="badge badge-neutral">0 Screens</span>
+      </div>
+
+      <div id="vaultDropZone" class="vault-drop tap" data-haptic="click">
+        <div style="font-size:13.5px;font-weight:800;color:var(--accent)">+ Upload All App Screens</div>
+        <div class="sub" style="font-size:11.3px;margin-top:2px">Select multiple screenshots at once (Home, every tab, popups, banners)</div>
+        <input id="vaultFilesInput" type="file" accept="image/*" multiple style="display:none" />
+      </div>
+
+      <div id="vaultTagProgWrap" class="prog-box" style="margin-top:10px">
+        <div class="prog-bar"><div id="vaultTagProgFill" class="prog-fill"></div></div>
+        <div id="vaultTagProgText" class="sub" style="text-align:center;margin-top:5px;font-size:11.5px;font-weight:700">Analyzing screens...</div>
+      </div>
+
+      <div id="vaultControlsBar" class="vault-bar" style="display:none">
+        <button id="vaultAutoTagBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="click" style="width:auto;flex:1">Auto-Tag with AI</button>
+        <button id="vaultClearBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="warn" style="width:auto;color:#B91C1C">Clear</button>
+      </div>
+
+      <div id="vaultGrid" class="vault-grid" style="display:none"></div>
+    </div>
+
     <!-- CARD 2: OPTIONAL FOUNDER VISION -->
     <div class="card">
       <div class="card-hd">
@@ -765,13 +911,25 @@
       </details>
     </div>
 
-    <!-- SCREENSHOTS CARD (COMPACT) -->
+    <!-- SCREENSHOTS CARD (AI VAULT AUTO-PICK + GUIDED FALLBACK) -->
     <div class="card">
       <div class="card-hd">
         <h2 class="h2">App Visuals</h2>
-        <span class="sub" style="font-size:11.5px">Up to 3 screens</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button id="autoPickVaultBtn" type="button" class="shot-act-btn primary tap" data-haptic="click" style="display:none">Auto-Pick</button>
+          <span id="shotsProgressBadge" class="badge badge-neutral">0/3 Attached</span>
+        </div>
+      </div>
+      <div id="shotsSubtitleTxt" class="sub" style="font-size:11.5px;margin-bottom:10px">Each slot shows the exact tab/screen and matching script moment.</div>
+      <div id="shotStaleBanner" class="shot-stale-note">
+        <span>Script updated — check that these screenshots still match the new guide.</span>
+        <button id="clearStaleShotsBtn" type="button" class="shot-act-del tap" data-haptic="pill" style="flex-shrink:0">Clear Old</button>
       </div>
       <div class="shots-row" id="shotsGrid"></div>
+      <div id="vaultEmptyTipBox" class="vault-tip-link" style="display:none">
+        <span>Upload all app tabs &amp; popups once in Setup for automatic daily matching.</span>
+        <button id="goToVaultSetupBtn" type="button" class="shot-act-btn primary tap" data-haptic="pill" style="flex-shrink:0">Open Vault</button>
+      </div>
       <input id="shotFileInput" type="file" accept="image/*" style="display:none" />
     </div>
 
@@ -943,6 +1101,74 @@
     </div>
   </div>
 
+  <!-- SWAP FROM VAULT MODAL -->
+  <div id="vaultPickerModal" class="modal-bg">
+    <div class="modal" style="max-height:84vh">
+      <div class="modal-hd">
+        <div style="min-width:0">
+          <h3 id="vpModalTitle">Pick Screen from Vault</h3>
+          <div id="vpModalSub" class="sub" style="font-size:11.5px;margin-top:2px">Choose the best matching screen</div>
+        </div>
+        <button type="button" class="btn-icon" id="vpModalClose" data-haptic="pill">&times;</button>
+      </div>
+      <div id="vpFilterRow" class="vault-filter-row">
+        <button type="button" class="vault-chip active" data-vcat="all">All</button>
+        <button type="button" class="vault-chip" data-vcat="home">Home</button>
+        <button type="button" class="vault-chip" data-vcat="tab">Tabs</button>
+        <button type="button" class="vault-chip" data-vcat="popup">Popups</button>
+        <button type="button" class="vault-chip" data-vcat="banner">Banners</button>
+        <button type="button" class="vault-chip" data-vcat="checkout">Flow</button>
+        <button type="button" class="vault-chip" data-vcat="other">Other</button>
+      </div>
+      <div style="padding:10px 14px 16px;overflow-y:auto">
+        <div id="vpGrid" class="vault-grid" style="margin-top:0;max-height:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT VAULT SCREEN MODAL -->
+  <div id="vaultEditModal" class="modal-bg">
+    <div class="modal" style="max-height:82vh">
+      <div class="modal-hd">
+        <h3>Screen Details</h3>
+        <button type="button" class="btn-icon" id="veModalClose" data-haptic="pill">&times;</button>
+      </div>
+      <div style="padding:14px 16px 18px;overflow-y:auto">
+        <div style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:12px">
+          <div style="width:84px;aspect-ratio:9/16;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#E2E8F0">
+            <img id="vePreviewImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div>
+              <label class="hub-lbl" style="margin-bottom:4px">Screen / Tab Name</label>
+              <input id="veNameInput" class="field" style="padding:8px 10px;font-size:13px" type="text" placeholder="e.g. Billing Tab - New Invoice" />
+            </div>
+            <div>
+              <label class="hub-lbl" style="margin-bottom:4px">Category</label>
+              <select id="veCatSelect" class="select-pill" style="padding:8px 10px;font-size:12.5px">
+                <option value="home">Home Screen</option>
+                <option value="tab">Main Tab / Section</option>
+                <option value="popup">Popup / Modal / Dialog</option>
+                <option value="banner">Banner / Promo / Card</option>
+                <option value="checkout">Action / Checkout / Receipt</option>
+                <option value="settings">Settings / Profile</option>
+                <option value="other">Other Screen</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div style="margin-bottom:12px">
+          <label class="hub-lbl" style="margin-bottom:4px">What this screen shows (helps AI match accurately)</label>
+          <textarea id="veSummaryInput" class="field" rows="2" style="font-size:12.5px" placeholder="e.g. Shows barcode scanner, item list, GST total, and WhatsApp receipt button"></textarea>
+        </div>
+        <div class="row2">
+          <button id="veDeleteBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="warn" style="color:#B91C1C">Delete Screen</button>
+          <button id="veSaveBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="success">Save Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast">Done</div>
 
   <script>
@@ -972,6 +1198,7 @@
           if (!p.pubLang) p.pubLang = 'hinglish';
           if (!Array.isArray(p.pastCasts)) p.pastCasts = [];
           if (!Array.isArray(p.pastTopics)) p.pastTopics = [];
+          if (!Array.isArray(p.vaultIndex)) p.vaultIndex = [];
           return p;
         }
       } catch (e) {}
@@ -985,6 +1212,7 @@
         themeIdx: 0,
         pastTopics: [],
         pastCasts: [],
+        vaultIndex: [],
         todayEp: null,
         alert: { enabled: true, hour: 19, minute: 0 },
         todayBackup: { exists: false, fileName: 'Ep01_Reel.webm', sizeMb: '' },
@@ -1001,6 +1229,12 @@
     let modalOpts = [];
     let pendingShotIdx = 0;
     let sessionShots = [null, null, null];
+    let sessionShotEpKeys = [null, null, null];
+    let vaultThumbCache = {};
+    let vaultTaggingBusy = false;
+    let vpTargetSlot = 0;
+    let vpActiveCat = 'all';
+    let veEditingId = '';
     let sessionAudio = null;
     let sessionRemixClip = null;
     let sessionVideoBlobUrl = '';
@@ -1203,12 +1437,13 @@
         document.getElementById('apkExtractPreview').textContent =
           'Package: ' + (state.apk.packageName || '-') + '\n' +
           'Capabilities: ' + ((state.apk.permissions || []).join(', ') || 'Standard') + '\n' +
-          (state.apk.extractedText || '').slice(0, 600);
+          (state.apk.extractedText || '').slice(0, 1400);
       } else {
         document.getElementById('apkDropEmpty').style.display = 'block';
         document.getElementById('apkScanDone').style.display = 'none';
         pill.className = 'badge badge-neutral'; pill.textContent = 'No APK';
       }
+      if (typeof renderVaultSetup === 'function') renderVaultSetup();
     }
 
     document.querySelectorAll('#hapticSegBar .haptic-btn').forEach(btn => {
@@ -1296,13 +1531,25 @@
 
       if ((state.hub.brainProvider || 'gemini') === 'openai') {
         try {
+          let userContent = promptText;
+          if (Array.isArray(extraParts) && extraParts.length) {
+            const blocks = [];
+            extraParts.forEach(pt => {
+              if (pt && pt.text) blocks.push({ type: 'text', text: pt.text });
+              else if (pt && pt.inlineData && pt.inlineData.data && String(pt.inlineData.mimeType || '').startsWith('image/')) {
+                blocks.push({ type: 'image_url', image_url: { url: 'data:' + pt.inlineData.mimeType + ';base64,' + pt.inlineData.data, detail: 'low' } });
+              }
+            });
+            blocks.push({ type: 'text', text: promptText });
+            userContent = blocks;
+          }
           const resp = await fetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
             body: JSON.stringify({
               model: 'gpt-4o-mini',
               response_format: { type: 'json_object' },
-              messages: [{ role: 'user', content: promptText }]
+              messages: [{ role: 'user', content: userContent }]
             })
           });
           const d = await resp.json();
@@ -1361,13 +1608,14 @@
       btn.disabled = true; btn.style.opacity = '0.5';
 
       const appInfo = state.apk || { appName: 'Your App', permissions: [], extractedText: '' };
+      const vaultCatalogPrompt = buildVaultPromptContext();
       const targetLang = getLangObj(state.pubLang || 'hinglish').name;
 
       const prompt =
         'You are an elite commercial ad director.\n' +
         'App Name: ' + appInfo.appName + '\n' +
         'Framework: ' + (appInfo.framework || 'Android') + '\n' +
-        'Extracted App Features & UI Signals: ' + (appInfo.extractedText || 'Mobile utility app').slice(0, 1800) + '\n' +
+        'Extracted App Features & UI Signals: ' + (appInfo.extractedText || 'Mobile utility app').slice(0, 3200) + '\n' +
         'Founder Optional Tone: ' + (state.mindVision || 'Clean, fast, modern, trustworthy.') + '\n' +
         'Region: ' + state.region.district + ', ' + state.region.country + '\n' +
         'STRICT OUTPUT LANGUAGE FOR SCRIPT & CAPTION: ' + targetLang + ' (Write naturally in ' + targetLang + ' ONLY. If Alien Zorp-9, write hilarious sci-fi alien humor!).\n' +
@@ -1380,7 +1628,17 @@
         '- script (30-35s script in ' + targetLang + ' if audioMode is "voiceover", else empty string "")\n' +
         '- castProfile (1 sentence describing fresh fictional synthetic IRL character/scene)\n' +
         '- irlShots (array of 3 detailed Veo/Kling video generation prompts)\n' +
-        '- screenshots (array of 3 short UI labels relevant to this app)\n' +
+        '- screenshots (array of 3 short exact screen names for fallback)\n' +
+        '- screenshotPlan (array of EXACTLY 3 objects ordered chronologically matching Shot 1 -> Shot 2 -> Shot 3 in the reel. Each object MUST have: ' +
+        'slot (1|2|3), ' +
+        'timing (e.g. "0-4s", "4-12s", "12-26s"), ' +
+        'exactScreen (exact tab/menu/screen path using real UI labels from Extracted App Features & UI Signals when present, e.g. "Billing tab -> New Invoice"; in English), ' +
+        'mustShow (1 short concrete English instruction telling the user what should be visible inside that screenshot, e.g. "Add 2 items and show total amount + Pay button"), ' +
+        'scriptLine (exact short quote from the generated script where this screenshot appears if voiceover, OR a short visual beat description if music_only), ' +
+        'confidence ("apk" ONLY if exactScreen uses real detected tab/screen names from the APK signals above, otherwise "suggested"). ' +
+        'NEVER invent fake tab names that are not in the signals.' +
+        (vaultCatalogPrompt ? ' Also include vaultScreenId (EXACT id string from the UI Screen Vault catalog below that best proves this shot — pick 3 distinct Vault IDs when available, and set confidence to "vault").' : '') + ')\n' +
+        (vaultCatalogPrompt ? vaultCatalogPrompt + '\n' : '') +
         '- caption (ready-to-post caption + 4 hashtags in ' + targetLang + ')';
 
       const res = await callBrainJson(prompt, null);
@@ -1392,9 +1650,9 @@
         return;
       }
 
-      commitEpisode(res.data);
+      const autoPicked = await commitEpisode(res.data);
       fireHaptic('success', 0.65);
-      showToast('AI Episode Ready (' + targetLang + ')');
+      showToast(autoPicked > 0 ? ('Episode Ready • ' + autoPicked + '/3 Vault Screens Auto-Picked') : ('AI Episode Ready (' + targetLang + ')'));
     }
 
     async function runViralRemix() {
@@ -1410,6 +1668,7 @@
       btn.disabled = true; btn.textContent = 'Watching & Analyzing...';
 
       const appInfo = state.apk || { appName: 'Your App', extractedText: '' };
+      const vaultCatalogPrompt = buildVaultPromptContext();
       const targetLang = getLangObj(state.pubLang || 'hinglish').name;
       const extraParts = [];
 
@@ -1434,14 +1693,14 @@
         'WATCH the attached reference video carefully (visual style, camera movement, whether it has a spoken voiceover OR is purely visual + music/SFX!).\n' +
         'Now adapt THAT EXACT visual concept, energy, and audio style into a 100% ORIGINAL, COPYRIGHT-SAFE promotional reel for THIS app:\n' +
         '- App Name: ' + appInfo.appName + '\n' +
-        '- Actual App Features: ' + (appInfo.extractedText || 'Mobile app').slice(0, 1600) + '\n' +
+        '- Actual App Features: ' + (appInfo.extractedText || 'Mobile app').slice(0, 3200) + '\n' +
         '- Founder Optional Tone: ' + (state.mindVision || 'Clean, viral, high-craft.') + '\n' +
         '- Language for any text/script/caption: ' + targetLang + '\n\n' +
         'CRITICAL INTELLIGENCE RULES:\n' +
         '1. If the reference video has NO spoken voiceover (e.g. purely visual miniature/3D/cinematic music reel), set audioMode to "music_only" and script to "". Do NOT force a voiceover!\n' +
         '2. If the reference video HAS spoken dialogue/narration, set audioMode to "voiceover" and write a punchy script in ' + targetLang + ' strictly about ' + appInfo.appName + '.\n' +
         '3. Zero copied brands, zero real human/celebrity faces. Match the reference\'s creative visual hook (e.g. miniature workers assembling/polishing a giant smartphone showing ' + appInfo.appName + ') in irlShots!\n\n' +
-        'Return STRICT JSON with keys: topic, audioMode ("music_only" or "voiceover"), visualConcept, script, castProfile, irlShots (3 detailed Veo/Kling shot prompts matching the reference visual magic), screenshots (3 short UI labels), caption (in ' + targetLang + ' + 4 hashtags).';
+        'Return STRICT JSON with keys: topic, audioMode ("music_only" or "voiceover"), visualConcept, script, castProfile, irlShots (3 detailed Veo/Kling shot prompts matching the reference visual magic), screenshots (3 short exact screen names), screenshotPlan (array of EXACTLY 3 chronological objects matching the 3 shots: {slot, timing (e.g. "0-4s"), exactScreen (exact tab/menu path in English using real detected APK UI labels when available — NEVER invent fake tab names), mustShow (1 concrete English line telling the user what must be visible on that screen), scriptLine (exact matching quote from script if voiceover, or the visual beat from irlShots if music_only), confidence ("vault" if picked from Vault else "apk" if name comes from APK signals else "suggested")' + (vaultCatalogPrompt ? ', vaultScreenId (EXACT id string from the UI Screen Vault catalog below — pick 3 distinct IDs when available)' : '') + '}), caption (in ' + targetLang + ' + 4 hashtags).' + (vaultCatalogPrompt ? ('\n\n' + vaultCatalogPrompt) : '');
 
       const res = await callBrainJson(prompt, extraParts);
       btn.disabled = false; btn.textContent = 'Analyze & Remix';
@@ -1452,12 +1711,12 @@
         return;
       }
 
-      commitEpisode(res.data);
+      const autoPicked = await commitEpisode(res.data);
       fireHaptic('success', 0.8);
-      showToast(res.data.audioMode === 'music_only' ? 'Visual-Only Remix Ready (No Voiceover Needed)!' : 'Viral Remix Ready!');
+      showToast(autoPicked > 0 ? ('Remix Ready • ' + autoPicked + '/3 Vault Screens Auto-Picked') : (res.data.audioMode === 'music_only' ? 'Visual-Only Remix Ready (No Voiceover Needed)!' : 'Viral Remix Ready!'));
     }
 
-    function commitEpisode(ep) {
+    async function commitEpisode(ep) {
       state.todayEp = ep;
       if (ep.topic && !(state.pastTopics || []).includes(ep.topic)) {
         state.pastTopics = (state.pastTopics || []).slice(-20).concat([ep.topic]);
@@ -1466,8 +1725,10 @@
         state.pastCasts = (state.pastCasts || []).slice(-12).concat([ep.castProfile]);
       }
       saveState();
+      const autoCount = await autoApplyVaultToEpisode(ep);
       renderToday();
       renderPreview();
+      return autoCount;
     }
 
     document.getElementById('btnModeDaily').addEventListener('click', () => {
@@ -1490,6 +1751,91 @@
     document.getElementById('regenEpisodeBtn').addEventListener('click', () => generateDailyEpisode(true));
 
     // =========================================================================
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function getEpKey(ep) {
+      if (!ep) return '';
+      return String(ep.topic || '') + '|' + String(ep.script || '').slice(0, 60) + '|' + String(ep.visualConcept || '').slice(0, 40);
+    }
+
+    function normalizeShotPlan(ep) {
+      const defTimings = ['0–4s', '4–12s', '12–26s'];
+      const defScreens = ['Opening / Home Screen', 'Core Feature Action', 'Result / Final Screen'];
+      const defHints = [
+        'Generate a script first to get exact screen & tab guidance.',
+        'Shows the main action happening inside your app.',
+        'Shows the completed result or confirmation view.'
+      ];
+      if (!ep) {
+        return [0, 1, 2].map(i => ({
+          slot: i + 1, timing: defTimings[i], exactScreen: defScreens[i],
+          mustShow: defHints[i], scriptLine: '', confidence: 'idle', vaultScreenId: ''
+        }));
+      }
+
+      const rawSentences = String(ep.script || '').split(/(?<=[.!?।])\s+/).map(s => s.trim()).filter(Boolean);
+      const rawBeats = Array.isArray(ep.irlShots) ? ep.irlShots : [];
+
+      if (Array.isArray(ep.screenshotPlan) && ep.screenshotPlan.length > 0) {
+        return [0, 1, 2].map(i => {
+          const p = ep.screenshotPlan[i] || {};
+          const fallbackName = (Array.isArray(ep.screenshots) && ep.screenshots[i]) || defScreens[i];
+          const autoQuote = rawSentences.length
+            ? (rawSentences[Math.min(rawSentences.length - 1, Math.floor((i / 3) * rawSentences.length))] || '')
+            : (rawBeats[i] ? String(rawBeats[i]).slice(0, 110) : '');
+          return {
+            slot: i + 1,
+            timing: String(p.timing || defTimings[i]).trim(),
+            exactScreen: String(p.exactScreen || fallbackName).trim(),
+            mustShow: String(p.mustShow || 'Open this exact tab or screen and take a clean full-screen vertical screenshot.').trim(),
+            scriptLine: String(p.scriptLine || autoQuote).trim().slice(0, 130),
+            confidence: p.confidence === 'vault' ? 'vault' : (p.confidence === 'apk' ? 'apk' : 'suggested'),
+            vaultScreenId: p.vaultScreenId ? String(p.vaultScreenId).trim() : ''
+          };
+        });
+      }
+
+      const arr = Array.isArray(ep.screenshots) ? ep.screenshots : [];
+      return [0, 1, 2].map(i => {
+        const autoQuote = rawSentences.length
+          ? (rawSentences[Math.min(rawSentences.length - 1, Math.floor((i / 3) * rawSentences.length))] || '')
+          : (rawBeats[i] ? String(rawBeats[i]).slice(0, 110) : '');
+        return {
+          slot: i + 1,
+          timing: defTimings[i],
+          exactScreen: String(arr[i] || defScreens[i]).trim(),
+          mustShow: 'Open this exact tab or screen and take a clean full-screen vertical screenshot.',
+          scriptLine: autoQuote.slice(0, 130),
+          confidence: 'suggested',
+          vaultScreenId: ''
+        };
+      });
+    }
+
+    function loadShotFileIntoSlot(f, idx) {
+      if (!f || !String(f.type || '').startsWith('image/')) {
+        showToast('Please select an image screenshot');
+        return;
+      }
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          sessionShots[idx] = { dataUrl: r.result, img: img, source: 'manual' };
+          sessionShotEpKeys[idx] = getEpKey(state.todayEp);
+          renderToday();
+          fireHaptic('success', 0.6);
+          showToast('Shot ' + (idx + 1) + ' attached');
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
+    }
+
     // 4. RENDER TODAY UI (CLEAN + SMART AUDIO MODE)
     // =========================================================================
     function renderToday() {
@@ -1544,19 +1890,145 @@
         ? ('Render via ' + vp.toUpperCase())
         : 'Generate Reel';
 
+      const epKey = getEpKey(ep);
+      const plan = normalizeShotPlan(ep);
+      const filledCount = sessionShots.filter(Boolean).length;
+      const staleCount = sessionShots.filter((s, i) => s && epKey && sessionShotEpKeys[i] && sessionShotEpKeys[i] !== epKey).length;
+
+      const hasVault = Array.isArray(state.vaultIndex) && state.vaultIndex.length > 0;
+      const autoPickCount = sessionShots.filter(s => s && s.source === 'vault').length;
+
+      const progBadge = document.getElementById('shotsProgressBadge');
+      if (progBadge) {
+        progBadge.className = 'badge ' + (filledCount === 3 && staleCount === 0 ? 'badge-green' : 'badge-neutral');
+        if (filledCount === 3 && staleCount === 0) {
+          progBadge.textContent = autoPickCount === 3 ? '3/3 AI-Picked' : '3/3 Matched';
+        } else if (filledCount === 3 && staleCount > 0) {
+          progBadge.textContent = '3/3 • Check';
+        } else {
+          progBadge.textContent = filledCount + '/3 Attached';
+        }
+      }
+      const autoBtn = document.getElementById('autoPickVaultBtn');
+      if (autoBtn) autoBtn.style.display = (hasVault && ep) ? 'inline-flex' : 'none';
+
+      const subTxt = document.getElementById('shotsSubtitleTxt');
+      if (subTxt) {
+        subTxt.textContent = hasVault
+          ? ('AI auto-picks from your ' + state.vaultIndex.length + '-screen Vault for each script. Tap Swap anytime.')
+          : 'Each slot shows the exact tab/screen to open and the matching script moment — attach that vertical screenshot.';
+      }
+      const emptyTip = document.getElementById('vaultEmptyTipBox');
+      if (emptyTip) emptyTip.style.display = hasVault ? 'none' : 'flex';
+
+      const staleBanner = document.getElementById('shotStaleBanner');
+      if (staleBanner) staleBanner.classList.toggle('show', staleCount > 0);
+
       const grid = document.getElementById('shotsGrid');
       grid.innerHTML = '';
-      const labels = (ep && Array.isArray(ep.screenshots) && ep.screenshots.length >= 3)
-        ? ep.screenshots.slice(0, 3) : ['Screen 1', 'Screen 2', 'Screen 3'];
-      labels.forEach((lbl, idx) => {
+      plan.forEach((item, idx) => {
+        const shotData = sessionShots[idx];
+        const isStale = !!(shotData && epKey && sessionShotEpKeys[idx] && sessionShotEpKeys[idx] !== epKey);
         const slot = document.createElement('div');
-        slot.className = 'shot-card tap' + (sessionShots[idx] ? ' filled' : '');
+        slot.className = 'shot-card tap' + (shotData ? ' filled' : '') + (isStale ? ' stale' : '');
         slot.setAttribute('data-haptic', 'pill');
+
+        const srcPill = isStale
+          ? '<span class="shot-pill shot-pill-warn">Script Changed</span>'
+          : (shotData
+              ? (shotData.source === 'vault'
+                  ? '<span class="shot-pill shot-pill-vault">AI Auto-Picked</span>'
+                  : '<span class="shot-pill shot-pill-apk">Attached</span>')
+              : (item.confidence === 'vault'
+                  ? '<span class="shot-pill shot-pill-vault">Vault Match</span>'
+                  : (item.confidence === 'apk'
+                      ? '<span class="shot-pill shot-pill-apk">Exact APK Tab</span>'
+                      : (ep ? '<span class="shot-pill shot-pill-sug">Suggested Screen</span>' : '<span class="shot-pill shot-pill-sug">Waiting</span>'))));
+
+        const quoteLabel = (ep && (ep.audioMode === 'music_only' || (!ep.script && ep.visualConcept))) ? 'Visual beat: ' : 'Script line: ';
+        const quoteHtml = item.scriptLine
+          ? '<div class="shot-quote"><b>' + quoteLabel + '</b>&ldquo;' + escapeHtml(item.scriptLine) + '&rdquo;</div>'
+          : '';
+
+        const thumbHtml = shotData
+          ? '<span class="shot-check">' + (isStale ? '!' : '&#10003;') + '</span><img src="' + shotData.dataUrl + '" alt="Shot ' + (idx + 1) + '" />'
+          : '<span style="font-size:20px;font-weight:700;color:var(--accent)">+</span><span style="font-size:9.5px;font-weight:800;color:#64748B">9:16</span>';
+
+        const removeBtnHtml = shotData
+          ? '<button type="button" class="shot-act-del" data-remove="' + idx + '" data-haptic="pill">Remove</button>'
+          : '';
+
+        const actionsHtml = hasVault
+          ? ('<button type="button" class="shot-act-btn primary" data-vault-swap="' + idx + '" data-haptic="pill">' + (shotData ? 'Swap from Vault' : 'Pick from Vault') + '</button>' +
+             '<button type="button" class="shot-act-btn" data-upload="' + idx + '" data-haptic="pill">Upload</button>' +
+             removeBtnHtml)
+          : ('<button type="button" class="shot-act-btn primary" data-upload="' + idx + '" data-haptic="pill">' + (shotData ? 'Replace Shot' : 'Attach Shot') + '</button>' +
+             removeBtnHtml);
+
+        const displayScreenTitle = (shotData && shotData.source === 'vault' && shotData.screenName)
+          ? shotData.screenName
+          : item.exactScreen;
+
         slot.innerHTML =
-          '<span class="shot-check">&#10003;</span>' +
-          '<div class="shot-box">' + (sessionShots[idx] ? '<img src="' + sessionShots[idx].dataUrl + '" alt="" />' : '<span style="font-size:20px">+</span>') + '</div>' +
-          '<div class="shot-name">' + lbl + '</div>';
-        slot.addEventListener('click', () => { pendingShotIdx = idx; document.getElementById('shotFileInput').click(); });
+          '<div class="shot-box">' + thumbHtml + '</div>' +
+          '<div class="shot-info">' +
+            '<div class="shot-meta">' +
+              '<span class="shot-pill shot-pill-num">SHOT ' + (idx + 1) + '</span>' +
+              '<span class="shot-pill shot-pill-time">' + escapeHtml(item.timing) + '</span>' +
+              srcPill +
+            '</div>' +
+            '<div class="shot-name">' + escapeHtml(displayScreenTitle) + '</div>' +
+            '<div class="shot-desc">' + escapeHtml(item.mustShow) + '</div>' +
+            quoteHtml +
+            '<div class="shot-actions">' + actionsHtml + '</div>' +
+          '</div>';
+
+        const openFilePicker = () => {
+          pendingShotIdx = idx;
+          showToast('Shot ' + (idx + 1) + ': ' + item.exactScreen);
+          document.getElementById('shotFileInput').click();
+        };
+
+        slot.addEventListener('click', (e) => {
+          if (e.target && e.target.closest && (e.target.closest('[data-remove]') || e.target.closest('[data-upload]') || e.target.closest('[data-vault-swap]'))) return;
+          if (hasVault) openVaultPicker(idx, item.exactScreen);
+          else openFilePicker();
+        });
+
+        const swapBtn = slot.querySelector('[data-vault-swap]');
+        if (swapBtn) {
+          swapBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openVaultPicker(idx, item.exactScreen);
+          });
+        }
+
+        const upBtn = slot.querySelector('[data-upload]');
+        if (upBtn) {
+          upBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openFilePicker();
+          });
+        }
+
+        const delBtn = slot.querySelector('[data-remove]');
+        if (delBtn) {
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sessionShots[idx] = null;
+            sessionShotEpKeys[idx] = null;
+            renderToday();
+          });
+        }
+
+        slot.addEventListener('dragover', (e) => { e.preventDefault(); slot.classList.add('drag-over'); });
+        slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+        slot.addEventListener('drop', (e) => {
+          e.preventDefault(); slot.classList.remove('drag-over');
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) loadShotFileIntoSlot(f, idx);
+        });
+
         grid.appendChild(slot);
       });
     }
@@ -1593,15 +2065,20 @@
       } catch (err) { showToast('Invalid audio file'); }
     });
     document.getElementById('shotFileInput').addEventListener('change', (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        const img = new Image();
-        img.onload = () => { sessionShots[pendingShotIdx] = { dataUrl: r.result, img: img }; renderToday(); fireHaptic('success', 0.6); };
-        img.src = r.result;
-      };
-      r.readAsDataURL(f); e.target.value = '';
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      loadShotFileIntoSlot(f, pendingShotIdx);
     });
+    const clearStaleBtn = document.getElementById('clearStaleShotsBtn');
+    if (clearStaleBtn) {
+      clearStaleBtn.addEventListener('click', () => {
+        sessionShots = [null, null, null];
+        sessionShotEpKeys = [null, null, null];
+        renderToday();
+        showToast('Old screenshots cleared — attach fresh ones for this script');
+      });
+    }
 
     // =========================================================================
     // 5. ROCK-SOLID RENDER ENGINE (CLOUD RELAY OR ON-DEVICE WEBVIEW SAFE)
@@ -1832,7 +2309,7 @@
     document.getElementById('savedShareBtn').addEventListener('click', () => publishOrShare('all'));
     document.getElementById('prefRegionRow').addEventListener('click', () => switchTab('welcome'));
     document.getElementById('prefNextEpRow').addEventListener('click', async () => {
-      state.episodeNum = (state.episodeNum || 1) + 1; state.todayEp = null; sessionShots = [null, null, null]; sessionAudio = null;
+      state.episodeNum = (state.episodeNum || 1) + 1; state.todayEp = null; sessionShots = [null, null, null]; sessionShotEpKeys = [null, null, null]; sessionAudio = null;
       saveState(); renderSaved(); switchTab('today'); await generateDailyEpisode(false);
     });
 
@@ -1852,15 +2329,607 @@
     function openLocalVideoDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) return reject(new Error('No IndexedDB'));
-        const req = indexedDB.open('AppReelLocalDB', 1);
+        const req = indexedDB.open('AppReelLocalDB', 2);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains('reels')) db.createObjectStore('reels');
+          if (!db.objectStoreNames.contains('ui_vault')) db.createObjectStore('ui_vault');
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
     }
+
+    // =========================================================================
+    // 8. UI SCREEN VAULT ENGINE (INDEXEDDB + COMPRESSION + BATCH VISION TAGGING)
+    // =========================================================================
+    const VAULT_CAT_LABELS = {
+      home: 'Home', tab: 'Tab', popup: 'Popup', banner: 'Banner',
+      checkout: 'Flow', settings: 'Settings', other: 'UI'
+    };
+
+    async function putVaultImageDB(id, dataUrl) {
+      const db = await openLocalVideoDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('ui_vault', 'readwrite');
+        tx.objectStore('ui_vault').put({ id: id, dataUrl: dataUrl, savedAt: Date.now() }, id);
+        tx.oncomplete = res; tx.onerror = rej;
+      });
+    }
+
+    async function getVaultImageDB(id) {
+      if (vaultThumbCache[id]) return vaultThumbCache[id];
+      try {
+        const db = await openLocalVideoDB();
+        const rec = await new Promise((res, rej) => {
+          const tx = db.transaction('ui_vault', 'readonly');
+          const req = tx.objectStore('ui_vault').get(id);
+          req.onsuccess = () => res(req.result || null);
+          req.onerror = () => rej(req.error);
+        });
+        if (rec && rec.dataUrl) {
+          vaultThumbCache[id] = rec.dataUrl;
+          return rec.dataUrl;
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    async function loadAllVaultImagesDB() {
+      try {
+        const db = await openLocalVideoDB();
+        const allMap = await new Promise((res, rej) => {
+          const tx = db.transaction('ui_vault', 'readonly');
+          const store = tx.objectStore('ui_vault');
+          const out = {};
+          const cursorReq = store.openCursor();
+          cursorReq.onsuccess = (ev) => {
+            const c = ev.target.result;
+            if (c) {
+              if (c.value && c.value.dataUrl) out[String(c.key)] = c.value.dataUrl;
+              c.continue();
+            } else {
+              res(out);
+            }
+          };
+          cursorReq.onerror = () => rej(cursorReq.error);
+        });
+        vaultThumbCache = allMap;
+        if (Array.isArray(state.vaultIndex) && state.vaultIndex.length) {
+          const clean = state.vaultIndex.filter(it => it && it.id && vaultThumbCache[it.id]);
+          if (clean.length !== state.vaultIndex.length) {
+            state.vaultIndex = clean;
+            saveState();
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function deleteVaultImageDB(id) {
+      delete vaultThumbCache[id];
+      try {
+        const db = await openLocalVideoDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('ui_vault', 'readwrite');
+          tx.objectStore('ui_vault').delete(id);
+          tx.oncomplete = res; tx.onerror = rej;
+        });
+      } catch (e) {}
+    }
+
+    async function clearAllVaultImagesDB() {
+      vaultThumbCache = {};
+      try {
+        const db = await openLocalVideoDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('ui_vault', 'readwrite');
+          tx.objectStore('ui_vault').clear();
+          tx.oncomplete = res; tx.onerror = rej;
+        });
+      } catch (e) {}
+    }
+
+    function compressImageDataUrl(srcDataUrl, maxW, maxH, quality) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width || 720, h = img.height || 1280;
+          const scale = Math.min(1, maxW / w, maxH / h);
+          w = Math.max(1, Math.round(w * scale));
+          h = Math.max(1, Math.round(h * scale));
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => reject(new Error('Image decode failed'));
+        img.src = srcDataUrl;
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ''));
+        r.onerror = () => reject(new Error('File read failed'));
+        r.readAsDataURL(file);
+      });
+    }
+
+    function loadImageElement(dataUrl) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Image load failed'));
+        img.src = dataUrl;
+      });
+    }
+
+    function cleanFileToLabel(fname) {
+      return String(fname || 'App Screen')
+        .replace(/\.[a-z0-9]+$/i, '')
+        .replace(/[_\-]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 40) || 'App Screen';
+    }
+
+    function renderVaultSetup() {
+      const list = Array.isArray(state.vaultIndex) ? state.vaultIndex : [];
+      const taggedCount = list.filter(x => x.tagged).length;
+      const untaggedCount = list.length - taggedCount;
+
+      const pill = document.getElementById('vaultCountPill');
+      if (pill) {
+        pill.className = 'badge ' + (list.length > 0 && untaggedCount === 0 ? 'badge-green' : (list.length > 0 ? 'badge-indigo' : 'badge-neutral'));
+        pill.textContent = list.length === 0
+          ? '0 Screens'
+          : (untaggedCount === 0 ? (list.length + ' AI-Tagged') : (list.length + ' Screens • ' + untaggedCount + ' New'));
+      }
+
+      const ctrlBar = document.getElementById('vaultControlsBar');
+      const tagBtn = document.getElementById('vaultAutoTagBtn');
+      const grid = document.getElementById('vaultGrid');
+      if (ctrlBar) ctrlBar.style.display = list.length > 0 ? 'flex' : 'none';
+      if (tagBtn) {
+        tagBtn.disabled = vaultTaggingBusy;
+        tagBtn.textContent = vaultTaggingBusy
+          ? 'Tagging...'
+          : (untaggedCount > 0 ? ('Auto-Tag ' + untaggedCount + ' with AI') : 'Re-Tag All with AI');
+      }
+      if (!grid) return;
+      grid.style.display = list.length > 0 ? 'grid' : 'none';
+      grid.innerHTML = '';
+
+      list.forEach(item => {
+        const thumb = vaultThumbCache[item.id] || '';
+        const card = document.createElement('div');
+        card.className = 'vault-item tap' + (item.tagged ? ' tagged' : '');
+        card.setAttribute('data-haptic', 'pill');
+        const catLbl = VAULT_CAT_LABELS[item.category] || 'UI';
+        card.innerHTML =
+          '<div class="vault-thumb">' +
+            '<span class="vault-dot" title="' + (item.tagged ? 'AI Tagged' : 'Not tagged yet') + '"></span>' +
+            '<button type="button" class="vault-del-x" data-vdel="' + escapeHtml(item.id) + '" title="Delete">&times;</button>' +
+            (thumb ? '<img src="' + thumb + '" alt="" />' : '') +
+            '<span class="vault-cat-tag">' + escapeHtml(catLbl) + '</span>' +
+          '</div>' +
+          '<div class="vault-lbl">' + escapeHtml(item.screenName || cleanFileToLabel(item.fileName)) + '</div>';
+
+        card.addEventListener('click', (e) => {
+          if (e.target && e.target.closest && e.target.closest('[data-vdel]')) return;
+          openVaultEditModal(item.id);
+        });
+
+        const delBtn = card.querySelector('[data-vdel]');
+        if (delBtn) {
+          delBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            await removeVaultItem(item.id);
+          });
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    async function removeVaultItem(id) {
+      state.vaultIndex = (state.vaultIndex || []).filter(x => x.id !== id);
+      saveState();
+      await deleteVaultImageDB(id);
+      sessionShots.forEach((s, i) => {
+        if (s && s.vaultId === id) { sessionShots[i] = null; sessionShotEpKeys[i] = null; }
+      });
+      renderVaultSetup();
+      renderToday();
+      showToast('Screen removed from Vault');
+    }
+
+    async function handleVaultFilesUpload(fileList) {
+      const files = Array.from(fileList || []).filter(f => f && String(f.type || '').startsWith('image/'));
+      if (!files.length) { showToast('Please select image screenshots'); return; }
+
+      const maxCap = 35;
+      const currentCount = (state.vaultIndex || []).length;
+      const allowed = files.slice(0, Math.max(0, maxCap - currentCount));
+      if (!allowed.length) { showToast('Vault limit reached (' + maxCap + ' screens)'); return; }
+
+      const progWrap = document.getElementById('vaultTagProgWrap');
+      const progFill = document.getElementById('vaultTagProgFill');
+      const progTxt = document.getElementById('vaultTagProgText');
+      progWrap.classList.add('show');
+      progFill.style.width = '8%';
+
+      let added = 0;
+      for (let i = 0; i < allowed.length; i++) {
+        const f = allowed[i];
+        progTxt.textContent = 'Saving screen ' + (i + 1) + '/' + allowed.length + ' locally...';
+        progFill.style.width = Math.round(((i + 1) / allowed.length) * 45) + '%';
+        try {
+          const rawUrl = await readFileAsDataUrl(f);
+          const compUrl = await compressImageDataUrl(rawUrl, 720, 1440, 0.82);
+          const id = 'vs_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+          await putVaultImageDB(id, compUrl);
+          vaultThumbCache[id] = compUrl;
+          state.vaultIndex.push({
+            id: id,
+            fileName: f.name,
+            screenName: cleanFileToLabel(f.name),
+            category: 'other',
+            elements: '',
+            summary: '',
+            tagged: false,
+            addedAt: Date.now()
+          });
+          added++;
+        } catch (e) {}
+      }
+
+      saveState();
+      renderVaultSetup();
+      renderToday();
+
+      if (added > 0 && state.hub && state.hub.brainKey) {
+        await autoTagVaultScreens(false);
+      } else {
+        progWrap.classList.remove('show');
+        fireHaptic('success', 0.65);
+        showToast(added + ' screen' + (added > 1 ? 's' : '') + ' saved — add API Key to Auto-Tag');
+      }
+    }
+
+    async function autoTagVaultScreens(forceAll) {
+      if (vaultTaggingBusy) return;
+      const list = Array.isArray(state.vaultIndex) ? state.vaultIndex : [];
+      const targets = forceAll ? list.slice() : list.filter(x => !x.tagged);
+      if (!targets.length) { showToast('All Vault screens are already tagged'); return; }
+      if (!state.hub || !state.hub.brainKey) {
+        fireHaptic('warn', 0.7);
+        showToast('Add Gemini or OpenAI Key in AI Engine & Backend first');
+        const det = document.getElementById('aiHubDetails');
+        if (det) det.open = true;
+        return;
+      }
+
+      vaultTaggingBusy = true;
+      renderVaultSetup();
+      const progWrap = document.getElementById('vaultTagProgWrap');
+      const progFill = document.getElementById('vaultTagProgFill');
+      const progTxt = document.getElementById('vaultTagProgText');
+      progWrap.classList.add('show');
+
+      const BATCH_SIZE = 4;
+      const appName = (state.apk && state.apk.appName) || 'this mobile app';
+      let taggedDone = 0;
+      let lastErr = '';
+
+      for (let start = 0; start < targets.length; start += BATCH_SIZE) {
+        const batch = targets.slice(start, start + BATCH_SIZE);
+        const pct = Math.round(45 + ((start / targets.length) * 50));
+        progFill.style.width = pct + '%';
+        progTxt.textContent = 'AI Tagging screens ' + (start + 1) + '–' + Math.min(targets.length, start + batch.length) + ' of ' + targets.length + '...';
+
+        const extraParts = [];
+        const batchIds = [];
+        for (const item of batch) {
+          const fullUrl = await getVaultImageDB(item.id);
+          if (!fullUrl) continue;
+          try {
+            const smallUrl = await compressImageDataUrl(fullUrl, 440, 880, 0.74);
+            const b64 = String(smallUrl).split(',')[1] || '';
+            if (b64) {
+              extraParts.push({ text: 'SCREEN_ID: ' + item.id + ' (filename: ' + (item.fileName || '') + ')' });
+              extraParts.push({ inlineData: { mimeType: 'image/jpeg', data: b64 } });
+              batchIds.push(item.id);
+            }
+          } catch (e) {}
+        }
+
+        if (!batchIds.length) continue;
+
+        const tagPrompt =
+          'You are a mobile UI inspector analyzing real screenshots of "' + appName + '".
+' +
+          'Inspect each attached screenshot carefully (each is preceded by its exact SCREEN_ID).
+' +
+          'Return STRICT JSON object: { "screens": [ { "id": "<exact SCREEN_ID>", "screenName": "<short exact UI screen/tab/popup title in English, max 42 chars, e.g. Billing Tab - New Invoice or WhatsApp Receipt Popup>", "category": "<one of: home, tab, popup, banner, checkout, settings, other>", "elements": "<comma-separated visible tabs, buttons, KPIs, or labels max 90 chars>", "summary": "<1 concise English sentence describing what feature or step this screenshot shows>" } ] }.
+' +
+          'Return an entry for EVERY SCREEN_ID: ' + JSON.stringify(batchIds);
+
+        const res = await callBrainJson(tagPrompt, extraParts);
+        if (!res.ok) {
+          lastErr = res.error;
+          break;
+        }
+
+        const arr = (res.data && Array.isArray(res.data.screens))
+          ? res.data.screens
+          : (Array.isArray(res.data) ? res.data : []);
+        const validCats = ['home', 'tab', 'popup', 'banner', 'checkout', 'settings', 'other'];
+
+        arr.forEach(entry => {
+          if (!entry || !entry.id) return;
+          const idx = state.vaultIndex.findIndex(x => x.id === String(entry.id).trim());
+          if (idx === -1) return;
+          const cat = String(entry.category || 'other').toLowerCase().trim();
+          state.vaultIndex[idx].screenName = String(entry.screenName || state.vaultIndex[idx].screenName).trim().slice(0, 48);
+          state.vaultIndex[idx].category = validCats.includes(cat) ? cat : 'other';
+          state.vaultIndex[idx].elements = String(entry.elements || '').trim().slice(0, 120);
+          state.vaultIndex[idx].summary = String(entry.summary || '').trim().slice(0, 160);
+          state.vaultIndex[idx].tagged = true;
+          taggedDone++;
+        });
+
+        saveState();
+        renderVaultSetup();
+
+        if (start + BATCH_SIZE < targets.length) {
+          await new Promise(r => setTimeout(r, 900));
+        }
+      }
+
+      vaultTaggingBusy = false;
+      progFill.style.width = '100%';
+      setTimeout(() => progWrap.classList.remove('show'), 350);
+      renderVaultSetup();
+      renderToday();
+
+      if (lastErr) {
+        fireHaptic('warn', 0.75);
+        showToast('Tagged ' + taggedDone + ' • Stopped: ' + lastErr.slice(0, 70));
+      } else {
+        fireHaptic('success', 0.8);
+        showToast('AI Tagged ' + taggedDone + ' screen' + (taggedDone === 1 ? '' : 's') + ' — ready for daily auto-pick!');
+      }
+    }
+
+    function buildVaultPromptContext() {
+      const list = Array.isArray(state.vaultIndex) ? state.vaultIndex : [];
+      if (!list.length) return '';
+      const compact = list.slice(0, 35).map(x => ({
+        id: x.id,
+        screenName: x.screenName || cleanFileToLabel(x.fileName),
+        category: x.category || 'other',
+        elements: x.elements || '',
+        summary: x.summary || ''
+      }));
+      return 'UI SCREEN VAULT CATALOG (Founder already uploaded these real app screens — choose the exact best-matching 3 IDs for screenshotPlan[*].vaultScreenId): ' + JSON.stringify(compact);
+    }
+
+    function findBestVaultMatch(queryText, usedIds) {
+      const list = Array.isArray(state.vaultIndex) ? state.vaultIndex : [];
+      if (!list.length) return null;
+      const tokens = String(queryText || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+      let best = null, bestScore = -1;
+      for (const item of list) {
+        const hay = ((item.screenName || '') + ' ' + (item.category || '') + ' ' + (item.elements || '') + ' ' + (item.summary || '')).toLowerCase();
+        let score = 0;
+        tokens.forEach(tk => { if (hay.includes(tk)) score += 2; });
+        if (!usedIds.has(item.id)) score += 1;
+        if (score > bestScore) { bestScore = score; best = item; }
+      }
+      return best;
+    }
+
+    async function autoApplyVaultToEpisode(ep) {
+      const list = Array.isArray(state.vaultIndex) ? state.vaultIndex : [];
+      if (!ep || !list.length) return 0;
+
+      const plan = normalizeShotPlan(ep);
+      const epKey = getEpKey(ep);
+      const usedIds = new Set();
+      let applied = 0;
+
+      for (let i = 0; i < 3; i++) {
+        const item = plan[i];
+        let matched = null;
+        if (item.vaultScreenId) {
+          matched = list.find(v => v.id === item.vaultScreenId) || null;
+        }
+        if (!matched) {
+          matched = findBestVaultMatch((item.exactScreen || '') + ' ' + (item.mustShow || '') + ' ' + (item.scriptLine || ''), usedIds);
+        }
+        if (!matched) continue;
+
+        const dataUrl = await getVaultImageDB(matched.id);
+        if (!dataUrl) continue;
+
+        try {
+          const img = await loadImageElement(dataUrl);
+          sessionShots[i] = {
+            dataUrl: dataUrl,
+            img: img,
+            source: 'vault',
+            vaultId: matched.id,
+            screenName: matched.screenName || cleanFileToLabel(matched.fileName)
+          };
+          sessionShotEpKeys[i] = epKey;
+          usedIds.add(matched.id);
+          applied++;
+        } catch (e) {}
+      }
+      return applied;
+    }
+
+    function openVaultPicker(slotIdx, slotLabel) {
+      vpTargetSlot = slotIdx;
+      vpActiveCat = 'all';
+      document.getElementById('vpModalTitle').textContent = 'Pick Screen for Shot ' + (slotIdx + 1);
+      document.getElementById('vpModalSub').textContent = slotLabel || 'Select the best matching app screen';
+      document.querySelectorAll('#vpFilterRow .vault-chip').forEach(c => c.classList.toggle('active', c.dataset.vcat === 'all'));
+      renderVaultPickerGrid();
+      document.getElementById('vaultPickerModal').classList.add('open');
+    }
+
+    function renderVaultPickerGrid() {
+      const grid = document.getElementById('vpGrid');
+      const list = (state.vaultIndex || []).filter(it => vpActiveCat === 'all' || (it.category || 'other') === vpActiveCat);
+      const currentId = sessionShots[vpTargetSlot] && sessionShots[vpTargetSlot].vaultId;
+      grid.innerHTML = '';
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="sub" style="grid-column:1/-1;text-align:center;padding:24px 8px">No screens in this category.</div>';
+        return;
+      }
+
+      list.forEach(item => {
+        const thumb = vaultThumbCache[item.id] || '';
+        const card = document.createElement('div');
+        card.className = 'vault-item tap' + (item.tagged ? ' tagged' : '') + (currentId === item.id ? ' selected' : '');
+        card.setAttribute('data-haptic', 'pill');
+        const catLbl = VAULT_CAT_LABELS[item.category] || 'UI';
+        card.innerHTML =
+          '<div class="vault-thumb">' +
+            '<span class="vault-dot"></span>' +
+            (thumb ? '<img src="' + thumb + '" alt="" />' : '') +
+            '<span class="vault-cat-tag">' + escapeHtml(catLbl) + '</span>' +
+          '</div>' +
+          '<div class="vault-lbl">' + escapeHtml(item.screenName || cleanFileToLabel(item.fileName)) + '</div>';
+
+        card.addEventListener('click', async () => {
+          const dataUrl = await getVaultImageDB(item.id);
+          if (!dataUrl) { showToast('Could not load screenshot'); return; }
+          try {
+            const img = await loadImageElement(dataUrl);
+            sessionShots[vpTargetSlot] = {
+              dataUrl: dataUrl,
+              img: img,
+              source: 'vault',
+              vaultId: item.id,
+              screenName: item.screenName || cleanFileToLabel(item.fileName)
+            };
+            sessionShotEpKeys[vpTargetSlot] = getEpKey(state.todayEp);
+            document.getElementById('vaultPickerModal').classList.remove('open');
+            renderToday();
+            fireHaptic('success', 0.65);
+            showToast('Shot ' + (vpTargetSlot + 1) + ' -> ' + (item.screenName || 'Selected'));
+          } catch (e) { showToast('Failed to assign screen'); }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function openVaultEditModal(id) {
+      const item = (state.vaultIndex || []).find(x => x.id === id);
+      if (!item) return;
+      veEditingId = id;
+      document.getElementById('vePreviewImg').src = vaultThumbCache[id] || '';
+      document.getElementById('veNameInput').value = item.screenName || cleanFileToLabel(item.fileName);
+      document.getElementById('veCatSelect').value = item.category || 'other';
+      document.getElementById('veSummaryInput').value = item.summary || item.elements || '';
+      document.getElementById('vaultEditModal').classList.add('open');
+    }
+
+    const vaultDropZone = document.getElementById('vaultDropZone');
+    const vaultFilesInput = document.getElementById('vaultFilesInput');
+    if (vaultDropZone && vaultFilesInput) {
+      vaultDropZone.addEventListener('click', () => vaultFilesInput.click());
+      vaultFilesInput.addEventListener('change', (e) => {
+        const fl = e.target.files;
+        if (fl && fl.length) handleVaultFilesUpload(fl);
+        e.target.value = '';
+      });
+      vaultDropZone.addEventListener('dragover', e => { e.preventDefault(); vaultDropZone.classList.add('drag-over'); });
+      vaultDropZone.addEventListener('dragleave', () => vaultDropZone.classList.remove('drag-over'));
+      vaultDropZone.addEventListener('drop', e => {
+        e.preventDefault(); vaultDropZone.classList.remove('drag-over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleVaultFilesUpload(e.dataTransfer.files);
+        }
+      });
+    }
+
+    document.getElementById('vaultAutoTagBtn').addEventListener('click', () => {
+      const hasUntagged = (state.vaultIndex || []).some(x => !x.tagged);
+      autoTagVaultScreens(!hasUntagged);
+    });
+    document.getElementById('vaultClearBtn').addEventListener('click', async () => {
+      state.vaultIndex = [];
+      saveState();
+      await clearAllVaultImagesDB();
+      sessionShots = sessionShots.map(s => (s && s.source === 'vault') ? null : s);
+      renderVaultSetup();
+      renderToday();
+      showToast('UI Screen Vault cleared');
+    });
+
+    document.getElementById('autoPickVaultBtn').addEventListener('click', async () => {
+      if (!state.todayEp) { showToast('Generate a script first'); return; }
+      const n = await autoApplyVaultToEpisode(state.todayEp);
+      renderToday();
+      fireHaptic('success', 0.65);
+      showToast(n > 0 ? ('Auto-picked ' + n + '/3 Vault screens') : 'No Vault screens found');
+    });
+    document.getElementById('goToVaultSetupBtn').addEventListener('click', () => {
+      switchTab('setup');
+      const vz = document.getElementById('vaultDropZone');
+      if (vz) vz.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('vpModalClose').addEventListener('click', () => {
+      document.getElementById('vaultPickerModal').classList.remove('open');
+    });
+    document.getElementById('vaultPickerModal').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'vaultPickerModal') document.getElementById('vaultPickerModal').classList.remove('open');
+    });
+    document.querySelectorAll('#vpFilterRow .vault-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        vpActiveCat = ch.dataset.vcat || 'all';
+        document.querySelectorAll('#vpFilterRow .vault-chip').forEach(c => c.classList.toggle('active', c === ch));
+        renderVaultPickerGrid();
+      });
+    });
+
+    document.getElementById('veModalClose').addEventListener('click', () => {
+      document.getElementById('vaultEditModal').classList.remove('open');
+    });
+    document.getElementById('vaultEditModal').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'vaultEditModal') document.getElementById('vaultEditModal').classList.remove('open');
+    });
+    document.getElementById('veSaveBtn').addEventListener('click', () => {
+      const idx = (state.vaultIndex || []).findIndex(x => x.id === veEditingId);
+      if (idx !== -1) {
+        state.vaultIndex[idx].screenName = document.getElementById('veNameInput').value.trim() || state.vaultIndex[idx].screenName;
+        state.vaultIndex[idx].category = document.getElementById('veCatSelect').value || 'other';
+        state.vaultIndex[idx].summary = document.getElementById('veSummaryInput').value.trim();
+        state.vaultIndex[idx].tagged = true;
+        saveState();
+        sessionShots.forEach(s => {
+          if (s && s.vaultId === veEditingId) s.screenName = state.vaultIndex[idx].screenName;
+        });
+        renderVaultSetup();
+        renderToday();
+        showToast('Screen details saved');
+      }
+      document.getElementById('vaultEditModal').classList.remove('open');
+    });
+    document.getElementById('veDeleteBtn').addEventListener('click', async () => {
+      const targetId = veEditingId;
+      document.getElementById('vaultEditModal').classList.remove('open');
+      if (targetId) await removeVaultItem(targetId);
+    });
 
     async function saveReelToLocalDB(blob, fileName) {
       try {
@@ -1963,7 +3032,11 @@
     }
 
     (async function boot() {
-      renderWelcome(); renderSetup(); renderToday(); renderPreview(); renderSaved();
+      await loadAllVaultImagesDB();
+      if (state.todayEp && Array.isArray(state.vaultIndex) && state.vaultIndex.length && !sessionShots.some(Boolean)) {
+        await autoApplyVaultToEpisode(state.todayEp);
+      }
+      renderWelcome(); renderSetup(); renderVaultSetup(); renderToday(); renderPreview(); renderSaved();
       const plugin = getPlugin();
       if (plugin && plugin.getTodayReelInfo) {
         try {
