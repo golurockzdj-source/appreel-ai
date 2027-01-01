@@ -346,6 +346,65 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .shot-pill-vault { background: #ECFDF5; color: #047857; border: 1px solid rgba(5, 150, 105, 0.28); }
+
+    /* STUDIO VOICE ENGINE & RECORDER */
+    .voice-panel {
+      margin-top: 10px; padding: 10px; border-radius: 14px;
+      background: #F8FAFF; border: 1px solid rgba(79, 70, 229, 0.16);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .voice-top-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; align-items: center;
+    }
+    .voice-select {
+      width: 100%; background: var(--surface); border: 1px solid var(--line-strong);
+      border-radius: 10px; padding: 8px 9px; font-size: 12px; font-weight: 700;
+      color: var(--ink); outline: none;
+    }
+    .voice-btn-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    }
+    .voice-rec-btn {
+      border: 1px solid rgba(220, 38, 38, 0.28); background: #FFFFFF; color: #B91C1C;
+      border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .voice-rec-btn.recording {
+      background: #DC2626; color: #FFFFFF; border-color: #DC2626;
+      animation: pulseRec 1.1s infinite ease-in-out;
+    }
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.42); }
+      50% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
+    }
+    .voice-rec-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0;
+    }
+    .voice-preview-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 11px;
+      background: #ECFDF5; border: 1px solid rgba(5, 150, 105, 0.28);
+    }
+    .voice-preview-bar.show { display: flex; }
+    .voice-play-btn {
+      width: 30px; height: 30px; border-radius: 50%; border: none;
+      background: var(--green); color: #FFFFFF; font-size: 12px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .voice-meta { min-width: 0; flex: 1; }
+    .voice-meta-title {
+      font-size: 11.8px; font-weight: 800; color: #065F46;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .voice-meta-sub { font-size: 10.5px; color: #047857; font-weight: 600; }
+    .shot-pill-clip { background: #EDE9FE; color: #6D28D9; border: 1px solid rgba(109, 40, 217, 0.25); }
+    .shot-clip-badge {
+      position: absolute; bottom: 4px; left: 4px; right: 4px; text-align: center;
+      background: rgba(15, 23, 42, 0.82); color: #FFFFFF; font-size: 8.5px;
+      font-weight: 900; padding: 2px 4px; border-radius: 5px; letter-spacing: 0.4px;
+    }
+
     @media (min-width: 960px) {
       .vault-grid { grid-template-columns: repeat(4, 1fr); }
     }
@@ -793,7 +852,32 @@
         </div>
 
         <div class="hub-block">
-          <label class="hub-lbl">3. Tactile Haptics</label>
+          <label class="hub-lbl">3. Voiceover Engine (Human-Like AI Voice)</label>
+          <div class="row2" style="margin-bottom:8px">
+            <select id="hubVoiceProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
+              <option value="gemini_tts">Gemini Expressive TTS</option>
+              <option value="sarvam">Sarvam AI (Indian Voice)</option>
+              <option value="manual">Manual Only (Mic / MP3)</option>
+            </select>
+            <select id="hubVoicePersona" class="select-pill" style="padding:9px 10px;font-size:12.5px">
+              <option value="Puck">Puck (Energetic Male)</option>
+              <option value="Charon">Charon (Deep Warm Male)</option>
+              <option value="Fenrir">Fenrir (Bold Punchy Male)</option>
+              <option value="Orus">Orus (Crisp Studio Male)</option>
+              <option value="Kore">Kore (Warm Natural Female)</option>
+              <option value="Aoede">Aoede (Friendly Female)</option>
+            </select>
+          </div>
+          <input id="hubVoiceKey" class="field" style="padding:9px 10px;font-size:12.5px;margin-bottom:6px;display:none" type="password" placeholder="Sarvam API Subscription Key" />
+          <label style="display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer">
+            <input id="hubVoiceAuto" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--accent)" />
+            <span>Auto-generate AI Voice when clicking Generate Reel</span>
+          </label>
+          <div class="sub" style="font-size:10.8px;margin-top:4px">Gemini TTS uses your existing Gemini API Key — expressive natural creator tone, never robotic.</div>
+        </div>
+
+        <div class="hub-block">
+          <label class="hub-lbl">4. Tactile Haptics</label>
           <div class="haptic-bar" id="hapticSegBar">
             <button type="button" class="haptic-btn" data-hlevel="off">Off</button>
             <button type="button" class="haptic-btn" data-hlevel="soft">Soft</button>
@@ -884,19 +968,52 @@
 
       <!-- Visual-Only Notice (shown when AI detects no voiceover is needed, like miniature ads!) -->
       <div id="visualOnlyBox" style="display:none;background:var(--matte);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:10px">
-        <div style="font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:3px">Visual + Music / SFX Reel (No Voiceover Required)</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px">
+          <div style="font-size:12.5px;font-weight:800;color:var(--ink)">Visual + Music / SFX Reel (No Voiceover)</div>
+          <button id="visualMusicBtn" type="button" class="shot-act-btn primary tap" data-haptic="pill">+ Music .MP3</button>
+        </div>
         <div id="visualConceptTxt" class="sub" style="font-size:12px"></div>
       </div>
 
       <!-- Voiceover Script Area (ONLY shown when AI decides voiceover is needed) -->
       <div id="voiceoverSection">
         <textarea id="todayScriptBox" class="field" rows="4" placeholder="Tap refresh to generate AI script..."></textarea>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
-          <button id="copyScriptBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto">Copy Script</button>
-          <label id="audioUploadBtn" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto;cursor:pointer">
-            <span id="audioBtnText">+ Optional .MP3</span>
-            <input id="audioFileInput" type="file" accept="audio/*" style="display:none" />
-          </label>
+
+        <!-- SMART 3-WAY VOICE STUDIO (AUTO AI VOICE + RECORD MY VOICE + UPLOAD MP3) -->
+        <div class="voice-panel">
+          <div class="voice-top-row">
+            <select id="studioVoiceSelect" class="voice-select" data-haptic="pill" title="AI Voice Persona">
+              <option value="Puck">Puck &bull; Energetic Male</option>
+              <option value="Charon">Charon &bull; Deep Warm Male</option>
+              <option value="Fenrir">Fenrir &bull; Bold Punchy Male</option>
+              <option value="Orus">Orus &bull; Crisp Studio Male</option>
+              <option value="Kore">Kore &bull; Warm Female</option>
+              <option value="Aoede">Aoede &bull; Friendly Female</option>
+            </select>
+            <button id="genAiVoiceBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="click" style="width:auto;white-space:nowrap">Auto AI Voice</button>
+          </div>
+
+          <div class="voice-btn-row">
+            <button id="recordVoiceBtn" type="button" class="voice-rec-btn tap" data-haptic="click">
+              <span class="voice-rec-dot"></span>
+              <span id="recordVoiceTxt">Record My Voice</span>
+            </button>
+            <label id="audioUploadBtn" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto;cursor:pointer;padding:7px 11px;font-size:12px">
+              <span id="audioBtnText">+ Upload .MP3</span>
+              <input id="audioFileInput" type="file" accept="audio/*" style="display:none" />
+            </label>
+            <button id="copyScriptBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto;padding:7px 10px;font-size:12px;margin-left:auto">Copy</button>
+          </div>
+
+          <div id="voicePreviewBar" class="voice-preview-bar">
+            <button id="voicePlayBtn" type="button" class="voice-play-btn tap" data-haptic="pill" title="Play Voice">&#9654;</button>
+            <div class="voice-meta">
+              <div id="voiceMetaTitle" class="voice-meta-title">AI Voice Ready</div>
+              <div id="voiceMetaSub" class="voice-meta-sub">0.0s &bull; Auto-synced to reel</div>
+            </div>
+            <button id="voiceClearBtn" type="button" class="shot-act-del tap" data-haptic="pill">Remove</button>
+            <audio id="voicePreviewAudio" style="display:none"></audio>
+          </div>
         </div>
       </div>
 
@@ -930,7 +1047,7 @@
         <span>Upload all app tabs &amp; popups once in Setup for automatic daily matching.</span>
         <button id="goToVaultSetupBtn" type="button" class="shot-act-btn primary tap" data-haptic="pill" style="flex-shrink:0">Open Vault</button>
       </div>
-      <input id="shotFileInput" type="file" accept="image/*" style="display:none" />
+      <input id="shotFileInput" type="file" accept="image/*,video/*" style="display:none" />
     </div>
 
     <button id="renderReelBtn" type="button" class="btn btn-primary tap" data-haptic="click">
@@ -1193,7 +1310,8 @@
           const p = JSON.parse(raw);
           p.hub = Object.assign({
             brainProvider: 'gemini', brainKey: '', videoProvider: 'local', videoKey: '',
-            visualStyle: 'irl_synthetic', relayUrl: '', hapticLevel: 'crisp'
+            visualStyle: 'irl_synthetic', relayUrl: '', hapticLevel: 'crisp',
+            voiceProvider: 'gemini_tts', voiceKey: '', voicePersona: 'Puck', voiceAuto: true
           }, p.hub || {});
           if (!p.pubLang) p.pubLang = 'hinglish';
           if (!Array.isArray(p.pastCasts)) p.pastCasts = [];
@@ -1219,7 +1337,8 @@
         platforms: { yt: true, ig: true, fb: true },
         hub: {
           brainProvider: 'gemini', brainKey: '', videoProvider: 'local', videoKey: '',
-          visualStyle: 'irl_synthetic', relayUrl: '', hapticLevel: 'crisp'
+          visualStyle: 'irl_synthetic', relayUrl: '', hapticLevel: 'crisp',
+          voiceProvider: 'gemini_tts', voiceKey: '', voicePersona: 'Puck', voiceAuto: true
         }
       };
     }
@@ -1236,6 +1355,12 @@
     let vpActiveCat = 'all';
     let veEditingId = '';
     let sessionAudio = null;
+    let micRecorder = null;
+    let micStream = null;
+    let micChunks = [];
+    let micTimerId = null;
+    let micStartedAt = 0;
+    let voiceGenBusy = false;
     let sessionRemixClip = null;
     let sessionVideoBlobUrl = '';
     let lastTouchPressure = 0.55;
@@ -1417,9 +1542,14 @@
       document.getElementById('hubVideoKey').value = h.videoKey || '';
       document.getElementById('hubVisualStyle').value = h.visualStyle || 'irl_synthetic';
       document.getElementById('hubRelayUrl').value = h.relayUrl || '';
+      document.getElementById('hubVoiceProvider').value = h.voiceProvider || 'gemini_tts';
+      document.getElementById('hubVoicePersona').value = h.voicePersona || 'Puck';
+      document.getElementById('hubVoiceKey').value = h.voiceKey || '';
+      document.getElementById('hubVoiceKey').style.display = (h.voiceProvider === 'sarvam') ? 'block' : 'none';
+      document.getElementById('hubVoiceAuto').checked = h.voiceAuto !== false;
       document.querySelectorAll('#hapticSegBar .haptic-btn').forEach(b => b.classList.toggle('active', b.dataset.hlevel === (h.hapticLevel || 'crisp')));
 
-      const conn = (h.brainKey ? 1 : 0) + (h.videoKey ? 1 : 0) + (h.relayUrl ? 1 : 0);
+      const conn = (h.brainKey ? 1 : 0) + (h.videoKey ? 1 : 0) + (h.voiceKey ? 1 : 0) + (h.relayUrl ? 1 : 0);
       const hp = document.getElementById('hubStatusPill');
       hp.className = conn > 0 ? 'badge badge-green' : 'badge badge-neutral';
       hp.textContent = conn > 0 ? (conn + ' Connected \u25BE') : 'Setup \u25BE';
@@ -1454,6 +1584,10 @@
       });
     });
 
+    document.getElementById('hubVoiceProvider').addEventListener('change', (e) => {
+      document.getElementById('hubVoiceKey').style.display = (e.target.value === 'sarvam') ? 'block' : 'none';
+    });
+
     document.getElementById('saveHubBtn').addEventListener('click', () => {
       state.hub.brainProvider = document.getElementById('hubBrainProvider').value;
       state.hub.brainKey = document.getElementById('hubBrainKey').value.trim();
@@ -1461,6 +1595,10 @@
       state.hub.videoKey = document.getElementById('hubVideoKey').value.trim();
       state.hub.visualStyle = document.getElementById('hubVisualStyle').value;
       state.hub.relayUrl = document.getElementById('hubRelayUrl').value.trim().replace(/\/+$/, '');
+      state.hub.voiceProvider = document.getElementById('hubVoiceProvider').value;
+      state.hub.voicePersona = document.getElementById('hubVoicePersona').value;
+      state.hub.voiceKey = document.getElementById('hubVoiceKey').value.trim();
+      state.hub.voiceAuto = !!document.getElementById('hubVoiceAuto').checked;
       saveState(); renderSetup(); renderToday();
       document.getElementById('aiHubDetails').open = false;
       showToast('Settings saved');
@@ -1521,7 +1659,8 @@
       if (mShort) return 'https://www.youtube.com/watch?v=' + mShort[1];
       const mBe = u.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
       if (mBe) return 'https://www.youtube.com/watch?v=' + mBe[1];
-      if (u.includes('youtube.com/watch')) return u.split('&')[0];
+      const mV = u.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+      if (mV) return 'https://www.youtube.com/watch?v=' + mV[1];
       return '';
     }
 
@@ -1562,14 +1701,18 @@
         return { ok: false, error: 'Empty OpenAI response' };
       }
 
-      // Google Gemini — tries latest Flash models cleanly and returns REAL error if all fail!
-      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+      // Google Gemini — uses active Flash models + auto-discovers live models if Google retires an older ID
+      const defaultModels = ['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
       const parts = (extraParts || []).concat([{ text: promptText }]);
-      let lastErr = 'Gemini request failed';
+      const tried = new Set();
+      const errLog = [];
 
-      for (const m of models) {
+      async function tryGeminiModel(modelId) {
+        const cleanId = String(modelId || '').replace(/^models\//, '').trim();
+        if (!cleanId || tried.has(cleanId)) return null;
+        tried.add(cleanId);
         try {
-          const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + encodeURIComponent(key);
+          const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(cleanId) + ':generateContent?key=' + encodeURIComponent(key);
           const resp = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1580,18 +1723,45 @@
           });
           const data = await resp.json().catch(() => ({}));
           if (!resp.ok) {
-            lastErr = m + ': ' + (data && data.error && data.error.message ? data.error.message : ('HTTP ' + resp.status));
-            continue;
+            const msg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
+            errLog.push(cleanId + ': ' + msg);
+            return null;
           }
           const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text;
           if (txt) {
             return { ok: true, data: JSON.parse(txt.replace(/```json|```/g, '').trim()) };
           }
+          errLog.push(cleanId + ': Empty response');
         } catch (e) {
-          lastErr = m + ': ' + e.message;
+          errLog.push(cleanId + ': ' + e.message);
         }
+        return null;
       }
-      return { ok: false, error: lastErr };
+
+      for (const m of defaultModels) {
+        const hit = await tryGeminiModel(m);
+        if (hit) return hit;
+      }
+
+      // Dynamic model discovery fallback so retired model names never break the app
+      try {
+        const listResp = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key));
+        if (listResp.ok) {
+          const listData = await listResp.json().catch(() => ({}));
+          const liveModels = (listData.models || [])
+            .filter(m => m && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map(m => String(m.name || '').replace(/^models\//, ''))
+            .filter(n => n.includes('gemini') && n.includes('flash') && !n.includes('2.0') && !n.includes('1.5') && !n.includes('1.0') && !n.includes('image') && !n.includes('audio') && !n.includes('tts'))
+            .sort((a, b) => b.localeCompare(a))
+            .slice(0, 3);
+          for (const lm of liveModels) {
+            const hit = await tryGeminiModel(lm);
+            if (hit) return hit;
+          }
+        }
+      } catch (e) {}
+
+      return { ok: false, error: errLog.length ? errLog[0] : 'Gemini request failed' };
     }
 
     function getVisualStyleRule() {
@@ -1725,6 +1895,7 @@
         state.pastCasts = (state.pastCasts || []).slice(-12).concat([ep.castProfile]);
       }
       saveState();
+      if (sessionAudio && sessionAudio.source === 'ai') clearSessionAudio();
       const autoCount = await autoApplyVaultToEpisode(ep);
       renderToday();
       renderPreview();
@@ -1816,24 +1987,93 @@
       });
     }
 
+    function releaseShotResources(shot) {
+      if (shot && shot.type === 'video' && shot.videoUrl) {
+        try { if (shot.videoEl) shot.videoEl.pause(); } catch (e) {}
+        try { URL.revokeObjectURL(shot.videoUrl); } catch (e) {}
+      }
+    }
+
     function loadShotFileIntoSlot(f, idx) {
-      if (!f || !String(f.type || '').startsWith('image/')) {
-        showToast('Please select an image screenshot');
+      const mime = String((f && f.type) || '');
+      const isImg = mime.startsWith('image/');
+      const isVid = mime.startsWith('video/') || /\.(mp4|webm|mov|m4v)$/i.test(String((f && f.name) || ''));
+      if (!f || (!isImg && !isVid)) {
+        showToast('Select an image screenshot or video clip (.mp4 / .webm)');
         return;
       }
-      const r = new FileReader();
-      r.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          sessionShots[idx] = { dataUrl: r.result, img: img, source: 'manual' };
-          sessionShotEpKeys[idx] = getEpKey(state.todayEp);
-          renderToday();
-          fireHaptic('success', 0.6);
-          showToast('Shot ' + (idx + 1) + ' attached');
+
+      if (isImg) {
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            releaseShotResources(sessionShots[idx]);
+            sessionShots[idx] = { type: 'image', dataUrl: r.result, img: img, source: 'manual' };
+            sessionShotEpKeys[idx] = getEpKey(state.todayEp);
+            renderToday();
+            fireHaptic('success', 0.6);
+            showToast('Shot ' + (idx + 1) + ' image attached');
+          };
+          img.src = r.result;
         };
-        img.src = r.result;
-      };
-      r.readAsDataURL(f);
+        r.readAsDataURL(f);
+        return;
+      }
+
+      const vidUrl = URL.createObjectURL(f);
+      const vid = document.createElement('video');
+      vid.src = vidUrl;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.loop = true;
+      vid.preload = 'auto';
+
+      let settled = false;
+      function finalizeVideoSlot(thumbUrl) {
+        if (settled) return;
+        settled = true;
+        releaseShotResources(sessionShots[idx]);
+        sessionShots[idx] = {
+          type: 'video',
+          dataUrl: thumbUrl || '',
+          videoEl: vid,
+          videoUrl: vidUrl,
+          duration: (isFinite(vid.duration) && vid.duration > 0.5) ? Math.min(20, vid.duration) : 5,
+          source: 'clip',
+          screenName: 'Clip: ' + cleanFileToLabel(f.name)
+        };
+        sessionShotEpKeys[idx] = getEpKey(state.todayEp);
+        renderToday();
+        fireHaptic('success', 0.65);
+        showToast('Shot ' + (idx + 1) + ' video clip attached (' + sessionShots[idx].duration.toFixed(1) + 's)');
+      }
+
+      vid.addEventListener('loadeddata', () => {
+        try { vid.currentTime = Math.min(0.25, (vid.duration || 1) * 0.1); } catch (e) { finalizeVideoSlot(''); }
+      }, { once: true });
+
+      vid.addEventListener('seeked', () => {
+        let thumb = '';
+        try {
+          const c = document.createElement('canvas');
+          const vw = vid.videoWidth || 360, vh = vid.videoHeight || 640;
+          const sc = Math.min(1, 240 / vw, 420 / vh);
+          c.width = Math.max(1, Math.round(vw * sc));
+          c.height = Math.max(1, Math.round(vh * sc));
+          c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+          thumb = c.toDataURL('image/jpeg', 0.78);
+        } catch (e) {}
+        try { vid.currentTime = 0; } catch (e) {}
+        finalizeVideoSlot(thumb);
+      }, { once: true });
+
+      vid.addEventListener('error', () => {
+        try { URL.revokeObjectURL(vidUrl); } catch (e) {}
+        showToast('Could not read video clip — try MP4 or WebM');
+      }, { once: true });
+
+      setTimeout(() => { if (!settled && vid.readyState >= 1) finalizeVideoSlot(''); }, 2200);
     }
 
     // 4. RENDER TODAY UI (CLEAN + SMART AUDIO MODE)
@@ -1881,8 +2121,36 @@
         document.getElementById('irlPromptsBody').textContent = Array.isArray(ep.irlShots) ? ep.irlShots.join('\n\n') : '';
       }
 
+      const studioVoiceSel = document.getElementById('studioVoiceSelect');
+      if (studioVoiceSel) studioVoiceSel.value = (state.hub && state.hub.voicePersona) || 'Puck';
+
+      const genVoiceBtn = document.getElementById('genAiVoiceBtn');
+      if (genVoiceBtn) {
+        genVoiceBtn.disabled = voiceGenBusy;
+        genVoiceBtn.textContent = voiceGenBusy ? 'Generating...' : (sessionAudio && sessionAudio.source === 'ai' ? 'Regenerate Voice' : 'Auto AI Voice');
+      }
+
       const audioTxt = document.getElementById('audioBtnText');
-      audioTxt.textContent = sessionAudio ? ('\u2713 ' + sessionAudio.name.slice(0, 12)) : '+ Optional .MP3';
+      if (audioTxt) audioTxt.textContent = (sessionAudio && sessionAudio.source === 'mp3') ? ('\u2713 ' + sessionAudio.name.slice(0, 12)) : '+ Upload .MP3';
+
+      const visMusBtn = document.getElementById('visualMusicBtn');
+      if (visMusBtn) visMusBtn.textContent = sessionAudio ? ('\u2713 ' + sessionAudio.name.slice(0, 12)) : '+ Music .MP3';
+
+      const vpBar = document.getElementById('voicePreviewBar');
+      const vpTitle = document.getElementById('voiceMetaTitle');
+      const vpSub = document.getElementById('voiceMetaSub');
+      if (vpBar && vpTitle && vpSub) {
+        if (sessionAudio) {
+          vpBar.classList.add('show');
+          const tag = sessionAudio.source === 'ai'
+            ? ('AI Voice • ' + (sessionAudio.persona || 'Natural'))
+            : (sessionAudio.source === 'mic' ? 'My Recorded Voice' : ('MP3 • ' + sessionAudio.name));
+          vpTitle.textContent = tag;
+          vpSub.textContent = (sessionAudio.duration ? sessionAudio.duration.toFixed(1) + 's' : 'Ready') + ' • Will mix into rendered reel';
+        } else {
+          vpBar.classList.remove('show');
+        }
+      }
 
       const vp = (state.hub && state.hub.videoProvider) || 'local';
       const vKey = (state.hub && (state.hub.videoKey || (vp === 'veo' && state.hub.brainKey))) || '';
@@ -1936,9 +2204,11 @@
         const srcPill = isStale
           ? '<span class="shot-pill shot-pill-warn">Script Changed</span>'
           : (shotData
-              ? (shotData.source === 'vault'
-                  ? '<span class="shot-pill shot-pill-vault">AI Auto-Picked</span>'
-                  : '<span class="shot-pill shot-pill-apk">Attached</span>')
+              ? (shotData.type === 'video'
+                  ? '<span class="shot-pill shot-pill-clip">Video Clip</span>'
+                  : (shotData.source === 'vault'
+                      ? '<span class="shot-pill shot-pill-vault">AI Auto-Picked</span>'
+                      : '<span class="shot-pill shot-pill-apk">Attached</span>'))
               : (item.confidence === 'vault'
                   ? '<span class="shot-pill shot-pill-vault">Vault Match</span>'
                   : (item.confidence === 'apk'
@@ -1951,7 +2221,9 @@
           : '';
 
         const thumbHtml = shotData
-          ? '<span class="shot-check">' + (isStale ? '!' : '&#10003;') + '</span><img src="' + shotData.dataUrl + '" alt="Shot ' + (idx + 1) + '" />'
+          ? ('<span class="shot-check">' + (isStale ? '!' : '&#10003;') + '</span>' +
+             (shotData.dataUrl ? '<img src="' + shotData.dataUrl + '" alt="Shot ' + (idx + 1) + '" />' : '<span style="font-size:18px;font-weight:900;color:var(--accent)">&#9654;</span>') +
+             (shotData.type === 'video' ? '<span class="shot-clip-badge">CLIP</span>' : ''))
           : '<span style="font-size:20px;font-weight:700;color:var(--accent)">+</span><span style="font-size:9.5px;font-weight:800;color:#64748B">9:16</span>';
 
         const removeBtnHtml = shotData
@@ -1959,13 +2231,13 @@
           : '';
 
         const actionsHtml = hasVault
-          ? ('<button type="button" class="shot-act-btn primary" data-vault-swap="' + idx + '" data-haptic="pill">' + (shotData ? 'Swap from Vault' : 'Pick from Vault') + '</button>' +
-             '<button type="button" class="shot-act-btn" data-upload="' + idx + '" data-haptic="pill">Upload</button>' +
+          ? ('<button type="button" class="shot-act-btn primary" data-vault-swap="' + idx + '" data-haptic="pill">' + (shotData ? 'Swap Vault' : 'Pick Vault') + '</button>' +
+             '<button type="button" class="shot-act-btn" data-upload="' + idx + '" data-haptic="pill">Photo / Clip</button>' +
              removeBtnHtml)
-          : ('<button type="button" class="shot-act-btn primary" data-upload="' + idx + '" data-haptic="pill">' + (shotData ? 'Replace Shot' : 'Attach Shot') + '</button>' +
+          : ('<button type="button" class="shot-act-btn primary" data-upload="' + idx + '" data-haptic="pill">' + (shotData ? 'Replace' : 'Photo / Clip') + '</button>' +
              removeBtnHtml);
 
-        const displayScreenTitle = (shotData && shotData.source === 'vault' && shotData.screenName)
+        const displayScreenTitle = (shotData && (shotData.source === 'vault' || shotData.type === 'video') && shotData.screenName)
           ? shotData.screenName
           : item.exactScreen;
 
@@ -2015,6 +2287,7 @@
         if (delBtn) {
           delBtn.addEventListener('click', (e) => {
             e.stopPropagation();
+            releaseShotResources(sessionShots[idx]);
             sessionShots[idx] = null;
             sessionShotEpKeys[idx] = null;
             renderToday();
@@ -2054,14 +2327,388 @@
       if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('irlPromptsBody').textContent).catch(() => {});
       showToast('AI Video Prompts copied for Veo / Kling');
     });
+    function clearSessionAudio() {
+      const au = document.getElementById('voicePreviewAudio');
+      if (au) { try { au.pause(); au.removeAttribute('src'); } catch (e) {} }
+      const pBtn = document.getElementById('voicePlayBtn');
+      if (pBtn) pBtn.innerHTML = '&#9654;';
+      if (sessionAudio && sessionAudio.blobUrl) {
+        try { URL.revokeObjectURL(sessionAudio.blobUrl); } catch (e) {}
+      }
+      sessionAudio = null;
+    }
+
+    async function setSessionAudioFromBuffer(arrayBuffer, meta) {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      let dur = 10;
+      try {
+        const dec = await ctx.decodeAudioData(arrayBuffer.slice(0));
+        dur = Math.min(58, Math.max(4, dec.duration));
+      } finally {
+        try { ctx.close(); } catch (e) {}
+      }
+      clearSessionAudio();
+      const blob = new Blob([arrayBuffer], { type: (meta && meta.mimeType) || 'audio/wav' });
+      const blobUrl = URL.createObjectURL(blob);
+      sessionAudio = {
+        name: (meta && meta.name) || 'Voiceover.wav',
+        source: (meta && meta.source) || 'ai',
+        persona: (meta && meta.persona) || '',
+        arrayBuffer: arrayBuffer,
+        duration: dur,
+        blobUrl: blobUrl
+      };
+      const au = document.getElementById('voicePreviewAudio');
+      if (au) au.src = blobUrl;
+      renderToday();
+      return sessionAudio;
+    }
+
+    function pcmBase64ToWavBuffer(b64, sampleRate) {
+      const bin = atob(b64);
+      const pcmLen = bin.length;
+      const rate = sampleRate || 24000;
+      const buf = new ArrayBuffer(44 + pcmLen);
+      const view = new DataView(buf);
+      function writeStr(off, s) { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); }
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + pcmLen, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, rate, true);
+      view.setUint32(28, rate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, pcmLen, true);
+      const out = new Uint8Array(buf, 44);
+      for (let i = 0; i < pcmLen; i++) out[i] = bin.charCodeAt(i);
+      return buf;
+    }
+
+    function base64ToArrayBuffer(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function mapLangToSarvamCode(code) {
+      const map = {
+        hinglish: 'hi-IN', hi: 'hi-IN', bho: 'hi-IN', mai: 'hi-IN', en: 'en-IN',
+        bn: 'bn-IN', mr: 'mr-IN', te: 'te-IN', ta: 'ta-IN', gu: 'gu-IN',
+        kn: 'kn-IN', ml: 'ml-IN', pa: 'pa-IN', or: 'od-IN'
+      };
+      return map[code] || 'hi-IN';
+    }
+
+    async function generateAiVoiceover(silentMode) {
+      if (voiceGenBusy) return false;
+      const script = (document.getElementById('todayScriptBox').value || (state.todayEp && state.todayEp.script) || '').trim();
+      if (!script) {
+        if (!silentMode) showToast('Generate or type a voiceover script first');
+        return false;
+      }
+
+      const h = state.hub || {};
+      const provider = h.voiceProvider || 'gemini_tts';
+      const persona = (document.getElementById('studioVoiceSelect') && document.getElementById('studioVoiceSelect').value) || h.voicePersona || 'Puck';
+      const targetLang = getLangObj(state.pubLang || 'hinglish').name;
+
+      if (provider === 'manual') {
+        if (!silentMode) showToast('Voice is set to Manual — record or upload an MP3');
+        return false;
+      }
+
+      if (provider === 'sarvam') {
+        if (!h.voiceKey) {
+          if (!silentMode) {
+            showToast('Add Sarvam API Key in Setup -> AI Engine & Backend');
+            const det = document.getElementById('aiHubDetails');
+            if (det) det.open = true;
+          }
+          return false;
+        }
+      } else {
+        if (!h.brainKey || (h.brainProvider || 'gemini') !== 'gemini') {
+          if (!silentMode) {
+            showToast('Paste your Gemini API Key in Setup -> AI Engine & Backend');
+            const det = document.getElementById('aiHubDetails');
+            if (det) det.open = true;
+          }
+          return false;
+        }
+      }
+
+      voiceGenBusy = true;
+      renderToday();
+      if (!silentMode) showToast('Generating natural ' + persona + ' voice...');
+
+      try {
+        if (provider === 'sarvam') {
+          const isFem = (persona === 'Kore' || persona === 'Aoede');
+          const speaker = isFem ? 'anushka' : (persona === 'Charon' ? 'karun' : 'abhilash');
+          const resp = await fetch('https://api.sarvam.ai/text-to-speech', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'api-subscription-key': h.voiceKey
+            },
+            body: JSON.stringify({
+              inputs: [script.slice(0, 500)],
+              target_language_code: mapLangToSarvamCode(state.pubLang || 'hinglish'),
+              speaker: speaker,
+              model: 'bulbul:v2',
+              pace: 1.04,
+              enable_preprocessing: true
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.audios || !data.audios[0]) {
+            throw new Error((data && (data.error && data.error.message || data.message)) || ('Sarvam HTTP ' + resp.status));
+          }
+          const wavBuf = base64ToArrayBuffer(data.audios[0]);
+          await setSessionAudioFromBuffer(wavBuf, {
+            name: 'Sarvam_' + speaker + '.wav',
+            source: 'ai',
+            persona: speaker + ' (Sarvam)',
+            mimeType: 'audio/wav'
+          });
+          voiceGenBusy = false;
+          renderToday();
+          if (!silentMode) {
+            fireHaptic('success', 0.75);
+            showToast('Natural Indian Voice Ready — tap Play to listen!');
+          }
+          return true;
+        }
+
+        // GEMINI EXPRESSIVE NATIVE AUDIO TTS (Zero robotic tone!)
+        const ttsModels = ['gemini-2.5-flash-preview-tts', 'gemini-3.8-flash-tts', 'gemini-2.5-pro-preview-tts'];
+        const triedTts = new Set();
+        let lastTtsErr = 'Gemini TTS unavailable';
+
+        const styleGuide =
+          (persona === 'Charon') ? 'deep, warm, trustworthy Indian tech founder'
+          : (persona === 'Fenrir') ? 'bold, punchy, high-energy commercial host'
+          : (persona === 'Orus') ? 'crisp, modern, studio product presenter'
+          : (persona === 'Kore' || persona === 'Aoede') ? 'warm, natural, friendly modern creator'
+          : 'energetic, conversational, charismatic Indian creator';
+
+        const ttsPrompt =
+          'Speak the following ' + targetLang + ' short reel narration like a real ' + styleGuide + ' talking into a close studio microphone. ' +
+          'Use natural human breathing, lively conversational pacing, expressive emphasis, and zero robotic or monotonous tone. ' +
+          'Read ONLY the exact spoken dialogue below:\n\n' + script;
+
+        async function tryTtsModel(mId) {
+          const clean = String(mId || '').replace(/^models\//, '').trim();
+          if (!clean || triedTts.has(clean)) return null;
+          triedTts.add(clean);
+          try {
+            const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(clean) + ':generateContent?key=' + encodeURIComponent(h.brainKey);
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: ttsPrompt }] }],
+                generationConfig: {
+                  responseModalities: ['AUDIO'],
+                  speechConfig: {
+                    voiceConfig: {
+                      prebuiltVoiceConfig: { voiceName: persona }
+                    }
+                  }
+                }
+              })
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) {
+              lastTtsErr = clean + ': ' + ((data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status));
+              return null;
+            }
+            const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+            const audioPart = parts.find(p => p && p.inlineData && p.inlineData.data);
+            if (audioPart) return audioPart.inlineData;
+            lastTtsErr = clean + ': No audio returned';
+          } catch (e) {
+            lastTtsErr = clean + ': ' + e.message;
+          }
+          return null;
+        }
+
+        let audioInline = null;
+        for (const tm of ttsModels) {
+          audioInline = await tryTtsModel(tm);
+          if (audioInline) break;
+        }
+
+        if (!audioInline) {
+          try {
+            const lr = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(h.brainKey));
+            if (lr.ok) {
+              const ld = await lr.json().catch(() => ({}));
+              const liveTts = (ld.models || [])
+                .filter(m => m && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                .map(m => String(m.name || '').replace(/^models\//, ''))
+                .filter(n => n.includes('tts'))
+                .sort((a, b) => b.localeCompare(a))
+                .slice(0, 3);
+              for (const lt of liveTts) {
+                audioInline = await tryTtsModel(lt);
+                if (audioInline) break;
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (!audioInline) throw new Error(lastTtsErr);
+
+        const mime = String(audioInline.mimeType || 'audio/L16;rate=24000');
+        let wavBuf;
+        if (mime.toLowerCase().includes('l16') || mime.toLowerCase().includes('pcm')) {
+          const rateMatch = mime.match(/rate=(\d+)/i);
+          const rate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+          wavBuf = pcmBase64ToWavBuffer(audioInline.data, rate);
+        } else {
+          wavBuf = base64ToArrayBuffer(audioInline.data);
+        }
+
+        await setSessionAudioFromBuffer(wavBuf, {
+          name: 'AI_' + persona + '.wav',
+          source: 'ai',
+          persona: persona,
+          mimeType: (mime.toLowerCase().includes('l16') || mime.toLowerCase().includes('pcm')) ? 'audio/wav' : mime
+        });
+        voiceGenBusy = false;
+        renderToday();
+        if (!silentMode) {
+          fireHaptic('success', 0.8);
+          showToast(persona + ' AI Voice ready — tap Play to preview!');
+        }
+        return true;
+      } catch (err) {
+        voiceGenBusy = false;
+        renderToday();
+        if (!silentMode) {
+          fireHaptic('warn', 0.75);
+          showToast('Voice Error: ' + err.message.slice(0, 85));
+        }
+        return false;
+      }
+    }
+
+    async function toggleMicRecording() {
+      const btn = document.getElementById('recordVoiceBtn');
+      const txt = document.getElementById('recordVoiceTxt');
+
+      if (micRecorder && micRecorder.state === 'recording') {
+        try { micRecorder.stop(); } catch (e) {}
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Mic recording not supported here — use + Upload .MP3');
+        return;
+      }
+
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micChunks = [];
+        const mimeCands = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', ''];
+        let chosen = '';
+        for (const m of mimeCands) {
+          if (!m) break;
+          try { if (MediaRecorder.isTypeSupported(m)) { chosen = m; break; } } catch (e) {}
+        }
+        micRecorder = chosen ? new MediaRecorder(micStream, { mimeType: chosen }) : new MediaRecorder(micStream);
+        micRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) micChunks.push(ev.data); };
+        micRecorder.onstop = async () => {
+          clearInterval(micTimerId); micTimerId = null;
+          if (btn) btn.classList.remove('recording');
+          if (txt) txt.textContent = 'Record My Voice';
+          if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+          if (!micChunks.length) return;
+          try {
+            const blob = new Blob(micChunks, { type: micRecorder.mimeType || 'audio/webm' });
+            const buf = await blob.arrayBuffer();
+            await setSessionAudioFromBuffer(buf, {
+              name: 'My_Voice.webm',
+              source: 'mic',
+              persona: 'My Voice',
+              mimeType: blob.type || 'audio/webm'
+            });
+            fireHaptic('success', 0.75);
+            showToast('Your voice recorded & attached!');
+          } catch (e) {
+            showToast('Could not save recording — try again');
+          }
+        };
+
+        micStartedAt = Date.now();
+        micRecorder.start(200);
+        if (btn) btn.classList.add('recording');
+        if (txt) txt.textContent = '0:00 • Stop';
+        fireHaptic('click', 0.8);
+        micTimerId = setInterval(() => {
+          const sec = Math.floor((Date.now() - micStartedAt) / 1000);
+          if (txt) txt.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') + ' • Stop';
+          if (sec >= 55 && micRecorder && micRecorder.state === 'recording') micRecorder.stop();
+        }, 300);
+      } catch (err) {
+        showToast('Mic permission denied — allow microphone or upload MP3');
+      }
+    }
+
+    document.getElementById('studioVoiceSelect').addEventListener('change', (e) => {
+      state.hub.voicePersona = e.target.value;
+      saveState();
+      const hubSel = document.getElementById('hubVoicePersona');
+      if (hubSel) hubSel.value = e.target.value;
+    });
+    document.getElementById('genAiVoiceBtn').addEventListener('click', () => generateAiVoiceover(false));
+    document.getElementById('recordVoiceBtn').addEventListener('click', toggleMicRecording);
+    document.getElementById('visualMusicBtn').addEventListener('click', () => {
+      document.getElementById('audioFileInput').click();
+    });
+    document.getElementById('voicePlayBtn').addEventListener('click', () => {
+      const au = document.getElementById('voicePreviewAudio');
+      const pb = document.getElementById('voicePlayBtn');
+      if (!au || !sessionAudio || !sessionAudio.blobUrl) return;
+      if (au.src !== sessionAudio.blobUrl) au.src = sessionAudio.blobUrl;
+      if (au.paused) {
+        au.play().then(() => { pb.innerHTML = '&#10074;&#10074;'; }).catch(() => showToast('Tap again to play audio'));
+      } else {
+        au.pause();
+        pb.innerHTML = '&#9654;';
+      }
+    });
+    document.getElementById('voicePreviewAudio').addEventListener('ended', () => {
+      const pb = document.getElementById('voicePlayBtn');
+      if (pb) pb.innerHTML = '&#9654;';
+    });
+    document.getElementById('voiceClearBtn').addEventListener('click', () => {
+      clearSessionAudio();
+      renderToday();
+      showToast('Voice track removed');
+    });
+
     document.getElementById('audioFileInput').addEventListener('change', async (e) => {
-      const f = e.target.files[0]; if (!f) return;
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
       try {
         const buf = await f.arrayBuffer();
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const dec = await ctx.decodeAudioData(buf.slice(0));
-        sessionAudio = { name: f.name, arrayBuffer: buf, duration: Math.min(45, Math.max(8, dec.duration)) };
-        ctx.close(); renderToday(); fireHaptic('success', 0.65); showToast('Audio attached');
+        await setSessionAudioFromBuffer(buf, {
+          name: f.name,
+          source: 'mp3',
+          persona: '',
+          mimeType: f.type || 'audio/mpeg'
+        });
+        fireHaptic('success', 0.65);
+        showToast('Audio attached');
       } catch (err) { showToast('Invalid audio file'); }
     });
     document.getElementById('shotFileInput').addEventListener('change', (e) => {
@@ -2108,7 +2755,17 @@
       const wrap = document.getElementById('renderProgWrap');
       const fill = document.getElementById('renderProgFill');
       const pTxt = document.getElementById('renderProgText');
-      btn.disabled = true; wrap.classList.add('show'); fill.style.width = '8%';
+      btn.disabled = true; wrap.classList.add('show'); fill.style.width = '5%';
+
+      const isVoiceReel = ep.audioMode !== 'music_only' && String(ep.script || '').trim().length > 0;
+      const canAutoVoice = isVoiceReel && !sessionAudio && h.voiceAuto !== false && h.voiceProvider !== 'manual' &&
+        ((h.voiceProvider === 'sarvam' && h.voiceKey) || ((h.voiceProvider || 'gemini_tts') === 'gemini_tts' && h.brainKey && (h.brainProvider || 'gemini') === 'gemini'));
+      if (canAutoVoice) {
+        pTxt.textContent = 'Generating ' + (h.voicePersona || 'Puck') + ' AI Voiceover...';
+        fill.style.width = '10%';
+        await generateAiVoiceover(true);
+      }
+      fill.style.width = '14%';
 
       let audioCtx = null, audioSource = null;
       try {
@@ -2136,8 +2793,13 @@
           const ctx = canvas.getContext('2d');
           const th = REEL_THEMES[state.themeIdx % REEL_THEMES.length];
           const appName = (state.apk && state.apk.appName) || 'AppReel AI';
-          const totalDurSec = sessionAudio ? sessionAudio.duration : 9;
+          const clipDurSum = validShots.reduce((acc, s) => acc + (s.type === 'video' ? Math.min(8, s.duration || 5) : 3.2), 0);
+          const totalDurSec = sessionAudio ? Math.max(6, sessionAudio.duration + 1.2) : Math.max(9, Math.min(24, clipDurSum + 1.5));
           const sentences = (ep.script || '').split(/(?<=[.!?।])\s+/).filter(Boolean);
+          let activeVidIdx = -1;
+          function stopAllShotVideos() {
+            validShots.forEach(s => { if (s && s.type === 'video' && s.videoEl) { try { s.videoEl.pause(); } catch (e) {} } });
+          }
 
           const vStream = canvas.captureStream(25);
           let hasAudio = false, stream = vStream;
@@ -2186,19 +2848,37 @@
               const lp = (segP * validShots.length) - idx;
               const shot = validShots[idx];
 
-              ctx.save();
-              ctx.translate(W / 2, H * 0.48 + Math.sin(lp * Math.PI * 2) * 8);
-              const scCard = 0.95 + lp * 0.05;
-              ctx.scale(scCard, scCard);
-              const cw = 430, ch = 740;
-              ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 18;
-              drawRoundRect(ctx, -cw / 2 - 10, -ch / 2 - 10, cw + 20, ch + 20, 38);
-              ctx.fillStyle = '#FFFFFF'; ctx.fill();
-              ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-              drawRoundRect(ctx, -cw / 2, -ch / 2, cw, ch, 30); ctx.clip();
-              const sc = Math.max(cw / shot.img.width, ch / shot.img.height);
-              ctx.drawImage(shot.img, -shot.img.width * sc / 2, -shot.img.height * sc / 2, shot.img.width * sc, shot.img.height * sc);
-              ctx.restore();
+              if (shot.type === 'video' && shot.videoEl) {
+                if (activeVidIdx !== idx) {
+                  stopAllShotVideos();
+                  activeVidIdx = idx;
+                  try { shot.videoEl.currentTime = 0; shot.videoEl.play().catch(() => {}); } catch (e) {}
+                }
+                const vw = shot.videoEl.videoWidth || W;
+                const vh = shot.videoEl.videoHeight || H;
+                const scV = Math.max(W / vw, H / vh);
+                ctx.save();
+                ctx.translate(W / 2, H / 2);
+                const zoomV = 1.0 + lp * 0.04;
+                ctx.scale(zoomV, zoomV);
+                ctx.drawImage(shot.videoEl, -vw * scV / 2, -vh * scV / 2, vw * scV, vh * scV);
+                ctx.restore();
+              } else if (shot.img) {
+                if (activeVidIdx !== -1) { stopAllShotVideos(); activeVidIdx = -1; }
+                ctx.save();
+                ctx.translate(W / 2, H * 0.48 + Math.sin(lp * Math.PI * 2) * 8);
+                const scCard = 0.95 + lp * 0.05;
+                ctx.scale(scCard, scCard);
+                const cw = 430, ch = 740;
+                ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 18;
+                drawRoundRect(ctx, -cw / 2 - 10, -ch / 2 - 10, cw + 20, ch + 20, 38);
+                ctx.fillStyle = '#FFFFFF'; ctx.fill();
+                ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+                drawRoundRect(ctx, -cw / 2, -ch / 2, cw, ch, 30); ctx.clip();
+                const sc = Math.max(cw / shot.img.width, ch / shot.img.height);
+                ctx.drawImage(shot.img, -shot.img.width * sc / 2, -shot.img.height * sc / 2, shot.img.width * sc, shot.img.height * sc);
+                ctx.restore();
+              }
 
               if (sentences.length) {
                 const txt = sentences[Math.min(sentences.length - 1, Math.floor(segP * sentences.length))];
@@ -2221,6 +2901,7 @@
 
             if (el < totalMs) requestAnimationFrame(draw);
             else {
+              stopAllShotVideos();
               try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {}
               if (audioSource) { try { audioSource.stop(); } catch (e) {} }
               if (audioCtx) { try { audioCtx.close(); } catch (e) {} }
@@ -2309,7 +2990,7 @@
     document.getElementById('savedShareBtn').addEventListener('click', () => publishOrShare('all'));
     document.getElementById('prefRegionRow').addEventListener('click', () => switchTab('welcome'));
     document.getElementById('prefNextEpRow').addEventListener('click', async () => {
-      state.episodeNum = (state.episodeNum || 1) + 1; state.todayEp = null; sessionShots = [null, null, null]; sessionShotEpKeys = [null, null, null]; sessionAudio = null;
+      state.episodeNum = (state.episodeNum || 1) + 1; state.todayEp = null; sessionShots.forEach(releaseShotResources); sessionShots = [null, null, null]; sessionShotEpKeys = [null, null, null]; clearSessionAudio();
       saveState(); renderSaved(); switchTab('today'); await generateDailyEpisode(false);
     });
 
@@ -2650,12 +3331,9 @@
         if (!batchIds.length) continue;
 
         const tagPrompt =
-          'You are a mobile UI inspector analyzing real screenshots of "' + appName + '".
-' +
-          'Inspect each attached screenshot carefully (each is preceded by its exact SCREEN_ID).
-' +
-          'Return STRICT JSON object: { "screens": [ { "id": "<exact SCREEN_ID>", "screenName": "<short exact UI screen/tab/popup title in English, max 42 chars, e.g. Billing Tab - New Invoice or WhatsApp Receipt Popup>", "category": "<one of: home, tab, popup, banner, checkout, settings, other>", "elements": "<comma-separated visible tabs, buttons, KPIs, or labels max 90 chars>", "summary": "<1 concise English sentence describing what feature or step this screenshot shows>" } ] }.
-' +
+          'You are a mobile UI inspector analyzing real screenshots of "' + appName + '".\n' +
+          'Inspect each attached screenshot carefully (each is preceded by its exact SCREEN_ID).\n' +
+          'Return STRICT JSON object: { "screens": [ { "id": "<exact SCREEN_ID>", "screenName": "<short exact UI screen/tab/popup title in English, max 42 chars, e.g. Billing Tab - New Invoice or WhatsApp Receipt Popup>", "category": "<one of: home, tab, popup, banner, checkout, settings, other>", "elements": "<comma-separated visible tabs, buttons, KPIs, or labels max 90 chars>", "summary": "<1 concise English sentence describing what feature or step this screenshot shows>" } ] }.\n' +
           'Return an entry for EVERY SCREEN_ID: ' + JSON.stringify(batchIds);
 
         const res = await callBrainJson(tagPrompt, extraParts);
@@ -2761,6 +3439,7 @@
           sessionShots[i] = {
             dataUrl: dataUrl,
             img: img,
+            type: 'image',
             source: 'vault',
             vaultId: matched.id,
             screenName: matched.screenName || cleanFileToLabel(matched.fileName)
