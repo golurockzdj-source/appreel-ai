@@ -1,0 +1,1979 @@
+<!-- AppReel AI v2.4 — Unified Phone + PC Studio (Signed Build) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AppReel AI — Studio</title>
+  <meta name="theme-color" content="#EEF2F7" />
+  <style>
+    :root {
+      --bg: #EEF2F7;
+      --surface: #FFFFFF;
+      --matte: #F4F7FB;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-strong: rgba(15, 23, 42, 0.16);
+      --ink: #0B1220;
+      --muted: #5B677A;
+      --accent: #4F46E5;
+      --accent-2: #E11D48;
+      --brand-grad: linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #E11D48 100%);
+      --accent-soft: #EEF2FF;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --red: #DC2626;
+      --radius: 20px;
+      --shadow-card: inset 0 1px 0 rgba(255,255,255,0.95), 0 2px 6px rgba(15,23,42,0.045), 0 12px 28px rgba(79,70,229,0.06);
+      --shadow-dock: inset 0 1px 0 rgba(255,255,255,0.95), 0 12px 32px rgba(15,23,42,0.14);
+      --ease: 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+    button, input, select, textarea { font-family: inherit; color: var(--ink); }
+
+    .tap { transition: transform var(--ease), opacity var(--ease); will-change: transform; }
+    .tap:active { transform: scale(0.97); }
+
+    .screen { display: none; max-width: 540px; margin: 0 auto; padding: 16px 16px 12px; animation: fadeIn 150ms ease-out; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* HEADER */
+    .hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+      background: var(--brand-grad);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.32);
+    }
+    .brand-name {
+      margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      white-space: nowrap; border: 1px solid transparent;
+    }
+    .badge-neutral { background: var(--surface); color: var(--muted); border-color: var(--line); }
+    .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(5,150,105,0.22); }
+    .badge-indigo { background: var(--accent-soft); color: var(--accent); border-color: rgba(55,48,163,0.18); }
+
+    /* CARDS (APPLE MATTE DEPTH — NO RAINBOW STRIPES) */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-hd {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .label-caps {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.25px; color: var(--ink); }
+    .sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    /* SEGMENTED CONTROL (APPLE STYLE) */
+    .seg {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: #E2E8F0; border-radius: 14px; padding: 4px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      border: none; background: transparent; border-radius: 11px;
+      padding: 9px 10px; font-size: 13px; font-weight: 700; color: var(--muted);
+      cursor: pointer; transition: all var(--ease);
+    }
+    .seg-btn.active {
+      background: var(--surface); color: var(--accent); font-weight: 800;
+      box-shadow: 0 2px 10px rgba(79, 70, 229, 0.12);
+    }
+
+    /* INPUTS */
+    .field, .select-pill {
+      width: 100%; background: var(--matte); border: 1px solid var(--line-strong);
+      border-radius: 13px; padding: 11px 12px; font-size: 13.5px; font-weight: 500;
+      color: var(--ink); outline: none; transition: border-color var(--ease), background var(--ease);
+    }
+    .field:focus, .select-pill:focus { border-color: var(--accent); background: #FFFFFF; }
+    textarea.field { resize: vertical; line-height: 1.5; }
+
+    /* BUTTONS */
+    .btn {
+      width: 100%; border: none; border-radius: 14px; padding: 13px 16px;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -0.15px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary {
+      background: var(--brand-grad); color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.30);
+    }
+    .btn-accent {
+      background: var(--accent); color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(55, 48, 163, 0.24);
+    }
+    .btn-green {
+      background: var(--green); color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
+    }
+    .btn-ghost {
+      background: var(--matte); color: var(--ink); border: 1px solid var(--line-strong);
+    }
+    .btn-sm { padding: 9px 12px; font-size: 12.5px; border-radius: 11px; font-weight: 700; }
+    .btn-icon {
+      width: 36px; height: 36px; padding: 0; border-radius: 11px; flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    /* WELCOME HERO */
+    .hero-box {
+      background: var(--brand-grad); color: #FFFFFF; border-radius: 24px;
+      padding: 26px 20px; text-align: center; margin-bottom: 16px;
+      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.28);
+    }
+    .hero-box h1 { margin: 12px 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -0.5px; }
+    .hero-box p { margin: 0; font-size: 13px; color: #CBD5E1; font-weight: 500; }
+
+    .region-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .region-btn {
+      background: var(--matte); border: 1px solid var(--line-strong); border-radius: 13px;
+      padding: 10px 12px; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;
+    }
+    .region-btn small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .region-btn strong { display: block; font-size: 13.5px; font-weight: 800; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 112px; }
+
+    /* APK DROPZONE */
+    .dropzone {
+      border: 1.5px dashed rgba(79, 70, 229, 0.42); background: linear-gradient(180deg, #F5F7FF 0%, #EEF2FF 100%);
+      border-radius: 16px; padding: 22px 14px; text-align: center; cursor: pointer;
+    }
+    .dropzone h3 { margin: 8px 0 4px; font-size: 15px; font-weight: 800; }
+    .apk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .apk-meta { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .apk-meta img { width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--line); flex-shrink: 0; }
+    .apk-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* MIND SYNC */
+    .mind-wrap { position: relative; }
+    .mic-inline {
+      position: absolute; right: 8px; bottom: 8px;
+      width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mic-inline.listening { background: var(--red); color: #FFFFFF; border-color: var(--red); }
+
+    /* EPISODE HEADER BAR */
+    .ep-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ep-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -0.4px; }
+    .ep-controls { display: flex; align-items: center; gap: 6px; }
+    .lang-mini {
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 11px;
+      padding: 7px 10px; font-size: 12.5px; font-weight: 700; color: var(--ink);
+      max-width: 138px; outline: none;
+    }
+
+    /* COMPACT VISUAL SLOTS */
+    .shots-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .shot-card {
+      background: #F6F8FF; border: 1.5px dashed rgba(79, 70, 229, 0.30); border-radius: 14px;
+      padding: 7px; text-align: center; cursor: pointer; position: relative;
+      display: flex; flex-direction: column; gap: 6px; min-width: 0;
+    }
+    .shot-card.filled { border-style: solid; border-color: var(--green); background: #F0FDF4; }
+    .shot-box {
+      width: 100%; aspect-ratio: 9/13; border-radius: 9px; background: var(--surface);
+      border: 1px solid var(--line); overflow: hidden;
+      display: flex; align-items: center; justify-content: center; color: #94A3B8;
+    }
+    .shot-box img { width: 100%; height: 100%; object-fit: cover; }
+    .shot-name { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shot-check {
+      position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--green); color: #FFFFFF; font-size: 10px; font-weight: 900;
+      display: none; align-items: center; justify-content: center;
+    }
+    .shot-card.filled .shot-check { display: flex; }
+
+    /* DETAILS / ACCORDION */
+    details summary {
+      cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; font-weight: 700; color: var(--ink);
+    }
+    details summary::-webkit-details-marker { display: none; }
+    .drawer-body {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--muted); line-height: 1.5;
+    }
+    .hub-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .hub-lbl { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .haptic-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .haptic-btn {
+      border: 1px solid var(--line-strong); background: var(--matte); border-radius: 10px;
+      padding: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .haptic-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    /* ERROR BANNER (NEVER HIDE REAL GEMINI ERRORS) */
+    .err-banner {
+      display: none; margin-bottom: 12px; padding: 11px 13px; border-radius: 13px;
+      background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B;
+      font-size: 12px; font-weight: 700; line-height: 1.4;
+    }
+    .err-banner.show { display: block; }
+
+    /* PREVIEW */
+    .stage {
+      width: min(62vw, 232px); aspect-ratio: 9/16; margin: 0 auto 14px;
+      border-radius: 22px; padding: 5px; background: var(--surface);
+      border: 1px solid var(--line); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+    }
+    .stage video, .stage-empty {
+      width: 100%; height: 100%; border-radius: 17px; object-fit: cover; display: block;
+    }
+    .stage-empty {
+      background: linear-gradient(155deg, #1E1B4B 0%, #3730A3 55%, #9D174D 100%); color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 18px; gap: 8px;
+    }
+    .plat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .plat-btn {
+      border: 1px solid var(--line-strong); background: var(--matte); border-radius: 12px;
+      padding: 9px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    }
+    .plat-btn.on { background: var(--green-soft); border-color: rgba(5,150,105,0.35); color: #065F46; }
+    .dot-ind { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; flex-shrink: 0; }
+    .plat-btn.on .dot-ind { background: var(--green); }
+
+    /* SAVED */
+    .pref-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .pref-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* PROGRESS */
+    .prog-box { display: none; margin-top: 12px; }
+    .prog-box.show { display: block; }
+    .prog-bar { width: 100%; height: 7px; border-radius: 99px; background: #CBD5E1; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--brand-grad); transition: width 150ms linear; }
+
+    /* APPLE MATTE FLOATING PILL DOCK */
+    .dock-wrap {
+      position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 60; padding: 0 14px; pointer-events: none;
+      display: none; justify-content: center;
+    }
+    .dock-wrap.show { display: flex; }
+    .dock {
+      pointer-events: auto; width: 100%; max-width: 500px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 22px; padding: 5px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      box-shadow: var(--shadow-dock);
+    }
+    .dock-btn {
+      border: none; background: transparent; border-radius: 17px;
+      padding: 10px 4px; display: flex; align-items: center; justify-content: center; gap: 5px;
+      cursor: pointer; color: var(--muted); font-size: 12.5px; font-weight: 700;
+      transition: all var(--ease); min-width: 0;
+    }
+    .dock-btn svg { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; }
+    .dock-btn.active {
+      background: var(--brand-grad); color: #FFFFFF; font-weight: 800;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.34);
+    }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 120; background: rgba(15,23,42,0.45);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 540px; max-height: 78vh; background: var(--surface);
+      border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-hd {
+      padding: 15px 16px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-hd h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .modal-list { overflow-y: auto; padding: 10px 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .modal-opt {
+      width: 100%; text-align: left; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--matte); font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: flex; justify-content: space-between;
+    }
+
+    .toast {
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%) translateY(10px);
+      background: #0F172A; color: #FFFFFF; font-size: 12.5px; font-weight: 700;
+      padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: all 150ms ease; z-index: 160; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
+    /* USE ON PC CARD (MOBILE) */
+    .pc-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1.5px solid rgba(79, 70, 229, 0.22);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7F8FF 100%);
+    }
+    .pc-card-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .pc-ico {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pc-link-btn {
+      flex-shrink: 0; width: auto; padding: 9px 14px; font-size: 12.5px; border-radius: 12px;
+      background: var(--brand-grad); color: #FFFFFF; border: none; font-weight: 800; cursor: pointer;
+      box-shadow: 0 5px 14px rgba(79, 70, 229, 0.26); white-space: nowrap;
+    }
+
+    /* DESKTOP SIDEBAR & LIVE PREVIEW PANEL (HIDDEN ON MOBILE) */
+    .pc-sidebar { display: none; }
+    .pc-studio-right { display: none; }
+    .pc-only-card { display: none; }
+
+    /* =========================================================================
+       PC / DESKTOP WIDESCREEN STUDIO MODE (>= 960px)
+       ========================================================================= */
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 24px;
+        background: #EEF2F7;
+      }
+      body.app-ready {
+        padding-left: 248px;
+      }
+      .dock-wrap, .dock-wrap.show { display: none !important; }
+      .mobile-only-pc-card { display: none !important; }
+      .pc-only-card { display: block !important; }
+
+      .pc-sidebar {
+        display: none;
+        position: fixed; top: 0; left: 0; bottom: 0; width: 248px; z-index: 70;
+        background: #FFFFFF; border-right: 1px solid var(--line);
+        padding: 20px 14px; flex-direction: column; justify-content: space-between;
+        box-shadow: 2px 0 18px rgba(15, 23, 42, 0.04);
+      }
+      body.app-ready .pc-sidebar { display: flex; }
+
+      .pc-side-brand {
+        display: flex; align-items: center; gap: 11px; padding: 4px 8px 20px;
+        border-bottom: 1px solid var(--line); margin-bottom: 14px;
+      }
+      .pc-side-nav { display: flex; flex-direction: column; gap: 5px; }
+      .pc-nav-btn {
+        border: none; background: transparent; border-radius: 13px;
+        padding: 11px 13px; display: flex; align-items: center; gap: 10px;
+        font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+        transition: all var(--ease); text-align: left;
+      }
+      .pc-nav-btn svg { width: 18px; height: 18px; stroke: currentColor; flex-shrink: 0; }
+      .pc-nav-btn:hover { background: var(--matte); color: var(--ink); }
+      .pc-nav-btn.active {
+        background: var(--brand-grad); color: #FFFFFF; font-weight: 800;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      }
+      .pc-side-foot {
+        padding: 12px; border-radius: 14px; background: var(--matte); border: 1px solid var(--line);
+      }
+      .pc-status-line {
+        display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: #065F46;
+      }
+      .pc-green-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+      .screen {
+        max-width: 1180px; padding: 26px 32px;
+      }
+      #screen-welcome { max-width: 520px; margin-top: 28px; }
+      .screen .hdr .brand .logo-mark { display: none; }
+
+      /* PC SETUP: 2-COLUMN GRID */
+      .pc-setup-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start;
+      }
+
+      /* PC STUDIO: MAIN WORKSPACE + DEDICATED LIVE 9:16 PREVIEW COLUMN */
+      .pc-studio-grid {
+        display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start;
+      }
+      .pc-studio-right {
+        display: block; position: sticky; top: 24px;
+      }
+      .pc-live-stage {
+        width: 220px; aspect-ratio: 9/16; margin: 0 auto 14px;
+        border-radius: 20px; padding: 5px; background: var(--surface);
+        border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      }
+      .pc-live-stage video, .pc-live-stage .stage-empty {
+        width: 100%; height: 100%; border-radius: 15px; object-fit: cover; display: block;
+      }
+      .dropzone.drag-over, .shot-card.drag-over {
+        border-color: var(--accent) !important; background: #EEF2FF !important; transform: scale(1.01);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- PC / DESKTOP SIDEBAR (AUTO-SHOWN ON >= 960px SCREENS) -->
+  <aside class="pc-sidebar" id="pcSidebar">
+    <div>
+      <div class="pc-side-brand">
+        <div class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+        </div>
+        <div>
+          <div style="font-size:16px;font-weight:900;letter-spacing:-0.3px">AppReel AI</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:600">Creator Studio v2.4</div>
+        </div>
+      </div>
+      <nav class="pc-side-nav">
+        <button type="button" class="pc-nav-btn active" data-tab="setup">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Setup</span>
+        </button>
+        <button type="button" class="pc-nav-btn" data-tab="today">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Studio</span>
+        </button>
+        <button type="button" class="pc-nav-btn" data-tab="preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Preview</span>
+        </button>
+        <button type="button" class="pc-nav-btn" data-tab="saved">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Saved Local</span>
+        </button>
+      </nav>
+    </div>
+    <div class="pc-side-foot">
+      <div class="pc-status-line"><span class="pc-green-dot"></span><span>Local PC Storage</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;font-weight:600">Zero cloud sync &bull; 100% private</div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+        <span class="badge badge-neutral" style="font-size:10px;padding:3px 8px">v2.4 Signed</span>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- SCREEN 0: WELCOME (SET REGION & DEFAULT REEL LANGUAGE ONCE) -->
+  <section id="screen-welcome" class="screen active">
+    <div class="hero-box">
+      <div class="logo-mark" style="width:52px;height:52px;border-radius:15px;margin:0 auto;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+      </div>
+      <h1>AppReel AI</h1>
+      <p>APK-to-Reel Creative Studio</p>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="label-caps">Region</span></div>
+      <div class="region-grid">
+        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnContinent"><span><small>Continent</small><strong id="wValContinent">Asia</strong></span><span>&#9662;</span></button>
+        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnCountry"><span><small>Country</small><strong id="wValCountry">India</strong></span><span>&#9662;</span></button>
+        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnState"><span><small>State</small><strong id="wValState">Bihar</strong></span><span>&#9662;</span></button>
+        <button type="button" class="region-btn tap" data-haptic="pill" id="wBtnDistrict"><span><small>District</small><strong id="wValDistrict">Patna</strong></span><span>&#9662;</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="label-caps">Default Reel Language</span></div>
+      <select id="welcomeLangDrop" class="select-pill" data-haptic="pill"></select>
+      <div class="sub" style="margin-top:8px">App UI stays clean in English. Only your reel scripts &amp; captions use this language.</div>
+    </div>
+
+    <button id="welcomeContinueBtn" type="button" class="btn btn-primary tap" data-haptic="click">Continue</button>
+  </section>
+
+  <!-- TAB 1: SETUP (CLEAN 3-CARD LAYOUT) -->
+  <section id="screen-setup" class="screen">
+    <div class="hdr">
+      <div class="brand">
+        <div class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+        </div>
+        <h1 class="brand-name">AppReel AI</h1>
+      </div>
+      <span id="apkStatusPill" class="badge badge-neutral">No APK</span>
+    </div>
+
+    <div class="pc-setup-grid">
+      <div>
+    <!-- CARD 1: APK SCANNER -->
+    <div class="card">
+      <div id="apkDropEmpty" class="dropzone tap" data-haptic="click">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3730A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <h3>Upload .APK File</h3>
+        <div class="sub">Auto-reads app name, icon, screens &amp; core features</div>
+        <input id="browserApkInput" type="file" accept=".apk,application/vnd.android.package-archive" style="display:none" />
+      </div>
+
+      <div id="apkScanDone" style="display:none">
+        <div class="apk-row">
+          <div class="apk-meta">
+            <img id="scannedAppIcon" src="" alt="" style="display:none" />
+            <div style="min-width:0">
+              <div class="apk-name" id="scannedAppName">App</div>
+              <div class="sub" id="scannedApkSub">Scanned</div>
+            </div>
+          </div>
+          <button id="reuploadApkBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto">Change</button>
+        </div>
+        <details style="margin-top:12px">
+          <summary><span style="color:var(--muted);font-size:12px">Extracted App Signals</span><span>&#9662;</span></summary>
+          <div id="apkExtractPreview" class="drawer-body" style="white-space:pre-wrap;font-size:11.5px"></div>
+        </details>
+      </div>
+    </div>
+
+    <!-- CARD 2: OPTIONAL FOUNDER VISION -->
+    <div class="card">
+      <div class="card-hd">
+        <h2 class="h2">Brand Tone &amp; Vision</h2>
+        <span class="badge badge-neutral">Optional</span>
+      </div>
+      <div class="mind-wrap">
+        <textarea id="mindSyncInput" class="field" rows="2" placeholder="e.g. Fast, trustworthy, built for Indian shopkeepers..." style="padding-right:46px"></textarea>
+        <button id="micVisionBtn" type="button" class="mic-inline tap" data-haptic="click" title="Voice">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+        </button>
+      </div>
+    </div>
+
+
+    <!-- USE ON PC / DESKTOP CARD (MOBILE) -->
+    <div class="card pc-card mobile-only-pc-card">
+      <div class="pc-card-left">
+        <div class="pc-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div style="min-width:0">
+          <div style="font-size:14.5px;font-weight:800;letter-spacing:-0.2px">Use on PC / Desktop</div>
+          <div class="sub" style="font-size:11.5px">Open full studio in your computer browser</div>
+        </div>
+      </div>
+      <button id="openPcLinkBtn" type="button" class="pc-link-btn tap" data-haptic="click">Get PC Link</button>
+    </div>
+      </div>
+      <div>
+    <!-- CARD 3: AI & BACKEND HUB (COLLAPSED BY DEFAULT) -->
+    <div class="card">
+      <details id="aiHubDetails">
+        <summary>
+          <span style="font-size:14.5px;font-weight:800">AI Engine &amp; Backend</span>
+          <span id="hubStatusPill" class="badge badge-neutral">Setup &#9662;</span>
+        </summary>
+
+        <div class="hub-block">
+          <label class="hub-lbl">1. Brain &amp; Video Analysis (Gemini / OpenAI)</label>
+          <div class="row2" style="margin-bottom:6px">
+            <select id="hubBrainProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
+              <option value="gemini">Google Gemini</option>
+              <option value="openai">OpenAI GPT-4o</option>
+            </select>
+            <input id="hubBrainKey" class="field" style="padding:9px 10px;font-size:12.5px" type="password" placeholder="API Key" />
+          </div>
+          <div class="sub" style="font-size:11px">Saved locally on device. Free key: aistudio.google.com/apikey</div>
+        </div>
+
+        <div class="hub-block">
+          <label class="hub-lbl">2. Video Render Engine (BYOK)</label>
+          <div class="row2" style="margin-bottom:8px">
+            <select id="hubVideoProvider" class="select-pill" style="padding:9px 10px;font-size:12.5px">
+              <option value="local">On-Device (Free)</option>
+              <option value="veo">Google Veo</option>
+              <option value="fal">fal.ai (Kling / Veo)</option>
+              <option value="kling">Kling Direct</option>
+              <option value="runway">Runway</option>
+            </select>
+            <input id="hubVideoKey" class="field" style="padding:9px 10px;font-size:12.5px" type="password" placeholder="Video Key (opt)" />
+          </div>
+          <select id="hubVisualStyle" class="select-pill" style="padding:9px 10px;font-size:12.5px;margin-bottom:8px">
+            <option value="irl_synthetic">Photorealistic IRL Synthetic (Default)</option>
+            <option value="irl_hybrid">Hybrid: IRL + Real App UI</option>
+            <option value="product_3d">3D Commercial Showcase</option>
+            <option value="anime">Anime (Opt-in)</option>
+          </select>
+          <input id="hubRelayUrl" class="field" style="padding:9px 10px;font-size:12.5px" type="url" placeholder="Cloudflare Worker Relay URL (optional)" />
+        </div>
+
+        <div class="hub-block">
+          <label class="hub-lbl">3. Tactile Haptics</label>
+          <div class="haptic-bar" id="hapticSegBar">
+            <button type="button" class="haptic-btn" data-hlevel="off">Off</button>
+            <button type="button" class="haptic-btn" data-hlevel="soft">Soft</button>
+            <button type="button" class="haptic-btn active" data-hlevel="crisp">Crisp</button>
+          </div>
+        </div>
+
+        <button id="saveHubBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="success" style="margin-top:12px">Save Settings</button>
+      </details>
+    </div>
+
+
+    <!-- LOCAL PC STORAGE CARD (DESKTOP ONLY) -->
+    <div class="card pc-only-card">
+      <div class="card-hd">
+        <h2 class="h2">Local PC Storage</h2>
+        <span class="badge badge-green">100% Local</span>
+      </div>
+      <div class="sub" style="margin-bottom:10px">Reels and settings stay directly in your PC browser storage — zero cloud sync or Google Drive needed.</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--matte);border-radius:12px;border:1px solid var(--line)">
+        <div>
+          <div id="pcSetupSavedName" style="font-size:13px;font-weight:800">No reel saved yet</div>
+          <div id="pcSetupSavedMeta" class="sub" style="font-size:11.5px">Generate from Studio tab</div>
+        </div>
+        <button id="pcSetupDownloadBtn" type="button" class="btn btn-ghost btn-sm tap" style="width:auto">Download</button>
+      </div>
+    </div>
+      </div>
+    </div>
+    <button id="startStudioBtn" type="button" class="btn btn-primary tap" data-haptic="click">Open Daily Studio</button>
+  </section>
+
+  <!-- TAB 2: TODAY (ULTRA-CLEAN, SMART AI AUDIO DETECTION, ZERO BHASAD) -->
+  <section id="screen-today" class="screen">
+    <div class="hdr">
+      <div class="brand">
+        <div class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10,8 16,12 10,16" fill="#FFFFFF" stroke="none"/></svg>
+        </div>
+        <h1 class="brand-name">Studio</h1>
+      </div>
+      <button id="shuffleThemePill" type="button" class="badge badge-neutral tap" data-haptic="pill" style="cursor:pointer">Matte Slate</button>
+    </div>
+
+    <div class="pc-studio-grid">
+      <div>
+    <div class="seg">
+      <button id="btnModeDaily" type="button" class="seg-btn active" data-haptic="tab">Daily Episode</button>
+      <button id="btnModeRemix" type="button" class="seg-btn" data-haptic="tab">Viral Remix</button>
+    </div>
+
+    <!-- VIRAL REMIX CARD (ONLY IN REMIX MODE) -->
+    <div id="viralRemixCard" class="card" style="display:none">
+      <div class="card-hd">
+        <h2 class="h2">Reference Reel</h2>
+        <span class="badge badge-green">100% Original Remix</span>
+      </div>
+      <div class="row2" style="margin-bottom:9px">
+        <label id="remixClipBtn" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="cursor:pointer">
+          <span id="remixClipTxt">Upload Clip</span>
+          <input id="remixClipInput" type="file" accept="video/*" style="display:none" />
+        </label>
+        <input id="remixLinkInput" class="field" style="padding:8px 10px;font-size:12.5px" type="url" placeholder="Paste YouTube / Reel URL" />
+      </div>
+      <button id="runViralRemixBtn" type="button" class="btn btn-accent btn-sm tap" data-haptic="click">Analyze &amp; Remix</button>
+    </div>
+
+    <!-- REAL API ERROR BANNER (NEVER FAKES SUCCESS!) -->
+    <div id="aiErrorBanner" class="err-banner"></div>
+
+    <!-- CLEAN EPISODE HEADER + CONTENT-ONLY LANGUAGE SELECTOR -->
+    <div class="ep-bar">
+      <h2 class="ep-title">Episode <span id="todayEpNum">01</span></h2>
+      <div class="ep-controls">
+        <select id="todayContentLang" class="lang-mini" data-haptic="pill" title="Reel Language (Script & Caption only)"></select>
+        <button id="regenEpisodeBtn" type="button" class="btn-icon tap" data-haptic="pill" title="Regenerate Idea">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SMART CREATIVE BRIEF CARD (ADAPTS TO VISUAL-ONLY vs VOICEOVER!) -->
+    <div class="card">
+      <div class="card-hd">
+        <h2 class="h2" id="todayTopicTitle">Ready to Plan</h2>
+        <span id="audioModeBadge" class="badge badge-indigo">Auto</span>
+      </div>
+
+      <!-- Visual-Only Notice (shown when AI detects no voiceover is needed, like miniature ads!) -->
+      <div id="visualOnlyBox" style="display:none;background:var(--matte);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:10px">
+        <div style="font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:3px">Visual + Music / SFX Reel (No Voiceover Required)</div>
+        <div id="visualConceptTxt" class="sub" style="font-size:12px"></div>
+      </div>
+
+      <!-- Voiceover Script Area (ONLY shown when AI decides voiceover is needed) -->
+      <div id="voiceoverSection">
+        <textarea id="todayScriptBox" class="field" rows="4" placeholder="Tap refresh to generate AI script..."></textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
+          <button id="copyScriptBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto">Copy Script</button>
+          <label id="audioUploadBtn" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto;cursor:pointer">
+            <span id="audioBtnText">+ Optional .MP3</span>
+            <input id="audioFileInput" type="file" accept="audio/*" style="display:none" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Tucked-away Director Notes (Cast + Veo/Kling Prompts — keeps UI ultra-clean!) -->
+      <details id="directorNotesDrawer" style="margin-top:12px">
+        <summary><span style="color:var(--muted);font-size:12px">Director Notes &amp; AI Video Prompts</span><span>&#9662;</span></summary>
+        <div class="drawer-body">
+          <div id="todayCastLine" style="font-weight:700;color:var(--ink);margin-bottom:8px"></div>
+          <div id="irlPromptsBody" style="white-space:pre-wrap;font-size:11.5px;margin-bottom:8px"></div>
+          <button id="copyPromptsBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="width:auto">Copy Veo / Kling Prompts</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- SCREENSHOTS CARD (COMPACT) -->
+    <div class="card">
+      <div class="card-hd">
+        <h2 class="h2">App Visuals</h2>
+        <span class="sub" style="font-size:11.5px">Up to 3 screens</span>
+      </div>
+      <div class="shots-row" id="shotsGrid"></div>
+      <input id="shotFileInput" type="file" accept="image/*" style="display:none" />
+    </div>
+
+    <button id="renderReelBtn" type="button" class="btn btn-primary tap" data-haptic="click">
+      <span id="renderBtnLabel">Generate Reel</span>
+    </button>
+
+    <div id="renderProgWrap" class="prog-box">
+      <div class="prog-bar"><div id="renderProgFill" class="prog-fill"></div></div>
+      <div id="renderProgText" class="sub" style="text-align:center;margin-top:6px;font-weight:700">Rendering...</div>
+    </div>
+      </div>
+      <div class="pc-studio-right">
+        <div class="card">
+          <div class="card-hd">
+            <h2 class="h2">Live Reel Preview</h2>
+            <span id="pcLiveBadge" class="badge badge-green">9:16 HD</span>
+          </div>
+          <div class="pc-live-stage">
+            <video id="pcPreviewVideoEl" playsinline controls style="display:none"></video>
+            <div id="pcPreviewPlaceholder" class="stage-empty">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4" fill="#FFFFFF"/></svg>
+              <div style="font-weight:800;font-size:13.5px">Live Preview</div>
+              <div style="font-size:11px;color:#CBD5E1">Drop screenshots &amp; click Generate Reel</div>
+            </div>
+          </div>
+          <div class="label-caps" style="margin-bottom:6px">Post Caption</div>
+          <textarea id="pcCaptionMirror" class="field" rows="3" style="font-size:12px;margin-bottom:10px" placeholder="Generated caption will appear here..."></textarea>
+          <button id="pcSaveToPcBtn" type="button" class="btn btn-ghost btn-sm tap" style="margin-bottom:4px">Save to PC (.webm / .mp4)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PREVIEW (CLEAN STAGE + CAPTION + 1-TAP PUBLISH) -->
+  <section id="screen-preview" class="screen">
+    <div class="hdr">
+      <h1 class="brand-name">Preview</h1>
+      <span id="previewFilePill" class="badge badge-green">Ready</span>
+    </div>
+
+    <div class="stage">
+      <video id="previewVideoEl" playsinline controls style="display:none"></video>
+      <div id="previewPlaceholder" class="stage-empty">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4" fill="#FFFFFF"/></svg>
+        <div style="font-weight:800;font-size:14px">No Reel Yet</div>
+        <div style="font-size:11.5px;color:#94A3B8">Generate from Studio tab</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span class="label-caps">Post Caption</span>
+        <span id="previewLangBadge" class="badge badge-indigo">Hinglish</span>
+      </div>
+      <textarea id="publishCaptionBox" class="field" rows="3"></textarea>
+      <div class="plat-row" style="margin-top:10px">
+        <button type="button" class="plat-btn on" data-plat="yt" data-haptic="toggle"><span>YouTube</span><span class="dot-ind"></span></button>
+        <button type="button" class="plat-btn on" data-plat="ig" data-haptic="toggle"><span>Instagram</span><span class="dot-ind"></span></button>
+        <button type="button" class="plat-btn on" data-plat="fb" data-haptic="toggle"><span>Facebook</span><span class="dot-ind"></span></button>
+      </div>
+    </div>
+
+    <div class="row2">
+      <button id="previewChangeThemeBtn" type="button" class="btn btn-ghost tap" data-haptic="pill">Switch Theme</button>
+      <button id="approvePublishBtn" type="button" class="btn btn-green tap" data-haptic="success">Publish</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: SAVED (MINIMAL STORAGE + ALERT + PREFERENCES) -->
+  <section id="screen-saved" class="screen">
+    <div class="hdr">
+      <h1 class="brand-name">Saved</h1>
+      <span class="badge badge-green">Zero Lag</span>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <h2 class="h2">Today's Backup</h2>
+        <span id="savedFileMeta" class="sub">None</span>
+      </div>
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px" id="savedFileName">Ep01_Reel.webm</div>
+      <div class="row2">
+        <button id="savedPlayBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="click">Play</button>
+        <button id="savedShareBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill">Share</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <h2 class="h2">Daily Reminder</h2>
+        <input id="alertTimeInput" type="time" value="19:00" style="border:1px solid var(--line-strong);background:var(--matte);font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:10px;outline:none" />
+      </div>
+      <div class="sub">Notifies when Episode <span id="alertNextEp">02</span> is ready to create.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="label-caps">Preferences</span></div>
+      <div class="pref-item" id="prefRegionRow" data-haptic="pill">
+        <span>Region</span>
+        <span id="prefRegionVal" class="sub" style="font-weight:700">India &#9656;</span>
+      </div>
+      <div class="pref-item" id="prefNextEpRow" data-haptic="click">
+        <span>Advance to Next Episode</span>
+        <span class="badge badge-indigo">Next +1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLE MATTE FLOATING PILL DOCK -->
+  <div id="pillDockWrap" class="dock-wrap">
+    <nav class="dock">
+      <button type="button" class="dock-btn active" data-tab="setup" data-haptic="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Setup</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="today" data-haptic="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Studio</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="preview" data-haptic="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>Preview</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="saved" data-haptic="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>Saved</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- REGION MODAL -->
+  <div id="regionModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-hd">
+        <h3 id="rModalTitle">Select Region</h3>
+        <button type="button" class="btn-icon" id="rModalClose" data-haptic="pill">&times;</button>
+      </div>
+      <div style="padding:10px 14px;border-bottom:1px solid var(--line)">
+        <input id="rModalSearch" class="field" style="padding:9px 11px" type="search" placeholder="Search..." />
+      </div>
+      <div id="rModalList" class="modal-list"></div>
+      <div id="rModalCustom" style="display:none;padding:10px 14px;border-top:1px solid var(--line);gap:8px">
+        <input id="rModalCustomIn" class="field" style="padding:9px 11px" type="text" placeholder="Custom city/district..." />
+        <button id="rModalCustomBtn" type="button" class="btn btn-primary btn-sm" data-haptic="click" style="width:auto">Use</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PC / DESKTOP LINK MODAL -->
+  <div id="pcLinkModal" class="modal-bg">
+    <div class="modal" style="max-height:72vh">
+      <div class="modal-hd">
+        <h3>Use AppReel AI on PC / Desktop</h3>
+        <button type="button" class="btn-icon" id="pcModalClose" data-haptic="pill">&times;</button>
+      </div>
+      <div style="padding:16px">
+        <div class="sub" style="margin-bottom:12px">
+          Open this link in Chrome or Edge on your PC / Laptop to unlock the full widescreen Desktop Studio. All work stays <b>100% local on your PC</b> (zero cloud sync or Google Drive).
+        </div>
+        <label class="hub-lbl">PC Studio Web Link</label>
+        <input id="pcStudioUrlInput" class="field" type="url" value="https://golurockzdj-source.github.io/appreel-ai/" style="margin-bottom:12px;font-weight:700" />
+        <div class="row2" style="margin-bottom:10px">
+          <button id="copyPcLinkBtn" type="button" class="btn btn-primary btn-sm tap" data-haptic="success">Copy Link</button>
+          <button id="sharePcLinkBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill">Share to PC</button>
+        </div>
+        <div class="sub" style="font-size:11.5px;background:var(--matte);padding:10px 12px;border-radius:12px;border:1px solid var(--line)">
+          <b>Tip:</b> Copy and send this link to yourself on WhatsApp Web or open it directly in your computer browser.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Done</div>
+
+  <script>
+    const GLOBAL_REGIONS = {"Asia": {"India": {"defaultLang": "en", "defaultContentLang": "hinglish", "states": {"Bihar": ["Patna", "Gaya", "Muzaffarpur", "Bhagalpur", "Darbhanga", "Purnia", "Begusarai", "Samastipur", "Nalanda", "Rohtas", "Vaishali", "Saran", "Siwan", "Gopalganj", "East Champaran", "West Champaran", "Katihar", "Saharsa", "Madhubani", "Sitamarhi", "Munger", "Bhojpur", "Buxar", "Aurangabad", "Nawada", "Jamui", "Jehanabad", "Arwal", "Kaimur", "Kishanganj", "Araria", "Supaul", "Madhepura", "Khagaria", "Lakhisarai", "Sheikhpura", "Banka", "Sheohar"], "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Prayagraj", "Agra", "Noida", "Ghaziabad", "Meerut", "Gorakhpur", "Bareilly", "Aligarh", "Moradabad", "Jhansi", "Mathura", "Ayodhya"], "Delhi (NCT)": ["New Delhi", "South Delhi", "Central Delhi", "North Delhi", "East Delhi", "West Delhi", "Dwarka"], "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Thane", "Nashik", "Sambhajinagar", "Solapur", "Kolhapur"], "Karnataka": ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi", "Belagavi", "Kalaburagi"], "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Vellore"], "Telangana": ["Hyderabad", "Warangal", "Karimnagar", "Nizamabad", "Khammam"], "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Gandhinagar", "Bhavnagar"], "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner"], "West Bengal": ["Kolkata", "Howrah", "Siliguri", "Asansol", "Durgapur", "Hooghly"], "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro", "Hazaribagh", "Deoghar"], "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Sagar"], "Punjab": ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Mohali", "Bathinda"], "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala", "Karnal", "Hisar"], "Kerala": ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur", "Kannur"], "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Tirupati", "Nellore"], "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Puri", "Sambalpur"], "Assam": ["Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Tezpur"], "Chhattisgarh": ["Raipur", "Bilaspur", "Bhilai", "Korba"], "Uttarakhand": ["Dehradun", "Haridwar", "Haldwani", "Rishikesh"], "Himachal Pradesh": ["Shimla", "Dharamshala", "Mandi", "Solan"], "Jammu & Kashmir": ["Jammu", "Srinagar", "Anantnag", "Udhampur"], "Goa": ["North Goa", "South Goa"], "Chandigarh": ["Chandigarh"]}}, "United Arab Emirates": {"defaultLang": "en", "defaultContentLang": "ar", "states": {"Dubai": ["Deira", "Bur Dubai", "Business Bay", "Marina"], "Abu Dhabi": ["Abu Dhabi City", "Al Ain"]}}, "Saudi Arabia": {"defaultLang": "en", "defaultContentLang": "ar", "states": {"Riyadh": ["Olaya", "Al Malaz"], "Makkah": ["Jeddah", "Makkah"]}}, "Nepal": {"defaultLang": "en", "defaultContentLang": "ne", "states": {"Bagmati": ["Kathmandu", "Lalitpur", "Pokhara"]}}, "Bangladesh": {"defaultLang": "en", "defaultContentLang": "bn", "states": {"Dhaka": ["Dhaka City", "Chattogram"]}}, "Singapore": {"defaultLang": "en", "defaultContentLang": "en", "states": {"Central": ["Orchard", "Marina Bay"]}}, "Japan": {"defaultLang": "en", "defaultContentLang": "ja", "states": {"Kanto": ["Tokyo", "Yokohama"], "Kansai": ["Osaka", "Kyoto"]}}, "Indonesia": {"defaultLang": "en", "defaultContentLang": "id", "states": {"Jakarta": ["Jakarta Pusat", "Bali"]}}}, "North America": {"United States": {"defaultLang": "en", "defaultContentLang": "en", "states": {"California": ["San Francisco", "Los Angeles"], "Texas": ["Austin", "Dallas"], "New York": ["New York City"]}}, "Canada": {"defaultLang": "en", "defaultContentLang": "en", "states": {"Ontario": ["Toronto", "Ottawa"], "BC": ["Vancouver"]}}, "Mexico": {"defaultLang": "es", "defaultContentLang": "es", "states": {"CDMX": ["Mexico City"]}}}, "Europe": {"United Kingdom": {"defaultLang": "en", "defaultContentLang": "en", "states": {"England": ["London", "Manchester"]}}, "Germany": {"defaultLang": "en", "defaultContentLang": "de", "states": {"Berlin": ["Berlin"], "Bavaria": ["Munich"]}}, "France": {"defaultLang": "en", "defaultContentLang": "fr", "states": {"Ile-de-France": ["Paris"]}}, "Spain": {"defaultLang": "es", "defaultContentLang": "es", "states": {"Madrid": ["Madrid"], "Catalonia": ["Barcelona"]}}}, "South America": {"Brazil": {"defaultLang": "en", "defaultContentLang": "pt", "states": {"Sao Paulo": ["Sao Paulo"], "Rio": ["Rio de Janeiro"]}}, "Argentina": {"defaultLang": "es", "defaultContentLang": "es", "states": {"Buenos Aires": ["Buenos Aires"]}}}, "Africa": {"Nigeria": {"defaultLang": "en", "defaultContentLang": "en", "states": {"Lagos": ["Ikeja", "Victoria Island"]}}, "Kenya": {"defaultLang": "en", "defaultContentLang": "en", "states": {"Nairobi": ["Nairobi CBD"]}}, "South Africa": {"defaultLang": "en", "defaultContentLang": "en", "states": {"Gauteng": ["Johannesburg"], "Western Cape": ["Cape Town"]}}, "Egypt": {"defaultLang": "en", "defaultContentLang": "ar", "states": {"Cairo": ["Cairo"]}}}, "Oceania": {"Australia": {"defaultLang": "en", "defaultContentLang": "en", "states": {"NSW": ["Sydney"], "Victoria": ["Melbourne"]}}, "New Zealand": {"defaultLang": "en", "defaultContentLang": "en", "states": {"Auckland": ["Auckland"]}}}};
+    const LANGUAGES = [{"code": "hinglish", "name": "Hinglish", "native": "Hinglish"}, {"code": "en", "name": "English", "native": "English"}, {"code": "hi", "name": "Hindi", "native": "\u0939\u093f\u0928\u094d\u0926\u0940"}, {"code": "bho", "name": "Bhojpuri", "native": "\u092d\u094b\u091c\u092a\u0941\u0930\u0940"}, {"code": "mai", "name": "Maithili", "native": "\u092e\u0948\u0925\u093f\u0932\u0940"}, {"code": "bn", "name": "Bengali", "native": "\u09ac\u09be\u0982\u09b2\u09be"}, {"code": "mr", "name": "Marathi", "native": "\u092e\u0930\u093e\u0920\u0940"}, {"code": "te", "name": "Telugu", "native": "\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41"}, {"code": "ta", "name": "Tamil", "native": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd"}, {"code": "gu", "name": "Gujarati", "native": "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0"}, {"code": "ur", "name": "Urdu", "native": "\u0627\u0631\u062f\u0648"}, {"code": "kn", "name": "Kannada", "native": "\u0c95\u0ca8\u0ccd\u0ca8\u0ca1"}, {"code": "or", "name": "Odia", "native": "\u0b13\u0b21\u0b3c\u0b3f\u0b06"}, {"code": "ml", "name": "Malayalam", "native": "\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02"}, {"code": "pa", "name": "Punjabi", "native": "\u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40"}, {"code": "as", "name": "Assamese", "native": "\u0985\u09b8\u09ae\u09c0\u09af\u09bc\u09be"}, {"code": "ne", "name": "Nepali", "native": "\u0928\u0947\u092a\u093e\u0932\u0940"}, {"code": "si", "name": "Sinhala", "native": "\u0dc3\u0dd2\u0d82\u0dc4\u0dbd"}, {"code": "ar", "name": "Arabic", "native": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"}, {"code": "fa", "name": "Persian", "native": "\u0641\u0627\u0631\u0633\u06cc"}, {"code": "tr", "name": "Turkish", "native": "T\u00fcrk\u00e7e"}, {"code": "he", "name": "Hebrew", "native": "\u05e2\u05d1\u05e8\u05d9\u05ea"}, {"code": "sw", "name": "Swahili", "native": "Kiswahili"}, {"code": "am", "name": "Amharic", "native": "\u12a0\u121b\u122d\u129b"}, {"code": "ha", "name": "Hausa", "native": "Hausa"}, {"code": "yo", "name": "Yoruba", "native": "Yor\u00f9b\u00e1"}, {"code": "zu", "name": "Zulu", "native": "isiZulu"}, {"code": "es", "name": "Spanish", "native": "Espa\u00f1ol"}, {"code": "fr", "name": "French", "native": "Fran\u00e7ais"}, {"code": "de", "name": "German", "native": "Deutsch"}, {"code": "pt", "name": "Portuguese", "native": "Portugu\u00eas"}, {"code": "it", "name": "Italian", "native": "Italiano"}, {"code": "ru", "name": "Russian", "native": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439"}, {"code": "nl", "name": "Dutch", "native": "Nederlands"}, {"code": "pl", "name": "Polish", "native": "Polski"}, {"code": "uk", "name": "Ukrainian", "native": "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430"}, {"code": "sv", "name": "Swedish", "native": "Svenska"}, {"code": "no", "name": "Norwegian", "native": "Norsk"}, {"code": "da", "name": "Danish", "native": "Dansk"}, {"code": "fi", "name": "Finnish", "native": "Suomi"}, {"code": "el", "name": "Greek", "native": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac"}, {"code": "cs", "name": "Czech", "native": "\u010ce\u0161tina"}, {"code": "ro", "name": "Romanian", "native": "Rom\u00e2n\u0103"}, {"code": "hu", "name": "Hungarian", "native": "Magyar"}, {"code": "zh", "name": "Chinese (Mandarin)", "native": "\u4e2d\u6587"}, {"code": "ja", "name": "Japanese", "native": "\u65e5\u672c\u8a9e"}, {"code": "ko", "name": "Korean", "native": "\ud55c\uad6d\uc5b4"}, {"code": "id", "name": "Indonesian", "native": "Bahasa Indonesia"}, {"code": "ms", "name": "Malay", "native": "Bahasa Melayu"}, {"code": "th", "name": "Thai", "native": "\u0e44\u0e17\u0e22"}, {"code": "vi", "name": "Vietnamese", "native": "Ti\u1ebfng Vi\u1ec7t"}, {"code": "tl", "name": "Filipino", "native": "Tagalog"}, {"code": "my", "name": "Burmese", "native": "\u1019\u103c\u1014\u103a\u1019\u102c"}, {"code": "km", "name": "Khmer", "native": "\u1781\u17d2\u1798\u17c2\u179a"}, {"code": "alien", "name": "Alien (Zorp-9 Humorous)", "native": "Alien (Zorp-9)"}];
+    const REEL_THEMES = [{"id": "obsidian", "name": "Matte Slate", "bg1": "#0F172A", "bg2": "#1E293B", "bg3": "#334155", "pill": "#FFFFFF", "pillText": "#0F172A", "accent": "#818CF8"}, {"id": "indigo", "name": "Studio Indigo", "bg1": "#312E81", "bg2": "#4338CA", "bg3": "#6366F1", "pill": "#FFFFFF", "pillText": "#1E1B4B", "accent": "#FDE047"}, {"id": "crimson", "name": "Crimson Pro", "bg1": "#7F1D1D", "bg2": "#B91C1C", "bg3": "#DC2626", "pill": "#FFFDF8", "pillText": "#7F1D1D", "accent": "#FDE68A"}, {"id": "emerald", "name": "Emerald Clean", "bg1": "#064E3B", "bg2": "#047857", "bg3": "#10B981", "pill": "#ECFDF5", "pillText": "#064E3B", "accent": "#A7F3D0"}, {"id": "sunset", "name": "Warm Amber", "bg1": "#7C2D12", "bg2": "#C2410C", "bg3": "#EA580C", "pill": "#FFF7ED", "pillText": "#7C2D12", "accent": "#FDE047"}];
+    const SYNTHETIC_CAST_POOL = ["Fictional 29yo woman in warm mustard cotton blazer at a sunlit modern studio desk, natural 35mm DSLR framing", "Fictional 34yo man in charcoal linen shirt inside a bright minimalist office with soft evening bokeh", "Fictional 27yo entrepreneur in olive overshirt inside a clean contemporary workspace, candid natural light", "Fictional 38yo founder in slate polo demonstrating a smartphone in a warm sunlit room, shallow depth of field", "Fictional 31yo creative director in terracotta jacket in a modern daylight studio, zero real-person likeness", "Fictional 35yo product specialist in navy shirt beside a clean wooden desk, natural soft rim light"];
+    const STORE_KEY = 'appreel_ai_v2_pro';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          p.hub = Object.assign({
+            brainProvider: 'gemini', brainKey: '', videoProvider: 'local', videoKey: '',
+            visualStyle: 'irl_synthetic', relayUrl: '', hapticLevel: 'crisp'
+          }, p.hub || {});
+          if (!p.pubLang) p.pubLang = 'hinglish';
+          if (!Array.isArray(p.pastCasts)) p.pastCasts = [];
+          if (!Array.isArray(p.pastTopics)) p.pastTopics = [];
+          return p;
+        }
+      } catch (e) {}
+      return {
+        onboarded: false,
+        region: { continent: 'Asia', country: 'India', state: 'Bihar', district: 'Patna' },
+        pubLang: 'hinglish',
+        mindVision: '',
+        apk: null,
+        episodeNum: 1,
+        themeIdx: 0,
+        pastTopics: [],
+        pastCasts: [],
+        todayEp: null,
+        alert: { enabled: true, hour: 19, minute: 0 },
+        todayBackup: { exists: false, fileName: 'Ep01_Reel.webm', sizeMb: '' },
+        platforms: { yt: true, ig: true, fb: true },
+        hub: {
+          brainProvider: 'gemini', brainKey: '', videoProvider: 'local', videoKey: '',
+          visualStyle: 'irl_synthetic', relayUrl: '', hapticLevel: 'crisp'
+        }
+      };
+    }
+
+    let state = loadState();
+    let modalStep = 'continent';
+    let modalOpts = [];
+    let pendingShotIdx = 0;
+    let sessionShots = [null, null, null];
+    let sessionAudio = null;
+    let sessionRemixClip = null;
+    let sessionVideoBlobUrl = '';
+    let lastTouchPressure = 0.55;
+
+    function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function getPlugin() { return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AppReel; }
+
+    function fireHaptic(type, rawPressure) {
+      const level = (state.hub && state.hub.hapticLevel) || 'crisp';
+      if (level === 'off') return;
+      const p = (typeof rawPressure === 'number' && rawPressure > 0.02) ? Math.min(1, rawPressure) : lastTouchPressure;
+      const strength = level === 'soft' ? 0.55 : 1.0;
+      const plugin = getPlugin();
+      if (plugin && plugin.haptic) {
+        try { plugin.haptic({ type: type || 'pill', pressure: p, strength: strength }); return; } catch (e) {}
+      }
+      if (navigator.vibrate) {
+        const msMap = { scroll: 6, tab: 10, pill: 12, click: 15, toggle: 12, success: [10, 45, 14], warn: [14, 40, 14] };
+        try { navigator.vibrate(msMap[type] || 10); } catch (e) {}
+      }
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      lastTouchPressure = (typeof e.pressure === 'number' && e.pressure > 0.02 && e.pressure <= 1) ? e.pressure : 0.55;
+      const target = e.target && e.target.closest ? e.target.closest('[data-haptic]') : null;
+      if (target) fireHaptic(target.getAttribute('data-haptic'), lastTouchPressure);
+    }, { passive: true });
+
+    let lastScrollYTick = 0, lastScrollTime = 0;
+    window.addEventListener('scroll', () => {
+      const now = Date.now();
+      if (Math.abs(window.scrollY - lastScrollYTick) >= 165 && (now - lastScrollTime) > 110) {
+        lastScrollYTick = window.scrollY; lastScrollTime = now;
+        fireHaptic('scroll', 0.35);
+      }
+    }, { passive: true });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(showToast._id);
+      showToast._id = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function setAiError(msg) {
+      const b = document.getElementById('aiErrorBanner');
+      if (msg) { b.textContent = msg; b.classList.add('show'); }
+      else { b.textContent = ''; b.classList.remove('show'); }
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      if (tab === 'welcome') {
+        document.body.classList.remove('app-ready');
+        document.getElementById('screen-welcome').classList.add('active');
+        document.getElementById('pillDockWrap').classList.remove('show');
+      } else {
+        document.body.classList.add('app-ready');
+        document.getElementById('screen-' + tab).classList.add('active');
+        document.getElementById('pillDockWrap').classList.add('show');
+        document.querySelectorAll('.dock-btn, .pc-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        if (window.innerWidth >= 960 && tab === 'setup') {
+          const hubDet = document.getElementById('aiHubDetails');
+          if (hubDet) hubDet.open = true;
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function getLangObj(code) {
+      return LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
+    }
+
+    function populateLangSelect(selEl) {
+      if (selEl.options.length) return;
+      LANGUAGES.forEach(l => {
+        const o = document.createElement('option');
+        o.value = l.code;
+        o.textContent = l.native + (l.native !== l.name ? (' (' + l.name + ')') : '');
+        selEl.appendChild(o);
+      });
+    }
+
+    // =========================================================================
+    // 1. WELCOME & REGION MODAL
+    // =========================================================================
+    function renderWelcome() {
+      document.getElementById('wValContinent').textContent = state.region.continent;
+      document.getElementById('wValCountry').textContent = state.region.country;
+      document.getElementById('wValState').textContent = state.region.state;
+      document.getElementById('wValDistrict').textContent = state.region.district;
+      const wDrop = document.getElementById('welcomeLangDrop');
+      populateLangSelect(wDrop);
+      wDrop.value = state.pubLang || 'hinglish';
+    }
+
+    document.getElementById('welcomeLangDrop').addEventListener('change', (e) => {
+      state.pubLang = e.target.value;
+      saveState();
+      renderToday();
+      renderPreview();
+    });
+
+    function openRegionModal(step) {
+      modalStep = step;
+      const title = document.getElementById('rModalTitle');
+      const custom = document.getElementById('rModalCustom');
+      document.getElementById('rModalSearch').value = '';
+      document.getElementById('rModalCustomIn').value = '';
+      const contObj = GLOBAL_REGIONS[state.region.continent] || GLOBAL_REGIONS.Asia;
+      const ctryObj = contObj[state.region.country] || Object.values(contObj)[0];
+      if (step === 'continent') { title.textContent = 'Select Continent'; custom.style.display = 'none'; modalOpts = Object.keys(GLOBAL_REGIONS); }
+      else if (step === 'country') { title.textContent = 'Select Country'; custom.style.display = 'none'; modalOpts = Object.keys(contObj); }
+      else if (step === 'state') { title.textContent = 'Select State'; custom.style.display = 'flex'; modalOpts = Object.keys(ctryObj.states || {}); }
+      else { title.textContent = 'Select District'; custom.style.display = 'flex'; modalOpts = (ctryObj.states && ctryObj.states[state.region.state]) || []; }
+      renderRegionList('');
+      document.getElementById('regionModal').classList.add('open');
+    }
+
+    function renderRegionList(q) {
+      const box = document.getElementById('rModalList');
+      const list = q ? modalOpts.filter(x => x.toLowerCase().includes(q.toLowerCase())) : modalOpts;
+      box.innerHTML = '';
+      list.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'modal-opt'; b.setAttribute('data-haptic', 'pill');
+        b.innerHTML = '<span>' + item + '</span><span style="color:var(--muted)">&#9656;</span>';
+        b.addEventListener('click', () => {
+          if (modalStep === 'continent') {
+            const c1 = Object.keys(GLOBAL_REGIONS[item])[0];
+            const st1 = Object.keys(GLOBAL_REGIONS[item][c1].states)[0];
+            state.region = { continent: item, country: c1, state: st1, district: GLOBAL_REGIONS[item][c1].states[st1][0] };
+            saveState(); renderWelcome(); openRegionModal('country');
+          } else if (modalStep === 'country') {
+            const cObj = GLOBAL_REGIONS[state.region.continent][item];
+            const st1 = Object.keys(cObj.states)[0];
+            state.region.country = item; state.region.state = st1; state.region.district = cObj.states[st1][0];
+            if (cObj.defaultContentLang) state.pubLang = cObj.defaultContentLang;
+            saveState(); renderWelcome(); openRegionModal('state');
+          } else if (modalStep === 'state') {
+            const cObj = GLOBAL_REGIONS[state.region.continent][state.region.country];
+            state.region.state = item; state.region.district = (cObj.states[item] || [item])[0];
+            saveState(); renderWelcome(); openRegionModal('district');
+          } else {
+            state.region.district = item; saveState(); renderWelcome(); renderSaved();
+            document.getElementById('regionModal').classList.remove('open');
+          }
+        });
+        box.appendChild(b);
+      });
+    }
+
+    document.getElementById('wBtnContinent').addEventListener('click', () => openRegionModal('continent'));
+    document.getElementById('wBtnCountry').addEventListener('click', () => openRegionModal('country'));
+    document.getElementById('wBtnState').addEventListener('click', () => openRegionModal('state'));
+    document.getElementById('wBtnDistrict').addEventListener('click', () => openRegionModal('district'));
+    document.getElementById('rModalSearch').addEventListener('input', e => renderRegionList(e.target.value));
+    document.getElementById('rModalClose').addEventListener('click', () => document.getElementById('regionModal').classList.remove('open'));
+    document.getElementById('rModalCustomBtn').addEventListener('click', () => {
+      const v = document.getElementById('rModalCustomIn').value.trim();
+      if (!v) return;
+      if (modalStep === 'state') { state.region.state = v; state.region.district = v; } else { state.region.district = v; }
+      saveState(); renderWelcome(); renderSaved();
+      document.getElementById('regionModal').classList.remove('open');
+    });
+    document.getElementById('welcomeContinueBtn').addEventListener('click', () => {
+      state.onboarded = true; saveState(); switchTab('setup');
+    });
+
+    // =========================================================================
+    // 2. SETUP TAB
+    // =========================================================================
+    function renderSetup() {
+      document.getElementById('mindSyncInput').value = state.mindVision || '';
+      const h = state.hub;
+      document.getElementById('hubBrainProvider').value = h.brainProvider || 'gemini';
+      document.getElementById('hubBrainKey').value = h.brainKey || '';
+      document.getElementById('hubVideoProvider').value = h.videoProvider || 'local';
+      document.getElementById('hubVideoKey').value = h.videoKey || '';
+      document.getElementById('hubVisualStyle').value = h.visualStyle || 'irl_synthetic';
+      document.getElementById('hubRelayUrl').value = h.relayUrl || '';
+      document.querySelectorAll('#hapticSegBar .haptic-btn').forEach(b => b.classList.toggle('active', b.dataset.hlevel === (h.hapticLevel || 'crisp')));
+
+      const conn = (h.brainKey ? 1 : 0) + (h.videoKey ? 1 : 0) + (h.relayUrl ? 1 : 0);
+      const hp = document.getElementById('hubStatusPill');
+      hp.className = conn > 0 ? 'badge badge-green' : 'badge badge-neutral';
+      hp.textContent = conn > 0 ? (conn + ' Connected \u25BE') : 'Setup \u25BE';
+
+      const pill = document.getElementById('apkStatusPill');
+      if (state.apk) {
+        document.getElementById('apkDropEmpty').style.display = 'none';
+        document.getElementById('apkScanDone').style.display = 'block';
+        pill.className = 'badge badge-green'; pill.textContent = 'APK Ready';
+        document.getElementById('scannedAppName').textContent = state.apk.appName || state.apk.fileName;
+        document.getElementById('scannedApkSub').textContent = (state.apk.fileName || 'App.apk') + ' \u2022 ' + (state.apk.framework || 'Android');
+        const ic = document.getElementById('scannedAppIcon');
+        if (state.apk.iconBase64) { ic.src = 'data:image/png;base64,' + state.apk.iconBase64; ic.style.display = 'block'; }
+        else { ic.style.display = 'none'; }
+        document.getElementById('apkExtractPreview').textContent =
+          'Package: ' + (state.apk.packageName || '-') + '\n' +
+          'Capabilities: ' + ((state.apk.permissions || []).join(', ') || 'Standard') + '\n' +
+          (state.apk.extractedText || '').slice(0, 600);
+      } else {
+        document.getElementById('apkDropEmpty').style.display = 'block';
+        document.getElementById('apkScanDone').style.display = 'none';
+        pill.className = 'badge badge-neutral'; pill.textContent = 'No APK';
+      }
+    }
+
+    document.querySelectorAll('#hapticSegBar .haptic-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.hub.hapticLevel = btn.dataset.hlevel; saveState();
+        document.querySelectorAll('#hapticSegBar .haptic-btn').forEach(b => b.classList.toggle('active', b === btn));
+        if (state.hub.hapticLevel !== 'off') fireHaptic('click', 0.7);
+      });
+    });
+
+    document.getElementById('saveHubBtn').addEventListener('click', () => {
+      state.hub.brainProvider = document.getElementById('hubBrainProvider').value;
+      state.hub.brainKey = document.getElementById('hubBrainKey').value.trim();
+      state.hub.videoProvider = document.getElementById('hubVideoProvider').value;
+      state.hub.videoKey = document.getElementById('hubVideoKey').value.trim();
+      state.hub.visualStyle = document.getElementById('hubVisualStyle').value;
+      state.hub.relayUrl = document.getElementById('hubRelayUrl').value.trim().replace(/\/+$/, '');
+      saveState(); renderSetup(); renderToday();
+      document.getElementById('aiHubDetails').open = false;
+      showToast('Settings saved');
+    });
+
+    async function triggerApkUpload() {
+      const plugin = getPlugin();
+      if (plugin && plugin.pickAndScanApk) {
+        try {
+          const res = await plugin.pickAndScanApk();
+          if (res && res.scanned) {
+            state.apk = res; state.todayEp = null; saveState(); renderSetup();
+            fireHaptic('success', 0.75); showToast('Scanned: ' + (res.appName || res.fileName));
+          }
+        } catch (e) {}
+      } else {
+        document.getElementById('browserApkInput').click();
+      }
+    }
+    document.getElementById('apkDropEmpty').addEventListener('click', triggerApkUpload);
+    document.getElementById('reuploadApkBtn').addEventListener('click', triggerApkUpload);
+    document.getElementById('browserApkInput').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const nm = f.name.replace(/\.apk$/i, '').replace(/[_\-]+/g, ' ').trim();
+      state.apk = { scanned: true, fileName: f.name, appName: nm || 'My App', framework: 'Android APK', permissions: [], extractedText: '' };
+      state.todayEp = null; saveState(); renderSetup(); showToast('Loaded: ' + f.name);
+    });
+    document.getElementById('mindSyncInput').addEventListener('input', e => { state.mindVision = e.target.value; saveState(); });
+    document.getElementById('micVisionBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('micVisionBtn');
+      const plugin = getPlugin();
+      if (plugin && plugin.startVoiceInput) {
+        try {
+          btn.classList.add('listening');
+          const res = await plugin.startVoiceInput({ lang: 'en-IN' });
+          btn.classList.remove('listening');
+          if (res && res.text) {
+            const box = document.getElementById('mindSyncInput');
+            box.value = (box.value ? box.value + ' ' : '') + res.text;
+            state.mindVision = box.value; saveState();
+          }
+        } catch (e) { btn.classList.remove('listening'); }
+      }
+    });
+    document.getElementById('startStudioBtn').addEventListener('click', async () => {
+      if (!state.apk) { fireHaptic('warn', 0.7); showToast('Upload an .APK file first'); return; }
+      switchTab('today');
+      if (!state.todayEp) await generateDailyEpisode(false);
+    });
+
+    // =========================================================================
+    // 3. REAL GEMINI / OPENAI BRAIN (SUPPORTS DIRECT YOUTUBE VIDEO + REAL ERRORS)
+    // =========================================================================
+    function normalizeYoutubeUrl(url) {
+      if (!url) return '';
+      const u = url.trim();
+      const mShort = u.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
+      if (mShort) return 'https://www.youtube.com/watch?v=' + mShort[1];
+      const mBe = u.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+      if (mBe) return 'https://www.youtube.com/watch?v=' + mBe[1];
+      if (u.includes('youtube.com/watch')) return u.split('&')[0];
+      return '';
+    }
+
+    async function callBrainJson(promptText, extraParts) {
+      const key = state.hub && state.hub.brainKey;
+      if (!key) return { ok: false, error: 'No API Key configured. Open Setup -> AI Engine & Backend and paste your Gemini Key.' };
+
+      if ((state.hub.brainProvider || 'gemini') === 'openai') {
+        try {
+          const resp = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+            body: JSON.stringify({
+              model: 'gpt-4o-mini',
+              response_format: { type: 'json_object' },
+              messages: [{ role: 'user', content: promptText }]
+            })
+          });
+          const d = await resp.json();
+          if (!resp.ok) return { ok: false, error: 'OpenAI Error: ' + (d.error && d.error.message ? d.error.message : resp.status) };
+          const txt = d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+          if (txt) return { ok: true, data: JSON.parse(txt.replace(/```json|```/g, '').trim()) };
+        } catch (e) {
+          return { ok: false, error: 'Network error calling OpenAI: ' + e.message };
+        }
+        return { ok: false, error: 'Empty OpenAI response' };
+      }
+
+      // Google Gemini — tries latest Flash models cleanly and returns REAL error if all fail!
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+      const parts = (extraParts || []).concat([{ text: promptText }]);
+      let lastErr = 'Gemini request failed';
+
+      for (const m of models) {
+        try {
+          const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + encodeURIComponent(key);
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: parts }],
+              generationConfig: { responseMimeType: 'application/json', temperature: 0.85 }
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            lastErr = m + ': ' + (data && data.error && data.error.message ? data.error.message : ('HTTP ' + resp.status));
+            continue;
+          }
+          const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text;
+          if (txt) {
+            return { ok: true, data: JSON.parse(txt.replace(/```json|```/g, '').trim()) };
+          }
+        } catch (e) {
+          lastErr = m + ': ' + e.message;
+        }
+      }
+      return { ok: false, error: lastErr };
+    }
+
+    function getVisualStyleRule() {
+      const st = (state.hub && state.hub.visualStyle) || 'irl_synthetic';
+      if (st === 'anime') return 'Modern high-craft anime style (opt-in), original fictional characters.';
+      if (st === 'product_3d') return 'Photorealistic 3D commercial product cinematography.';
+      if (st === 'irl_hybrid') return 'Photorealistic live-action DSLR synthetic presenter combined with crisp App UI screen shots.';
+      return 'STRICT PHOTOREALISTIC IRL LIVE-ACTION REALISM (35mm DSLR, authentic lighting, natural textures — NO cartoon/anime unless reference demands miniature/3D).';
+    }
+
+    async function generateDailyEpisode(forceNew) {
+      setAiError('');
+      const btn = document.getElementById('regenEpisodeBtn');
+      btn.disabled = true; btn.style.opacity = '0.5';
+
+      const appInfo = state.apk || { appName: 'Your App', permissions: [], extractedText: '' };
+      const targetLang = getLangObj(state.pubLang || 'hinglish').name;
+
+      const prompt =
+        'You are an elite commercial ad director.\n' +
+        'App Name: ' + appInfo.appName + '\n' +
+        'Framework: ' + (appInfo.framework || 'Android') + '\n' +
+        'Extracted App Features & UI Signals: ' + (appInfo.extractedText || 'Mobile utility app').slice(0, 1800) + '\n' +
+        'Founder Optional Tone: ' + (state.mindVision || 'Clean, fast, modern, trustworthy.') + '\n' +
+        'Region: ' + state.region.district + ', ' + state.region.country + '\n' +
+        'STRICT OUTPUT LANGUAGE FOR SCRIPT & CAPTION: ' + targetLang + ' (Write naturally in ' + targetLang + ' ONLY. If Alien Zorp-9, write hilarious sci-fi alien humor!).\n' +
+        'Visual Rule: ' + getVisualStyleRule() + '\n' +
+        'Rules: Stay 100% relevant to the actual app features above (NEVER invent unrelated claims like "data security" unless it is a security/finance app). Zero real human/celebrity faces. Never repeat Previous Casts: ' + JSON.stringify(state.pastCasts || []) + '\n\n' +
+        'Return STRICT JSON:\n' +
+        '- topic (3-5 words)\n' +
+        '- audioMode ("voiceover" or "music_only" — pick what fits best)\n' +
+        '- visualConcept (1 crisp sentence explaining the visual hook)\n' +
+        '- script (30-35s script in ' + targetLang + ' if audioMode is "voiceover", else empty string "")\n' +
+        '- castProfile (1 sentence describing fresh fictional synthetic IRL character/scene)\n' +
+        '- irlShots (array of 3 detailed Veo/Kling video generation prompts)\n' +
+        '- screenshots (array of 3 short UI labels relevant to this app)\n' +
+        '- caption (ready-to-post caption + 4 hashtags in ' + targetLang + ')';
+
+      const res = await callBrainJson(prompt, null);
+      btn.disabled = false; btn.style.opacity = '1';
+
+      if (!res.ok) {
+        setAiError('AI Error: ' + res.error);
+        fireHaptic('warn', 0.75);
+        return;
+      }
+
+      commitEpisode(res.data);
+      fireHaptic('success', 0.65);
+      showToast('AI Episode Ready (' + targetLang + ')');
+    }
+
+    async function runViralRemix() {
+      setAiError('');
+      const rawLink = document.getElementById('remixLinkInput').value.trim();
+      if (!sessionRemixClip && !rawLink) {
+        fireHaptic('warn', 0.7);
+        showToast('Upload a reference clip or paste a YouTube / Reel link');
+        return;
+      }
+
+      const btn = document.getElementById('runViralRemixBtn');
+      btn.disabled = true; btn.textContent = 'Watching & Analyzing...';
+
+      const appInfo = state.apk || { appName: 'Your App', extractedText: '' };
+      const targetLang = getLangObj(state.pubLang || 'hinglish').name;
+      const extraParts = [];
+
+      // 1. If user uploaded a clip (<= 14MB), attach raw video bytes to Gemini
+      if (sessionRemixClip && sessionRemixClip.file && sessionRemixClip.file.size <= 14 * 1024 * 1024) {
+        const b64 = await new Promise(resolve => {
+          const r = new FileReader();
+          r.onloadend = () => resolve(String(r.result).split(',')[1] || '');
+          r.readAsDataURL(sessionRemixClip.file);
+        });
+        if (b64) extraParts.push({ inlineData: { mimeType: sessionRemixClip.file.type || 'video/mp4', data: b64 } });
+      } else if (rawLink) {
+        // 2. If YouTube URL, pass native Gemini fileData.fileUri so Gemini ACTUALLY WATCHES THE VIDEO!
+        const ytUrl = normalizeYoutubeUrl(rawLink);
+        if (ytUrl && (state.hub.brainProvider || 'gemini') === 'gemini') {
+          extraParts.push({ fileData: { fileUri: ytUrl } });
+        }
+      }
+
+      const prompt =
+        'You are a world-class commercial video director.\n' +
+        'WATCH the attached reference video carefully (visual style, camera movement, whether it has a spoken voiceover OR is purely visual + music/SFX!).\n' +
+        'Now adapt THAT EXACT visual concept, energy, and audio style into a 100% ORIGINAL, COPYRIGHT-SAFE promotional reel for THIS app:\n' +
+        '- App Name: ' + appInfo.appName + '\n' +
+        '- Actual App Features: ' + (appInfo.extractedText || 'Mobile app').slice(0, 1600) + '\n' +
+        '- Founder Optional Tone: ' + (state.mindVision || 'Clean, viral, high-craft.') + '\n' +
+        '- Language for any text/script/caption: ' + targetLang + '\n\n' +
+        'CRITICAL INTELLIGENCE RULES:\n' +
+        '1. If the reference video has NO spoken voiceover (e.g. purely visual miniature/3D/cinematic music reel), set audioMode to "music_only" and script to "". Do NOT force a voiceover!\n' +
+        '2. If the reference video HAS spoken dialogue/narration, set audioMode to "voiceover" and write a punchy script in ' + targetLang + ' strictly about ' + appInfo.appName + '.\n' +
+        '3. Zero copied brands, zero real human/celebrity faces. Match the reference\'s creative visual hook (e.g. miniature workers assembling/polishing a giant smartphone showing ' + appInfo.appName + ') in irlShots!\n\n' +
+        'Return STRICT JSON with keys: topic, audioMode ("music_only" or "voiceover"), visualConcept, script, castProfile, irlShots (3 detailed Veo/Kling shot prompts matching the reference visual magic), screenshots (3 short UI labels), caption (in ' + targetLang + ' + 4 hashtags).';
+
+      const res = await callBrainJson(prompt, extraParts);
+      btn.disabled = false; btn.textContent = 'Analyze & Remix';
+
+      if (!res.ok) {
+        setAiError('Remix Error: ' + res.error);
+        fireHaptic('warn', 0.75);
+        return;
+      }
+
+      commitEpisode(res.data);
+      fireHaptic('success', 0.8);
+      showToast(res.data.audioMode === 'music_only' ? 'Visual-Only Remix Ready (No Voiceover Needed)!' : 'Viral Remix Ready!');
+    }
+
+    function commitEpisode(ep) {
+      state.todayEp = ep;
+      if (ep.topic && !(state.pastTopics || []).includes(ep.topic)) {
+        state.pastTopics = (state.pastTopics || []).slice(-20).concat([ep.topic]);
+      }
+      if (ep.castProfile && !(state.pastCasts || []).includes(ep.castProfile)) {
+        state.pastCasts = (state.pastCasts || []).slice(-12).concat([ep.castProfile]);
+      }
+      saveState();
+      renderToday();
+      renderPreview();
+    }
+
+    document.getElementById('btnModeDaily').addEventListener('click', () => {
+      document.getElementById('btnModeDaily').classList.add('active');
+      document.getElementById('btnModeRemix').classList.remove('active');
+      document.getElementById('viralRemixCard').style.display = 'none';
+    });
+    document.getElementById('btnModeRemix').addEventListener('click', () => {
+      document.getElementById('btnModeRemix').classList.add('active');
+      document.getElementById('btnModeDaily').classList.remove('active');
+      document.getElementById('viralRemixCard').style.display = 'block';
+    });
+    document.getElementById('remixClipInput').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      sessionRemixClip = { name: f.name, file: f };
+      document.getElementById('remixClipTxt').textContent = '\u2713 ' + f.name.slice(0, 12);
+      showToast('Clip attached');
+    });
+    document.getElementById('runViralRemixBtn').addEventListener('click', runViralRemix);
+    document.getElementById('regenEpisodeBtn').addEventListener('click', () => generateDailyEpisode(true));
+
+    // =========================================================================
+    // 4. RENDER TODAY UI (CLEAN + SMART AUDIO MODE)
+    // =========================================================================
+    function renderToday() {
+      document.getElementById('todayEpNum').textContent = String(state.episodeNum || 1).padStart(2, '0');
+      const th = REEL_THEMES[state.themeIdx % REEL_THEMES.length];
+      document.getElementById('shuffleThemePill').textContent = th.name;
+
+      const tLang = document.getElementById('todayContentLang');
+      populateLangSelect(tLang);
+      tLang.value = state.pubLang || 'hinglish';
+
+      const ep = state.todayEp;
+      const modeBadge = document.getElementById('audioModeBadge');
+      const visBox = document.getElementById('visualOnlyBox');
+      const voSec = document.getElementById('voiceoverSection');
+
+      if (!ep) {
+        document.getElementById('todayTopicTitle').textContent = 'Tap Refresh to Generate';
+        modeBadge.textContent = 'Idle';
+        visBox.style.display = 'none';
+        voSec.style.display = 'block';
+        document.getElementById('todayScriptBox').value = '';
+        document.getElementById('directorNotesDrawer').style.display = 'none';
+      } else {
+        document.getElementById('todayTopicTitle').textContent = ep.topic || 'Episode Plan';
+        const isMusicOnly = ep.audioMode === 'music_only' || (!ep.script && ep.visualConcept);
+        if (isMusicOnly) {
+          modeBadge.className = 'badge badge-green';
+          modeBadge.textContent = 'Visual + SFX Only';
+          visBox.style.display = 'block';
+          document.getElementById('visualConceptTxt').textContent = ep.visualConcept || 'Purely visual reel — no spoken voiceover needed.';
+          voSec.style.display = 'none';
+        } else {
+          modeBadge.className = 'badge badge-indigo';
+          modeBadge.textContent = 'Voiceover Reel';
+          visBox.style.display = 'none';
+          voSec.style.display = 'block';
+          document.getElementById('todayScriptBox').value = ep.script || '';
+        }
+
+        document.getElementById('directorNotesDrawer').style.display = 'block';
+        document.getElementById('todayCastLine').textContent = ep.castProfile ? ('Cast / Scene: ' + ep.castProfile) : '';
+        document.getElementById('irlPromptsBody').textContent = Array.isArray(ep.irlShots) ? ep.irlShots.join('\n\n') : '';
+      }
+
+      const audioTxt = document.getElementById('audioBtnText');
+      audioTxt.textContent = sessionAudio ? ('\u2713 ' + sessionAudio.name.slice(0, 12)) : '+ Optional .MP3';
+
+      const vp = (state.hub && state.hub.videoProvider) || 'local';
+      const vKey = (state.hub && (state.hub.videoKey || (vp === 'veo' && state.hub.brainKey))) || '';
+      document.getElementById('renderBtnLabel').textContent = (vp !== 'local' && vKey && state.hub.relayUrl)
+        ? ('Render via ' + vp.toUpperCase())
+        : 'Generate Reel';
+
+      const grid = document.getElementById('shotsGrid');
+      grid.innerHTML = '';
+      const labels = (ep && Array.isArray(ep.screenshots) && ep.screenshots.length >= 3)
+        ? ep.screenshots.slice(0, 3) : ['Screen 1', 'Screen 2', 'Screen 3'];
+      labels.forEach((lbl, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'shot-card tap' + (sessionShots[idx] ? ' filled' : '');
+        slot.setAttribute('data-haptic', 'pill');
+        slot.innerHTML =
+          '<span class="shot-check">&#10003;</span>' +
+          '<div class="shot-box">' + (sessionShots[idx] ? '<img src="' + sessionShots[idx].dataUrl + '" alt="" />' : '<span style="font-size:20px">+</span>') + '</div>' +
+          '<div class="shot-name">' + lbl + '</div>';
+        slot.addEventListener('click', () => { pendingShotIdx = idx; document.getElementById('shotFileInput').click(); });
+        grid.appendChild(slot);
+      });
+    }
+
+    document.getElementById('todayContentLang').addEventListener('change', async (e) => {
+      // ONLY changes reel script & caption language — NEVER touches App UI language!
+      state.pubLang = e.target.value;
+      saveState();
+      renderPreview();
+      if (state.apk) await generateDailyEpisode(false);
+    });
+
+    document.getElementById('shuffleThemePill').addEventListener('click', () => {
+      state.themeIdx = (state.themeIdx + 1) % REEL_THEMES.length;
+      saveState(); renderToday(); showToast('Theme: ' + REEL_THEMES[state.themeIdx].name);
+    });
+    document.getElementById('todayScriptBox').addEventListener('input', e => { if (state.todayEp) { state.todayEp.script = e.target.value; saveState(); } });
+    document.getElementById('copyScriptBtn').addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('todayScriptBox').value).catch(() => {});
+      showToast('Script copied');
+    });
+    document.getElementById('copyPromptsBtn').addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('irlPromptsBody').textContent).catch(() => {});
+      showToast('AI Video Prompts copied for Veo / Kling');
+    });
+    document.getElementById('audioFileInput').addEventListener('change', async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const buf = await f.arrayBuffer();
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const dec = await ctx.decodeAudioData(buf.slice(0));
+        sessionAudio = { name: f.name, arrayBuffer: buf, duration: Math.min(45, Math.max(8, dec.duration)) };
+        ctx.close(); renderToday(); fireHaptic('success', 0.65); showToast('Audio attached');
+      } catch (err) { showToast('Invalid audio file'); }
+    });
+    document.getElementById('shotFileInput').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => { sessionShots[pendingShotIdx] = { dataUrl: r.result, img: img }; renderToday(); fireHaptic('success', 0.6); };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f); e.target.value = '';
+    });
+
+    // =========================================================================
+    // 5. ROCK-SOLID RENDER ENGINE (CLOUD RELAY OR ON-DEVICE WEBVIEW SAFE)
+    // =========================================================================
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+    function wrapLines(ctx, text, maxW) {
+      const words = String(text || '').split(/\s+/); const lines = []; let cur = '';
+      for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+      if (cur) lines.push(cur); return lines;
+    }
+
+    async function renderCinematicReel() {
+      const validShots = sessionShots.filter(Boolean);
+      const ep = state.todayEp || { topic: 'Showcase', script: '', audioMode: 'music_only' };
+      const h = state.hub || {};
+      const hasCloud = h.videoProvider !== 'local' && h.relayUrl && (h.videoKey || h.brainKey);
+
+      if (!validShots.length && !hasCloud) {
+        fireHaptic('warn', 0.7); showToast('Add at least 1 screenshot first'); return;
+      }
+
+      const btn = document.getElementById('renderReelBtn');
+      const wrap = document.getElementById('renderProgWrap');
+      const fill = document.getElementById('renderProgFill');
+      const pTxt = document.getElementById('renderProgText');
+      btn.disabled = true; wrap.classList.add('show'); fill.style.width = '8%';
+
+      let audioCtx = null, audioSource = null;
+      try {
+        let finalBlob = null, chosenMime = 'video/webm';
+
+        if (hasCloud) {
+          pTxt.textContent = 'Sending to ' + h.videoProvider.toUpperCase() + ' relay...';
+          try {
+            const resp = await fetch(h.relayUrl + '/generate-reel', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ provider: h.videoProvider, apiKey: h.videoKey || h.brainKey, aspectRatio: '9:16', shots: ep.irlShots || [] })
+            });
+            const d = await resp.json();
+            if (d && d.videoUrl) {
+              const vr = await fetch(d.videoUrl);
+              if (vr.ok) finalBlob = await vr.blob();
+            }
+          } catch (e) {}
+        }
+
+        if (!finalBlob) {
+          if (!validShots.length) throw new Error('Cloud relay returned no video — add 1 screenshot for local render');
+          const W = 720, H = 1280;
+          const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          const th = REEL_THEMES[state.themeIdx % REEL_THEMES.length];
+          const appName = (state.apk && state.apk.appName) || 'AppReel AI';
+          const totalDurSec = sessionAudio ? sessionAudio.duration : 9;
+          const sentences = (ep.script || '').split(/(?<=[.!?।])\s+/).filter(Boolean);
+
+          const vStream = canvas.captureStream(25);
+          let hasAudio = false, stream = vStream;
+          if (sessionAudio && sessionAudio.arrayBuffer) {
+            try {
+              audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+              const dec = await audioCtx.decodeAudioData(sessionAudio.arrayBuffer.slice(0));
+              const dest = audioCtx.createMediaStreamDestination();
+              audioSource = audioCtx.createBufferSource(); audioSource.buffer = dec; audioSource.connect(dest);
+              stream = new MediaStream([...vStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+              hasAudio = true;
+            } catch (e) {}
+          }
+
+          const cands = hasAudio
+            ? ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm']
+            : ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm'];
+          chosenMime = '';
+          for (const m of cands) { try { if (MediaRecorder.isTypeSupported(m)) { chosenMime = m; break; } } catch (e) {} }
+
+          const chunks = [];
+          let rec;
+          try { rec = new MediaRecorder(stream, chosenMime ? { mimeType: chosenMime, videoBitsPerSecond: 3000000 } : {}); }
+          catch (e1) { rec = new MediaRecorder(stream); chosenMime = rec.mimeType || 'video/webm'; }
+
+          rec.ondataavailable = ev => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+          const done = new Promise((res, rej) => { rec.onstop = res; rec.onerror = ev => rej(new Error('Recorder failed')); });
+          rec.start(250);
+          if (audioSource) audioSource.start(0);
+
+          let startMs = null; const totalMs = totalDurSec * 1000;
+          function draw(now) {
+            if (startMs === null) startMs = now;
+            const el = Math.max(0, now - startMs);
+            const p = Math.min(1, el / totalMs);
+            fill.style.width = Math.round(8 + p * 86) + '%';
+            pTxt.textContent = 'Rendering ' + Math.round(p * 100) + '%';
+
+            const g = ctx.createLinearGradient(0, 0, W, H);
+            g.addColorStop(0, th.bg1); g.addColorStop(0.55, th.bg2); g.addColorStop(1, th.bg3);
+            ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+            if (p < 0.84) {
+              const segP = p / 0.84;
+              const idx = Math.min(validShots.length - 1, Math.floor(segP * validShots.length));
+              const lp = (segP * validShots.length) - idx;
+              const shot = validShots[idx];
+
+              ctx.save();
+              ctx.translate(W / 2, H * 0.48 + Math.sin(lp * Math.PI * 2) * 8);
+              const scCard = 0.95 + lp * 0.05;
+              ctx.scale(scCard, scCard);
+              const cw = 430, ch = 740;
+              ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 18;
+              drawRoundRect(ctx, -cw / 2 - 10, -ch / 2 - 10, cw + 20, ch + 20, 38);
+              ctx.fillStyle = '#FFFFFF'; ctx.fill();
+              ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+              drawRoundRect(ctx, -cw / 2, -ch / 2, cw, ch, 30); ctx.clip();
+              const sc = Math.max(cw / shot.img.width, ch / shot.img.height);
+              ctx.drawImage(shot.img, -shot.img.width * sc / 2, -shot.img.height * sc / 2, shot.img.width * sc, shot.img.height * sc);
+              ctx.restore();
+
+              if (sentences.length) {
+                const txt = sentences[Math.min(sentences.length - 1, Math.floor(segP * sentences.length))];
+                ctx.save(); ctx.font = '800 28px sans-serif';
+                const lines = wrapLines(ctx, txt, W - 120).slice(0, 2);
+                const bh = lines.length * 38 + 30; const by = H - bh - 56;
+                drawRoundRect(ctx, 44, by, W - 88, bh, 20);
+                ctx.fillStyle = 'rgba(15,23,42,0.82)'; ctx.fill();
+                ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
+                lines.forEach((ln, li) => ctx.fillText(ln, W / 2, by + 40 + li * 38));
+                ctx.restore();
+              }
+            } else {
+              ctx.save(); ctx.translate(W / 2, H / 2); ctx.textAlign = 'center';
+              ctx.fillStyle = '#FFFFFF'; ctx.font = '900 54px sans-serif'; ctx.fillText(appName, 0, 0);
+              drawRoundRect(ctx, -190, 52, 380, 68, 34); ctx.fillStyle = th.pill; ctx.fill();
+              ctx.fillStyle = th.pillText; ctx.font = '800 28px sans-serif'; ctx.fillText(ep.topic || 'Try Now', 0, 96);
+              ctx.restore();
+            }
+
+            if (el < totalMs) requestAnimationFrame(draw);
+            else {
+              try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {}
+              if (audioSource) { try { audioSource.stop(); } catch (e) {} }
+              if (audioCtx) { try { audioCtx.close(); } catch (e) {} }
+            }
+          }
+          requestAnimationFrame(draw);
+          await done;
+          finalBlob = new Blob(chunks, { type: chosenMime || 'video/webm' });
+        }
+
+        const ext = (finalBlob.type || chosenMime || '').includes('mp4') ? 'mp4' : 'webm';
+        const fname = 'Ep' + String(state.episodeNum || 1).padStart(2, '0') + '_Reel.' + ext;
+        const sizeMb = (finalBlob.size / (1024 * 1024)).toFixed(1);
+        if (sessionVideoBlobUrl) URL.revokeObjectURL(sessionVideoBlobUrl);
+        sessionVideoBlobUrl = URL.createObjectURL(finalBlob);
+
+        const plugin = getPlugin();
+        if (plugin && plugin.saveTodayReel) {
+          fill.style.width = '96%'; pTxt.textContent = 'Saving...';
+          const b64 = await new Promise(res => { const r = new FileReader(); r.onloadend = () => res(String(r.result).split(',')[1] || ''); r.readAsDataURL(finalBlob); });
+          try { await plugin.saveTodayReel({ base64Data: b64, fileName: fname, mimeType: finalBlob.type || 'video/webm' }); } catch (e) {}
+        } else {
+          await saveReelToLocalDB(finalBlob, fname);
+        }
+
+        state.todayBackup = { exists: true, fileName: fname, sizeMb: sizeMb };
+        saveState();
+        btn.disabled = false; wrap.classList.remove('show');
+        renderPreview(); renderSaved();
+        if (window.innerWidth < 960) switchTab('preview');
+        fireHaptic('success', 0.85); showToast('Reel Ready (' + sizeMb + ' MB)');
+      } catch (err) {
+        if (audioSource) { try { audioSource.stop(); } catch (e) {} }
+        if (audioCtx) { try { audioCtx.close(); } catch (e) {} }
+        btn.disabled = false; wrap.classList.remove('show');
+        fireHaptic('warn', 0.75); showToast('Error: ' + err.message);
+      }
+    }
+    document.getElementById('renderReelBtn').addEventListener('click', renderCinematicReel);
+
+    // =========================================================================
+    // 6. PREVIEW & SAVED
+    // =========================================================================
+    function renderPreview() {
+      const b = state.todayBackup || {};
+      document.getElementById('previewFilePill').textContent = b.exists ? b.fileName : 'Ready';
+      document.getElementById('previewLangBadge').textContent = getLangObj(state.pubLang).native;
+      const vid = document.getElementById('previewVideoEl'), ph = document.getElementById('previewPlaceholder');
+      if (sessionVideoBlobUrl) { vid.src = sessionVideoBlobUrl; vid.style.display = 'block'; ph.style.display = 'none'; }
+      else { vid.style.display = 'none'; ph.style.display = 'flex'; }
+      document.getElementById('publishCaptionBox').value = (state.todayEp && state.todayEp.caption) || '';
+      document.querySelectorAll('.plat-btn[data-plat]').forEach(ch => ch.classList.toggle('on', !!state.platforms[ch.dataset.plat]));
+      if (typeof syncPcPreviewMirrors === 'function') syncPcPreviewMirrors();
+    }
+    document.getElementById('publishCaptionBox').addEventListener('input', e => { if (state.todayEp) { state.todayEp.caption = e.target.value; saveState(); } });
+    document.querySelectorAll('.plat-btn[data-plat]').forEach(ch => {
+      ch.addEventListener('click', () => { state.platforms[ch.dataset.plat] = !state.platforms[ch.dataset.plat]; saveState(); ch.classList.toggle('on', state.platforms[ch.dataset.plat]); });
+    });
+    document.getElementById('previewChangeThemeBtn').addEventListener('click', async () => {
+      state.themeIdx = (state.themeIdx + 1) % REEL_THEMES.length; saveState(); renderToday();
+      switchTab('today'); if (sessionShots.some(Boolean)) await renderCinematicReel();
+    });
+
+    async function publishOrShare(platform) {
+      const cap = document.getElementById('publishCaptionBox').value || '';
+      if (navigator.clipboard && cap) navigator.clipboard.writeText(cap).catch(() => {});
+      const plugin = getPlugin();
+      if (plugin && plugin.shareTodayReel && state.todayBackup && state.todayBackup.exists) {
+        try { await plugin.shareTodayReel({ platform: platform || 'all', caption: cap }); showToast('Caption copied + Ready to post'); return; } catch (e) {}
+      }
+      if (sessionVideoBlobUrl) {
+        const a = document.createElement('a'); a.href = sessionVideoBlobUrl; a.download = state.todayBackup.fileName || 'Reel.webm'; a.click();
+        showToast('Downloaded + Caption copied');
+      } else { showToast('Generate a reel first'); }
+    }
+    document.getElementById('approvePublishBtn').addEventListener('click', () => publishOrShare('all'));
+
+    function renderSaved() {
+      const b = state.todayBackup || {};
+      document.getElementById('savedFileName').textContent = b.fileName || 'No backup yet';
+      document.getElementById('savedFileMeta').textContent = b.exists ? (b.sizeMb + ' MB') : 'Empty';
+      document.getElementById('alertNextEp').textContent = String((state.episodeNum || 1) + 1).padStart(2, '0');
+      document.getElementById('prefRegionVal').textContent = state.region.district + ', ' + state.region.country + ' \u25B8';
+    }
+    document.getElementById('savedPlayBtn').addEventListener('click', () => { switchTab('preview'); const v = document.getElementById('previewVideoEl'); if (v && v.src) v.play().catch(() => {}); });
+    document.getElementById('savedShareBtn').addEventListener('click', () => publishOrShare('all'));
+    document.getElementById('prefRegionRow').addEventListener('click', () => switchTab('welcome'));
+    document.getElementById('prefNextEpRow').addEventListener('click', async () => {
+      state.episodeNum = (state.episodeNum || 1) + 1; state.todayEp = null; sessionShots = [null, null, null]; sessionAudio = null;
+      saveState(); renderSaved(); switchTab('today'); await generateDailyEpisode(false);
+    });
+
+    document.querySelectorAll('.dock-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        if (t === 'today') renderToday();
+        if (t === 'preview') renderPreview();
+        if (t === 'saved') renderSaved();
+        switchTab(t);
+      });
+    });
+
+    // =========================================================================
+    // 7. PC / DESKTOP MODE: INDEXEDDB LOCAL STORAGE + PC LINK MODAL + DRAG-DROP
+    // =========================================================================
+    const PC_DEFAULT_URL = 'https://golurockzdj-source.github.io/appreel-ai/';
+
+    function openLocalVideoDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open('AppReelLocalDB', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('reels')) db.createObjectStore('reels');
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveReelToLocalDB(blob, fileName) {
+      try {
+        const db = await openLocalVideoDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('reels', 'readwrite');
+          tx.objectStore('reels').put({ blob: blob, fileName: fileName, savedAt: Date.now() }, 'today_reel');
+          tx.oncomplete = res; tx.onerror = rej;
+        });
+      } catch (e) {}
+    }
+
+    async function loadReelFromLocalDB() {
+      try {
+        const db = await openLocalVideoDB();
+        return await new Promise((res, rej) => {
+          const tx = db.transaction('reels', 'readonly');
+          const req = tx.objectStore('reels').get('today_reel');
+          req.onsuccess = () => res(req.result || null);
+          req.onerror = () => rej(req.error);
+        });
+      } catch (e) { return null; }
+    }
+
+    function syncPcPreviewMirrors() {
+      const pcVid = document.getElementById('pcPreviewVideoEl');
+      const pcPh = document.getElementById('pcPreviewPlaceholder');
+      const pcCap = document.getElementById('pcCaptionMirror');
+      const pcName = document.getElementById('pcSetupSavedName');
+      const pcMeta = document.getElementById('pcSetupSavedMeta');
+      if (pcVid && pcPh) {
+        if (sessionVideoBlobUrl) {
+          pcVid.src = sessionVideoBlobUrl; pcVid.style.display = 'block'; pcPh.style.display = 'none';
+        } else {
+          pcVid.style.display = 'none'; pcPh.style.display = 'flex';
+        }
+      }
+      if (pcCap) pcCap.value = (state.todayEp && state.todayEp.caption) || '';
+      const b = state.todayBackup || {};
+      if (pcName) pcName.textContent = b.exists ? b.fileName : 'No reel saved yet';
+      if (pcMeta) pcMeta.textContent = b.exists ? (b.sizeMb + ' MB \u2022 Saved locally on PC') : 'Generate from Studio tab';
+    }
+
+    const pcCapMirror = document.getElementById('pcCaptionMirror');
+    if (pcCapMirror) {
+      pcCapMirror.addEventListener('input', e => {
+        if (state.todayEp) { state.todayEp.caption = e.target.value; saveState(); }
+        document.getElementById('publishCaptionBox').value = e.target.value;
+      });
+    }
+
+    document.getElementById('pcSaveToPcBtn').addEventListener('click', () => publishOrShare('all'));
+    document.getElementById('pcSetupDownloadBtn').addEventListener('click', () => publishOrShare('all'));
+
+    // PC Sidebar Navigation Sync
+    document.querySelectorAll('.pc-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        if (t === 'today') renderToday();
+        if (t === 'preview') renderPreview();
+        if (t === 'saved') renderSaved();
+        switchTab(t);
+      });
+    });
+
+    // PC Link Modal (Mobile -> Open on PC)
+    const pcUrlIn = document.getElementById('pcStudioUrlInput');
+    pcUrlIn.value = state.pcStudioUrl || PC_DEFAULT_URL;
+    pcUrlIn.addEventListener('input', e => { state.pcStudioUrl = e.target.value.trim(); saveState(); });
+
+    document.getElementById('openPcLinkBtn').addEventListener('click', () => {
+      pcUrlIn.value = state.pcStudioUrl || PC_DEFAULT_URL;
+      document.getElementById('pcLinkModal').classList.add('open');
+    });
+    document.getElementById('pcModalClose').addEventListener('click', () => {
+      document.getElementById('pcLinkModal').classList.remove('open');
+    });
+    document.getElementById('copyPcLinkBtn').addEventListener('click', () => {
+      const link = pcUrlIn.value.trim() || PC_DEFAULT_URL;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      showToast('PC Studio link copied!');
+    });
+    document.getElementById('sharePcLinkBtn').addEventListener('click', async () => {
+      const link = pcUrlIn.value.trim() || PC_DEFAULT_URL;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'AppReel AI Desktop Studio', text: 'Open AppReel AI on PC:', url: link }); return; } catch (e) {}
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      showToast('Link copied — paste in WhatsApp Web or PC browser');
+    });
+
+    // PC Drag & Drop for .APK Dropzone
+    const apkDropEl = document.getElementById('apkDropEmpty');
+    if (apkDropEl) {
+      apkDropEl.addEventListener('dragover', e => { e.preventDefault(); apkDropEl.classList.add('drag-over'); });
+      apkDropEl.addEventListener('dragleave', () => apkDropEl.classList.remove('drag-over'));
+      apkDropEl.addEventListener('drop', e => {
+        e.preventDefault(); apkDropEl.classList.remove('drag-over');
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!f) return;
+        const nm = f.name.replace(/\.apk$/i, '').replace(/[_\-]+/g, ' ').trim();
+        state.apk = { scanned: true, fileName: f.name, appName: nm || 'My App', framework: 'Android APK (PC Local)', permissions: [], extractedText: '' };
+        state.todayEp = null; saveState(); renderSetup(); showToast('Loaded on PC: ' + f.name);
+      });
+    }
+
+    (async function boot() {
+      renderWelcome(); renderSetup(); renderToday(); renderPreview(); renderSaved();
+      const plugin = getPlugin();
+      if (plugin && plugin.getTodayReelInfo) {
+        try {
+          const info = await plugin.getTodayReelInfo();
+          if (info && info.exists) { state.todayBackup = { exists: true, fileName: info.fileName, sizeMb: info.sizeMb }; saveState(); renderSaved(); }
+        } catch (e) {}
+      } else {
+        const localRec = await loadReelFromLocalDB();
+        if (localRec && localRec.blob) {
+          sessionVideoBlobUrl = URL.createObjectURL(localRec.blob);
+          state.todayBackup = {
+            exists: true,
+            fileName: localRec.fileName || 'Ep01_Reel.webm',
+            sizeMb: (localRec.blob.size / (1024 * 1024)).toFixed(1)
+          };
+          saveState(); renderPreview(); renderSaved();
+        }
+      }
+      syncPcPreviewMirrors();
+      switchTab(state.onboarded ? 'setup' : 'welcome');
+    })();
+  </script>
+</body>
+</html>
