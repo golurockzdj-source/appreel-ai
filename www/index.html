@@ -17,27 +17,32 @@
        3 LUXURY THEMES: DAYLIGHT PEARL, OBSIDIAN PRO, LUMINOUS AURORA
        CRISP 1.5PX HIGHLIGHTED BORDERS ON EVERY PILL, TAB & SLOT
        ========================================================================= */
-    :root, body[data-ui-theme="daylight"] {
-      --bg: #F5F4F0;
+    :root, html[data-ui-theme="daylight"], body[data-ui-theme="daylight"] {
+      --bg: #F4F5F8;
       --surface: #FFFFFF;
-      --surface-2: #EEEDE7;
-      --matte: #FAF9F6;
-      --line: rgba(15, 23, 42, 0.10);
-      --line-strong: rgba(15, 23, 42, 0.16);
-      --pill-border: rgba(79, 70, 229, 0.36);
-      --pill-bg: #FFFFFF;
+      --surface-2: #ECEEF5;
+      --matte: #F8F9FC;
+      --line: rgba(30, 41, 82, 0.13);
+      --line-strong: rgba(67, 83, 210, 0.32);
+      --pill-border: rgba(67, 83, 210, 0.44);
+      --pill-bg: linear-gradient(180deg, #FFFFFF 0%, #F1F3FA 100%);
       --ink: #0F172A;
       --ink-2: #334155;
       --muted: #64748B;
-      --accent: #4F46E5;
+      --accent: #3F47CC;
       --accent-solid: #4F46E5;
       --accent-soft: rgba(79, 70, 229, 0.11);
-      --cta-bg: linear-gradient(135deg, #1E1B4B 0%, #3730A3 100%);
+      --cta-bg: linear-gradient(180deg, #2D3270 0%, #1B1E4B 100%);
       --cta-ink: #FFFFFF;
-      --cta-shadow: 0 10px 24px rgba(49, 46, 129, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --dock-bg: rgba(255, 255, 255, 0.92);
-      --dock-active-bg: rgba(79, 70, 229, 0.14);
-      --dock-active-ink: #312E81;
+      --cta-shadow: 0 10px 24px rgba(30, 35, 95, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.26);
+      --dock-bg: rgba(255, 255, 255, 0.95);
+      --dock-active-bg: linear-gradient(180deg, #EEF0FF 0%, #E1E5FF 100%);
+      --dock-active-ink: #2E3494;
+      --shadow-3d-pill: 0 3px 8px rgba(30, 41, 82, 0.09), 0 1px 2px rgba(30, 41, 82, 0.05), inset 0 1.5px 0 #FFFFFF, inset 0 -1.5px 0 rgba(30, 41, 82, 0.06);
+      --shadow-3d-coin: 0 8px 20px rgba(30, 41, 82, 0.16), 0 2px 5px rgba(30, 41, 82, 0.08), inset 0 2px 0 #FFFFFF, inset 0 -2px 4px rgba(30, 41, 82, 0.08);
+      --blade-bg-1: #FFFFFF;
+      --blade-bg-2: #EDF0F8;
+      --blade-div: rgba(67, 83, 210, 0.34);
       --green: #059669;
       --green-soft: rgba(16, 185, 129, 0.13);
       --amber: #D97706;
@@ -60,100 +65,120 @@
       --ease: 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    body[data-ui-theme="obsidian"] {
-      --bg: #0D1018;
-      --surface: #161A26;
-      --surface-2: #1E2334;
-      --matte: #121520;
-      --line: rgba(148, 163, 184, 0.18);
-      --line-strong: rgba(165, 180, 252, 0.34);
-      --pill-border: rgba(165, 180, 252, 0.46);
-      --pill-bg: rgba(30, 35, 52, 0.92);
-      --ink: #F8FAFC;
-      --ink-2: #E2E8F0;
-      --muted: #94A3B8;
-      --accent: #A5B4FC;
-      --accent-solid: #6366F1;
-      --accent-soft: rgba(99, 102, 241, 0.22);
-      --cta-bg: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
-      --cta-ink: #0B0D14;
-      --cta-shadow: 0 8px 24px rgba(255, 255, 255, 0.16), inset 0 1px 0 #FFFFFF;
-      --dock-bg: rgba(22, 26, 38, 0.92);
-      --dock-active-bg: rgba(165, 180, 252, 0.22);
-      --dock-active-ink: #FFFFFF;
-      --green: #34D399;
-      --green-soft: rgba(16, 185, 129, 0.18);
-      --amber: #FBBF24;
-      --amber-soft: rgba(245, 158, 11, 0.18);
-      --red: #F87171;
-      --red-soft: rgba(239, 68, 68, 0.18);
-      --card-glint-top: linear-gradient(90deg, transparent 8%, rgba(165, 180, 252, 0.45) 50%, transparent 92%);
-      --card-glint-side: linear-gradient(180deg, transparent 15%, rgba(165, 180, 252, 0.28) 50%, transparent 85%);
-      --orb1: radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0) 68%);
-      --orb2: radial-gradient(circle, rgba(225, 29, 72, 0.16) 0%, rgba(225, 29, 72, 0) 70%);
-      --orb3: radial-gradient(circle, rgba(148, 163, 184, 0.12) 0%, rgba(148, 163, 184, 0) 70%);
-      --star-color: rgba(248, 250, 252, 0.88);
-      --star-glow: rgba(165, 180, 252, 0.72);
-      --modal-bg: #161A26;
-      --guide-stroke: #A5B4FC;
-      --guide-fill: rgba(165, 180, 252, 0.09);
-      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --shadow-dock: 0 16px 38px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    body[data-ui-theme="aurora"] {
-      --bg: #15112B;
-      --surface: rgba(34, 29, 64, 0.86);
-      --surface-2: rgba(46, 39, 86, 0.90);
-      --matte: rgba(23, 19, 46, 0.82);
-      --line: rgba(244, 180, 210, 0.22);
-      --line-strong: rgba(244, 150, 195, 0.42);
-      --pill-border: rgba(251, 168, 130, 0.56);
-      --pill-bg: rgba(43, 36, 79, 0.88);
+    html[data-ui-theme="obsidian"], body[data-ui-theme="obsidian"] {
+      --bg: #090C14;
+      --surface: #181D2E;
+      --card-bg: linear-gradient(165deg, rgba(32, 38, 58, 0.96) 0%, rgba(19, 23, 37, 0.98) 100%);
+      --surface-2: #121624;
+      --matte: #0E121E;
+      --line: rgba(165, 180, 252, 0.26);
+      --line-strong: rgba(165, 180, 252, 0.44);
+      --pill-border: rgba(165, 180, 252, 0.62);
+      --pill-bg: linear-gradient(180deg, #27304A 0%, #191F32 100%);
       --ink: #FFFFFF;
-      --ink-2: #EDE9FE;
-      --muted: #C4B8E8;
-      --accent: #F9A8D4;
-      --accent-solid: #A855F7;
-      --accent-soft: rgba(236, 72, 153, 0.24);
-      --cta-bg: linear-gradient(95deg, #FB923C 0%, #EC4899 52%, #8B5CF6 100%);
-      --cta-ink: #FFFFFF;
-      --cta-shadow: 0 10px 28px rgba(236, 72, 153, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.34);
-      --dock-bg: rgba(29, 24, 56, 0.92);
-      --dock-active-bg: linear-gradient(135deg, rgba(251, 146, 60, 0.34) 0%, rgba(168, 85, 247, 0.42) 100%);
+      --ink-2: #E2E8F0;
+      --muted: #A3B3CE;
+      --accent: #B4C2FF;
+      --accent-solid: #6366F1;
+      --accent-soft: rgba(99, 102, 241, 0.26);
+      --cta-bg: linear-gradient(180deg, #FFFFFF 0%, #D9E2F5 100%);
+      --cta-ink: #0B0F1A;
+      --cta-shadow: 0 10px 28px rgba(129, 140, 248, 0.28), 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 1.5px 0 #FFFFFF, inset 0 -2.5px 0 rgba(30, 41, 82, 0.22);
+      --dock-bg: rgba(20, 25, 40, 0.94);
+      --dock-active-bg: linear-gradient(180deg, rgba(129, 140, 248, 0.34) 0%, rgba(99, 102, 241, 0.22) 100%);
       --dock-active-ink: #FFFFFF;
       --green: #34D399;
       --green-soft: rgba(16, 185, 129, 0.22);
+      --amber: #FCD34D;
+      --amber-soft: rgba(245, 158, 11, 0.22);
+      --red: #FCA5A5;
+      --red-soft: rgba(239, 68, 68, 0.22);
+      --card-glint-top: linear-gradient(90deg, transparent 6%, rgba(199, 210, 254, 0.72) 50%, transparent 94%);
+      --card-glint-side: linear-gradient(180deg, transparent 12%, rgba(129, 140, 248, 0.48) 50%, transparent 88%);
+      --orb1: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(99, 102, 241, 0) 68%);
+      --orb2: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 70%);
+      --orb3: radial-gradient(circle, rgba(165, 180, 252, 0.14) 0%, rgba(165, 180, 252, 0) 70%);
+      --star-color: rgba(248, 250, 252, 0.92);
+      --star-glow: rgba(165, 180, 252, 0.80);
+      --modal-bg: #151A29;
+      --guide-stroke: #B8C5FF;
+      --guide-fill: rgba(129, 140, 248, 0.13);
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(165, 180, 252, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      --shadow-dock: 0 18px 44px rgba(0, 0, 0, 0.68), 0 0 22px rgba(99, 102, 241, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.18);
+      --shadow-3d-pill: 0 5px 14px rgba(0, 0, 0, 0.48), 0 0 10px rgba(129, 140, 248, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 0.20), inset 0 -2px 0 rgba(0, 0, 0, 0.42);
+      --shadow-3d-coin: 0 10px 26px rgba(0, 0, 0, 0.60), 0 0 12px rgba(129, 140, 248, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.24), inset 0 -2.5px 5px rgba(0, 0, 0, 0.50);
+      --blade-bg-1: #27304B;
+      --blade-bg-2: #151A2B;
+      --blade-div: rgba(165, 180, 252, 0.56);
+    }
+
+    html[data-ui-theme="aurora"], body[data-ui-theme="aurora"] {
+      --bg: #140F2A;
+      --surface: #261E4A;
+      --card-bg: linear-gradient(155deg, rgba(50, 40, 90, 0.92) 0%, rgba(28, 22, 56, 0.95) 100%);
+      --surface-2: rgba(34, 27, 66, 0.94);
+      --matte: rgba(20, 15, 42, 0.88);
+      --line: rgba(251, 176, 142, 0.32);
+      --line-strong: rgba(251, 168, 136, 0.54);
+      --pill-border: rgba(253, 184, 144, 0.72);
+      --pill-bg: linear-gradient(180deg, rgba(66, 54, 114, 0.95) 0%, rgba(41, 33, 78, 0.96) 100%);
+      --ink: #FFFFFF;
+      --ink-2: #F5F0FF;
+      --muted: #D2C6F2;
+      --accent: #FDBA90;
+      --accent-solid: #EC4899;
+      --accent-soft: rgba(244, 114, 182, 0.24);
+      --cta-bg: linear-gradient(95deg, #FF9868 0%, #F45397 52%, #8B5CF6 100%);
+      --cta-ink: #FFFFFF;
+      --cta-shadow: 0 10px 30px rgba(244, 83, 151, 0.44), 0 0 18px rgba(251, 146, 60, 0.24), inset 0 1.5px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(88, 28, 135, 0.36);
+      --dock-bg: rgba(30, 23, 58, 0.94);
+      --dock-active-bg: linear-gradient(135deg, rgba(255, 152, 104, 0.38) 0%, rgba(236, 72, 153, 0.40) 55%, rgba(139, 92, 246, 0.45) 100%);
+      --dock-active-ink: #FFFFFF;
+      --green: #34D399;
+      --green-soft: rgba(16, 185, 129, 0.24);
       --amber: #FDE047;
-      --amber-soft: rgba(251, 191, 36, 0.22);
+      --amber-soft: rgba(251, 191, 36, 0.24);
       --red: #FDA4AF;
-      --red-soft: rgba(244, 63, 94, 0.22);
-      --card-glint-top: linear-gradient(90deg, transparent 6%, rgba(251, 146, 60, 0.72) 48%, rgba(244, 114, 182, 0.65) 65%, transparent 94%);
-      --card-glint-side: linear-gradient(180deg, transparent 10%, rgba(56, 189, 248, 0.58) 48%, rgba(236, 72, 153, 0.48) 68%, transparent 92%);
-      --orb1: radial-gradient(circle, rgba(168, 85, 247, 0.46) 0%, rgba(99, 102, 241, 0.16) 45%, rgba(168, 85, 247, 0) 72%);
-      --orb2: radial-gradient(circle, rgba(251, 146, 60, 0.38) 0%, rgba(236, 72, 153, 0.24) 45%, rgba(244, 63, 94, 0) 74%);
-      --orb3: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(34, 211, 238, 0) 70%);
+      --red-soft: rgba(244, 63, 94, 0.24);
+      --card-glint-top: linear-gradient(90deg, transparent 5%, rgba(255, 168, 118, 0.85) 45%, rgba(244, 114, 182, 0.78) 68%, transparent 95%);
+      --card-glint-side: linear-gradient(180deg, transparent 10%, rgba(251, 146, 60, 0.62) 45%, rgba(168, 85, 247, 0.56) 72%, transparent 92%);
+      --orb1: radial-gradient(circle, rgba(168, 85, 247, 0.50) 0%, rgba(99, 102, 241, 0.18) 45%, rgba(168, 85, 247, 0) 72%);
+      --orb2: radial-gradient(circle, rgba(251, 146, 60, 0.42) 0%, rgba(236, 72, 153, 0.28) 45%, rgba(244, 63, 94, 0) 74%);
+      --orb3: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(34, 211, 238, 0) 70%);
       --star-color: #FFF7ED;
-      --star-glow: rgba(251, 146, 60, 0.85);
-      --modal-bg: #1E183A;
-      --guide-stroke: #F9A8D4;
-      --guide-fill: rgba(249, 168, 212, 0.11);
-      --shadow-card: 0 12px 34px rgba(8, 5, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      --shadow-dock: 0 16px 40px rgba(8, 5, 22, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --star-glow: rgba(251, 146, 60, 0.90);
+      --modal-bg: #201940;
+      --guide-stroke: #FDBA90;
+      --guide-fill: rgba(251, 146, 60, 0.11);
+      --shadow-card: 0 14px 38px rgba(8, 4, 24, 0.54), 0 0 18px rgba(244, 114, 182, 0.12), inset 0 1.5px 0 rgba(255, 236, 245, 0.22), inset 0 -1px 0 rgba(10, 6, 28, 0.48);
+      --shadow-dock: 0 18px 46px rgba(8, 4, 24, 0.68), 0 0 24px rgba(244, 114, 182, 0.22), inset 0 1.5px 0 rgba(255, 236, 245, 0.24);
+      --shadow-3d-pill: 0 5px 16px rgba(10, 5, 30, 0.50), 0 0 14px rgba(251, 146, 60, 0.22), inset 0 1.5px 0 rgba(255, 240, 245, 0.26), inset 0 -2px 0 rgba(10, 5, 30, 0.42);
+      --shadow-3d-coin: 0 10px 28px rgba(10, 5, 30, 0.58), 0 0 16px rgba(244, 114, 182, 0.26), inset 0 1.5px 0 rgba(255, 240, 245, 0.28), inset 0 -2.5px 6px rgba(10, 5, 30, 0.46);
+      --blade-bg-1: #372D64;
+      --blade-bg-2: #1E173D;
+      --blade-div: rgba(253, 184, 144, 0.64);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    html {
       margin: 0; padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      overscroll-behavior-y: none;
+      min-height: 100%;
+    }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
+      overscroll-behavior-y: none;
       padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
-      transition: background 220ms ease, color 180ms ease;
+      padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+      transition: background-color 220ms ease, color 180ms ease;
     }
     button, input, select, textarea { font-family: inherit; color: var(--ink); }
     select option { background: var(--modal-bg); color: var(--ink); }
@@ -161,7 +186,7 @@
     /* =========================================================================
        60FPS GPU-ONLY AMBIENT STAGE (ZERO JS, ZERO LAG)
        ========================================================================= */
-    .ambient-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
+    .ambient-stage { position: fixed; inset: -40px 0 -80px 0; z-index: 0; background-color: var(--bg); pointer-events: none; overflow: hidden; contain: strict; transition: background-color 220ms ease; }
     .amb-orb { position: absolute; border-radius: 50%; will-change: transform, opacity; transform: translate3d(0,0,0); }
     .amb-orb-1 { width: 82vw; height: 82vw; max-width: 560px; max-height: 560px; top: -22vw; left: -24vw; background: var(--orb1); animation: orbDriftA 16s ease-in-out infinite alternate; }
     .amb-orb-2 { width: 86vw; height: 86vw; max-width: 580px; max-height: 580px; top: -18vw; right: -26vw; background: var(--orb2); animation: orbDriftB 19s ease-in-out infinite alternate; }
@@ -209,17 +234,19 @@
       animation: discoveryRing 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     .logo-mark {
-      width: 36px; height: 36px; border-radius: 50% !important; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
       background: transparent !important; border: none !important; padding: 0 !important;
       display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+      position: relative; overflow: visible;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
     }
     .logo-mark img.brand-icon-img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; border-radius: 50% !important;
-      background: transparent !important; display: block; transform: scale(1.10);
+      position: relative; z-index: 2; width: 100%; height: 100%;
+      object-fit: contain; border-radius: 50%;
+      background: transparent !important; display: block;
+      transform: none; image-rendering: -webkit-optimize-contrast;
     }
+    .logo-mark svg { position: absolute; inset: 0; margin: auto; z-index: 1; }
     .brand-title-col { min-width: 0; display: flex; flex-direction: column; }
     .brand-name-row { display: flex; align-items: center; gap: 6px; }
     .brand-name { margin: 0; font-size: 18px; font-weight: 850; letter-spacing: -0.45px; color: var(--ink); white-space: nowrap; }
@@ -240,6 +267,7 @@
       font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
       white-space: nowrap; border: 1.5px solid var(--pill-border);
       background: var(--pill-bg); color: var(--ink);
+      box-shadow: var(--shadow-3d-pill);
     }
     .badge-neutral { background: var(--pill-bg); color: var(--ink); border-color: var(--pill-border); }
     .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(16, 185, 129, 0.55); }
@@ -256,6 +284,7 @@
       padding: 6px 11px; border-radius: 999px; cursor: pointer;
       background: var(--pill-bg); border: 1.5px solid var(--pill-border);
       color: var(--ink); font-size: 11.4px; font-weight: 800; white-space: nowrap;
+      box-shadow: var(--shadow-3d-pill);
     }
     .coach-pill.on {
       background: var(--green-soft); border-color: rgba(16, 185, 129, 0.65); color: var(--green);
@@ -268,6 +297,7 @@
       padding: 6px 11px; border-radius: 999px; cursor: pointer;
       background: var(--pill-bg); border: 1.5px solid var(--pill-border);
       color: var(--ink); font-size: 11.4px; font-weight: 800; white-space: nowrap;
+      box-shadow: var(--shadow-3d-pill);
     }
     .power-chip.iconic {
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.24) 0%, rgba(236, 72, 153, 0.24) 100%);
@@ -281,6 +311,7 @@
       background: var(--pill-bg); border: 1.5px solid var(--pill-border); border-radius: 999px;
       padding: 5.5px 10px; font-size: 11.4px; font-weight: 800; color: var(--ink);
       max-width: 114px; outline: none; flex-shrink: 0;
+      box-shadow: var(--shadow-3d-pill);
     }
 
     /* LUXURY CARDS WITH CRISP BORDERS & BREATHING EDGE SPECULAR GLINTS */
@@ -339,12 +370,13 @@
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-primary { background: var(--cta-bg); color: var(--cta-ink); box-shadow: var(--cta-shadow); }
-    .btn-ghost { background: var(--pill-bg); color: var(--ink); border-color: var(--pill-border); }
+    .btn-ghost { background: var(--pill-bg); color: var(--ink); border-color: var(--pill-border); box-shadow: var(--shadow-3d-pill); }
     .btn-sm { padding: 8px 12px; font-size: 12.2px; border-radius: 11px; font-weight: 800; }
     .btn-icon {
-      width: 34px; height: 34px; padding: 0; border-radius: 11px; flex-shrink: 0;
+      width: 35px; height: 35px; padding: 0; border-radius: 11px; flex-shrink: 0;
       background: var(--pill-bg); border: 1.5px solid var(--pill-border); color: var(--ink);
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: var(--shadow-3d-pill);
     }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
@@ -356,7 +388,7 @@
       background: radial-gradient(circle, rgba(99, 102, 241, 0.30) 0%, rgba(236, 72, 153, 0.14) 48%, transparent 72%);
       pointer-events: none; animation: orbHaloPulse 5.5s ease-in-out infinite;
     }
-    .welcome-orb-wrap .logo-mark { width: 80px; height: 80px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36); }
+    .welcome-orb-wrap .logo-mark { width: 86px; height: 86px; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.32)); }
     .welcome-hero h1 { margin: 0 0 4px; font-size: 26px; font-weight: 900; letter-spacing: -0.6px; color: var(--ink); }
     .welcome-hero p { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
 
@@ -437,9 +469,10 @@
     .engine-row:first-of-type { padding-top: 4px; }
     .engine-row-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .engine-ico {
-      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-      background: var(--accent-soft); border: 1.5px solid var(--pill-border);
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      background: var(--pill-bg); border: 1.5px solid var(--pill-border);
       color: var(--accent); display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-3d-pill);
     }
     .engine-row-sub { font-size: 10.8px; color: var(--muted); font-weight: 700; }
     .engine-row-val { font-size: 13.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -462,14 +495,24 @@
       border-radius: 11px; padding: 8px 8px; font-size: 11.8px; font-weight: 800; color: var(--ink); outline: none;
     }
     .voice-ai-btn {
-      border: 1.5px solid var(--accent); border-radius: 11px; padding: 8px 11px;
-      background: var(--cta-bg); color: var(--cta-ink);
-      font-size: 11.8px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      border: 1.5px solid #C084FC; border-radius: 12px; padding: 8px 12px;
+      background: linear-gradient(180deg, #FDF4FF 0%, #F3DCFF 100%);
+      color: #86198F;
+      font-size: 11.8px; font-weight: 850; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 4px 14px rgba(192, 132, 252, 0.34), inset 0 1.5px 0 #FFFFFF;
+    }
+    body[data-ui-theme="obsidian"] .voice-ai-btn,
+    body[data-ui-theme="aurora"] .voice-ai-btn {
+      background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+      color: #FFFFFF; border-color: rgba(244, 180, 210, 0.72);
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
     .voice-icon-btn {
-      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      width: 35px; height: 35px; border-radius: 11px; flex-shrink: 0;
       border: 1.5px solid var(--pill-border); background: var(--pill-bg);
       color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: var(--shadow-3d-pill);
     }
     .voice-icon-btn.mic { border-color: rgba(220, 38, 38, 0.5); color: var(--red); background: var(--red-soft); }
     .voice-icon-btn.mic.recording {
@@ -497,9 +540,10 @@
        ========================================================================= */
     .shots-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .shot-card {
-      background: var(--matte); border: 1.5px solid var(--pill-border); border-radius: 14px;
+      background: var(--surface); border: 1.5px solid var(--pill-border); border-radius: 15px;
       padding: 7px; cursor: pointer; position: relative;
       display: flex; flex-direction: column; gap: 6px; min-width: 0;
+      box-shadow: var(--shadow-3d-pill);
       transition: border-color var(--ease), transform var(--ease);
     }
     .shot-card.filled { border-color: var(--green); }
@@ -592,109 +636,145 @@
     }
 
     /* =========================================================================
-       TOP-LEFT CORNER QUARTER-CIRCLE DOMINO RADIAL SWITCHER (REVOLVER ARC FAN)
+       TRUE SLOW-MO 5-BLADE DOMINO FOLDING REVOLVER FAN (TOP-LEFT CORNER PIVOT)
+       EACH DIVIDING WEDGE BLADE UNFOLDS ONE-BY-ONE WITH REAL STEEL RATCHET SFX
        ========================================================================= */
     .radial-overlay {
       position: fixed; inset: 0; z-index: 150;
-      background: rgba(9, 11, 20, 0.44);
-      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      background: rgba(10, 14, 28, 0.46);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       display: none; pointer-events: auto;
     }
     .radial-overlay.open { display: block; animation: fadeIn 140ms ease-out; }
 
-    .radial-corner-fan {
-      position: fixed; top: 0; left: 0;
-      width: 312px; height: 312px;
-      border-radius: 0 0 312px 0;
-      background: var(--dock-bg);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border-right: 2px solid var(--pill-border);
-      border-bottom: 2px solid var(--pill-border);
-      box-shadow: 14px 18px 54px rgba(0, 0, 0, 0.34), inset -2px -2px 24px rgba(255, 255, 255, 0.14);
-      transform-origin: 0 0;
-      transform: scale(0.18) rotate(-32deg);
-      opacity: 0;
-      transition: transform 280ms cubic-bezier(0.22, 1.12, 0.36, 1), opacity 180ms ease;
-      overflow: visible;
-    }
-    .radial-overlay.open .radial-corner-fan {
-      transform: scale(1) rotate(0deg);
-      opacity: 1;
-    }
-
-    /* Decorative quarter-circle inner ring & domino spoke lines */
-    .radial-arc-svg {
-      position: absolute; top: 0; left: 0; width: 312px; height: 312px;
-      pointer-events: none; overflow: visible;
-    }
-
-    /* Anchor Logo Hub at Top-Left Corner (sits right over the header logo!) */
-    .radial-corner-hub {
-      position: absolute;
+    .radial-fan-stage {
+      position: fixed;
       top: calc(14px + env(safe-area-inset-top, 0px));
       left: 16px;
+      width: 316px; height: 316px;
+      pointer-events: none;
+    }
+
+    /* Inner Sculpted Curved Track Band ("• Hold Logo • Switch Mode •" — 100% UPRIGHT!) */
+    .radial-inner-ring {
+      position: absolute; top: -14px; left: -16px;
+      width: 332px; height: 332px;
+      pointer-events: none; z-index: 14;
+      opacity: 0; transform-origin: 36px 36px; transform: scale(0.5);
+      transition: transform 320ms cubic-bezier(0.22, 1.15, 0.36, 1), opacity 220ms ease;
+    }
+    .radial-overlay.open .radial-inner-ring { opacity: 1; transform: scale(1); }
+
+    /* Pivot Hub sitting cleanly on Top-Left AppReel Circular Logo */
+    .radial-corner-hub {
+      position: absolute; top: 0; left: 0;
       width: 44px; height: 44px; border-radius: 50%;
-      background: var(--surface); border: 2px solid var(--accent);
-      box-shadow: 0 0 0 5px var(--accent-soft), 0 6px 18px rgba(0, 0, 0, 0.28);
+      background: transparent; border: none;
+      box-shadow: 0 0 0 4px var(--accent-soft), 0 8px 20px rgba(0, 0, 0, 0.34);
       display: flex; align-items: center; justify-content: center;
-      z-index: 6; cursor: pointer;
+      z-index: 20; cursor: pointer; pointer-events: auto;
     }
     .radial-corner-hub img {
-      width: 38px; height: 38px; border-radius: 50%; object-fit: cover; display: block;
+      width: 44px; height: 44px; border-radius: 50%; object-fit: contain; display: block; transform: none;
     }
 
-    /* 5 Domino Fan Nodes cascading out along the quarter-circle edge */
-    .radial-node {
-      position: absolute; width: 62px; height: 62px; border-radius: 50%;
-      background: var(--surface); border: 1.8px solid var(--pill-border);
-      color: var(--ink); cursor: pointer; z-index: 5;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    /* 5 INDIVIDUAL SLOW-MO FOLDING DOMINO PIE-SLICE BLADES */
+    .fan-blade {
+      position: absolute; top: 22px; left: 22px;
+      width: 284px; height: 94px;
+      margin-top: -47px; /* centers 0-degree axis vertically at pivot (22, 22)! */
+      transform-origin: 0px 47px;
+      transform: rotate(-18deg) scale(0.34);
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.35) rotate(-38deg);
-      transition: transform 300ms cubic-bezier(0.22, 1.24, 0.36, 1), opacity 200ms ease, background 150ms ease, border-color 150ms ease;
+      pointer-events: none;
+      transition:
+        transform 520ms cubic-bezier(0.18, 1.09, 0.30, 1),
+        opacity 240ms ease-out;
+      will-change: transform, opacity;
     }
-    .radial-overlay.open .radial-node {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    .fan-blade.click-flash .coin-disc {
+      box-shadow: 0 0 0 5px var(--accent-soft), var(--shadow-3d-coin);
     }
-    .radial-overlay.open .radial-node[data-step="0"] { transition-delay: 20ms; }
-    .radial-overlay.open .radial-node[data-step="1"] { transition-delay: 65ms; }
-    .radial-overlay.open .radial-node[data-step="2"] { transition-delay: 110ms; }
-    .radial-overlay.open .radial-node[data-step="3"] { transition-delay: 155ms; }
-    .radial-overlay.open .radial-node[data-step="4"] { transition-delay: 200ms; }
+    .fan-blade[data-blade="0"] { z-index: 10; }
+    .fan-blade[data-blade="1"] { z-index: 9; }
+    .fan-blade[data-blade="2"] { z-index: 8; }
+    .fan-blade[data-blade="3"] { z-index: 7; }
+    .fan-blade[data-blade="4"] { z-index: 6; }
 
-    .radial-node svg { width: 20px; height: 20px; stroke: currentColor; flex-shrink: 0; }
-    .radial-node span { font-size: 9.6px; font-weight: 850; letter-spacing: -0.1px; }
-    .radial-node.active {
-      background: var(--cta-bg); color: var(--cta-ink); border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft), 0 10px 24px rgba(79, 70, 229, 0.38);
-      transform: translate(-50%, -50%) scale(1.10) rotate(0deg) !important;
+    .fan-blade.unfolded {
+      opacity: 1;
+      pointer-events: auto;
+      transform: rotate(var(--target-deg)) scale(1);
+    }
+
+    .fan-blade-svg {
+      position: absolute; top: 0; left: 0; width: 284px; height: 94px;
+      overflow: visible; pointer-events: none;
+      filter: drop-shadow(3px 8px 14px rgba(15, 23, 42, 0.16));
+    }
+
+    /* 3D Popped Ceramic Coin Medallion + Upright Label Mounted Inside Each Blade */
+    .radial-node {
+      position: absolute; left: 204px; top: 47px;
+      width: 58px; height: 64px;
+      margin-left: -29px; margin-top: -32px;
+      border: none; background: transparent; padding: 0;
+      color: var(--ink); cursor: pointer; z-index: 5;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      transform: rotate(var(--counter-deg));
+      transition: transform 180ms ease;
+    }
+    .radial-node:active .coin-disc { transform: scale(0.92); }
+    .coin-disc {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--pill-bg);
+      border: 1.8px solid var(--pill-border);
+      box-shadow: var(--shadow-3d-coin);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 160ms ease;
+    }
+    .coin-disc svg { width: 23px; height: 23px; flex-shrink: 0; }
+    .radial-node span {
+      font-size: 9.8px; font-weight: 850; letter-spacing: -0.1px;
+      color: var(--ink); line-height: 1;
+      padding: 2px 6px; border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.10);
+      white-space: nowrap;
+    }
+    .radial-node.active .coin-disc {
+      background: linear-gradient(180deg, #5B63F6 0%, #3730A3 100%);
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.28), 0 10px 22px rgba(67, 56, 202, 0.44), inset 0 2px 0 rgba(255, 255, 255, 0.42);
+      transform: scale(1.08);
+    }
+    .radial-node.active span {
+      background: var(--accent-solid); color: #FFFFFF; border-color: transparent;
     }
 
     .radial-corner-bar {
-      position: fixed; left: 16px; top: 324px;
+      position: fixed; left: 16px; top: calc(318px + env(safe-area-inset-top, 0px));
       display: flex; align-items: center; gap: 7px; flex-wrap: wrap; max-width: calc(100vw - 32px);
-      z-index: 6;
+      z-index: 16;
     }
     .radial-corner-hint {
-      padding: 6px 11px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.86); color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-size: 10.8px; font-weight: 800; pointer-events: none;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 11px; font-weight: 800; pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
     .radial-sfx-pill {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 11px; border-radius: 999px; cursor: pointer;
-      background: rgba(15, 23, 42, 0.90); color: #34D399;
-      border: 1.5px solid rgba(52, 211, 153, 0.55);
-      font-size: 10.8px; font-weight: 850;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      background: rgba(15, 23, 42, 0.92); color: #34D399;
+      border: 1.5px solid rgba(52, 211, 153, 0.58);
+      font-size: 11px; font-weight: 850;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
-    .radial-sfx-pill.muted {
-      color: #94A3B8; border-color: rgba(148, 163, 184, 0.45);
-    }
+    .radial-sfx-pill.muted { color: #94A3B8; border-color: rgba(148, 163, 184, 0.45); }
 
     /* =========================================================================
        GHOST CAMERA VIEWFINDER OVERLAY (SHOOT WITH LIVE SAMPLE BLUEPRINT)
@@ -819,6 +899,508 @@
     .toast { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--ink); color: var(--bg); font-size: 12.2px; font-weight: 800; padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all 150ms ease; z-index: 170; max-width: 90vw; text-align: center; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.30); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* =========================================================================
+       OBSIDIAN PRO & LUMINOUS AURORA — HIGH-CONTRAST GLOWING BORDERS & 3D DEPTH
+       ========================================================================= */
+    body[data-ui-theme="obsidian"] .card,
+    body[data-ui-theme="aurora"] .card,
+    body[data-ui-theme="obsidian"] .studio-brief-strip,
+    body[data-ui-theme="aurora"] .studio-brief-strip {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    body[data-ui-theme="obsidian"] .card,
+    body[data-ui-theme="obsidian"] .studio-brief-strip {
+      border-color: rgba(165, 180, 252, 0.32);
+    }
+    body[data-ui-theme="aurora"] .card,
+    body[data-ui-theme="aurora"] .studio-brief-strip {
+      border-color: rgba(253, 184, 144, 0.40);
+    }
+
+    /* Recessed dark matte input wells with luminous focus halo */
+    body[data-ui-theme="obsidian"] .field,
+    body[data-ui-theme="obsidian"] .select-pill,
+    body[data-ui-theme="obsidian"] .voice-select {
+      background: #0D111C;
+      border-color: rgba(165, 180, 252, 0.36);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.54), 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    body[data-ui-theme="obsidian"] .field:focus,
+    body[data-ui-theme="obsidian"] .select-pill:focus,
+    body[data-ui-theme="obsidian"] .voice-select:focus {
+      border-color: #B4C2FF;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.54), 0 0 0 3px rgba(129, 140, 248, 0.26);
+    }
+
+    body[data-ui-theme="aurora"] .field,
+    body[data-ui-theme="aurora"] .select-pill,
+    body[data-ui-theme="aurora"] .voice-select {
+      background: rgba(18, 13, 38, 0.88);
+      border-color: rgba(253, 184, 144, 0.44);
+      box-shadow: inset 0 2px 8px rgba(6, 3, 18, 0.58), 0 1px 0 rgba(255, 230, 240, 0.08);
+    }
+    body[data-ui-theme="aurora"] .field:focus,
+    body[data-ui-theme="aurora"] .select-pill:focus,
+    body[data-ui-theme="aurora"] .voice-select:focus {
+      border-color: #FDBA90;
+      box-shadow: inset 0 2px 8px rgba(6, 3, 18, 0.58), 0 0 0 3px rgba(251, 146, 60, 0.26);
+    }
+
+    /* Sculpted 3D Segmented Tabs (Daily / Viral Remix) & Welcome Theme Switcher */
+    body[data-ui-theme="obsidian"] .seg,
+    body[data-ui-theme="obsidian"] .theme-pills-3 {
+      background: #0D111C;
+      border-color: rgba(165, 180, 252, 0.44);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+    body[data-ui-theme="obsidian"] .seg-btn.active,
+    body[data-ui-theme="obsidian"] .theme-pill-btn.active {
+      background: linear-gradient(180deg, #323D60 0%, #202840 100%);
+      border-color: #B4C2FF;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    body[data-ui-theme="aurora"] .seg,
+    body[data-ui-theme="aurora"] .theme-pills-3 {
+      background: rgba(18, 13, 38, 0.90);
+      border-color: rgba(253, 184, 144, 0.54);
+      box-shadow: inset 0 2px 7px rgba(6, 3, 18, 0.60);
+    }
+    body[data-ui-theme="aurora"] .seg-btn.active,
+    body[data-ui-theme="aurora"] .theme-pill-btn.active {
+      background: linear-gradient(100deg, rgba(255, 152, 104, 0.90) 0%, rgba(236, 72, 153, 0.88) 58%, rgba(139, 92, 246, 0.92) 100%);
+      border-color: rgba(255, 232, 218, 0.80);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.42), inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    /* 3D Physical Press & Tactile Lift for Primary & Secondary Buttons */
+    .btn-primary {
+      border-color: rgba(255, 255, 255, 0.22);
+      transition: transform var(--ease), box-shadow var(--ease), filter var(--ease);
+    }
+    .btn-primary:active {
+      transform: translateY(1.5px) scale(0.985);
+      filter: brightness(0.96);
+    }
+    body[data-ui-theme="obsidian"] .btn-primary {
+      border-color: rgba(255, 255, 255, 0.78);
+    }
+    body[data-ui-theme="aurora"] .btn-primary {
+      border-color: rgba(255, 224, 212, 0.58);
+    }
+    body[data-ui-theme="obsidian"] .shot-act-btn,
+    body[data-ui-theme="aurora"] .shot-act-btn,
+    body[data-ui-theme="obsidian"] .region-btn,
+    body[data-ui-theme="aurora"] .region-btn,
+    body[data-ui-theme="obsidian"] .haptic-btn,
+    body[data-ui-theme="aurora"] .haptic-btn {
+      box-shadow: var(--shadow-3d-pill);
+    }
+    body[data-ui-theme="obsidian"] .haptic-btn.active,
+    body[data-ui-theme="aurora"] .haptic-btn.active,
+    body[data-ui-theme="obsidian"] .engine-tab-btn.active,
+    body[data-ui-theme="aurora"] .engine-tab-btn.active {
+      box-shadow: var(--cta-shadow);
+    }
+
+    /* High-Fi Glowing Storyboard Shot Cards */
+    body[data-ui-theme="obsidian"] .shot-card {
+      background: linear-gradient(170deg, rgba(35, 42, 64, 0.96) 0%, rgba(20, 25, 40, 0.98) 100%);
+      border-color: rgba(165, 180, 252, 0.54);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48), 0 0 12px rgba(129, 140, 248, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 0.14);
+    }
+    body[data-ui-theme="obsidian"] .shot-box {
+      background: linear-gradient(180deg, rgba(18, 24, 42, 0.96) 0%, rgba(11, 14, 24, 0.98) 100%);
+      border-color: rgba(165, 180, 252, 0.36);
+    }
+    body[data-ui-theme="obsidian"] .shot-guide-pill {
+      background: linear-gradient(180deg, #6366F1 0%, #4338CA 100%);
+      color: #FFFFFF;
+      border-color: rgba(199, 210, 254, 0.64);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    body[data-ui-theme="aurora"] .shot-card {
+      background: linear-gradient(170deg, rgba(56, 45, 98, 0.94) 0%, rgba(30, 23, 58, 0.96) 100%);
+      border-color: rgba(253, 184, 144, 0.66);
+      box-shadow: 0 8px 22px rgba(8, 4, 24, 0.52), 0 0 16px rgba(251, 146, 60, 0.20), inset 0 1.5px 0 rgba(255, 236, 245, 0.20);
+    }
+    body[data-ui-theme="aurora"] .shot-box {
+      background: linear-gradient(180deg, rgba(36, 28, 70, 0.92) 0%, rgba(20, 15, 42, 0.96) 100%);
+      border-color: rgba(253, 184, 144, 0.40);
+    }
+    body[data-ui-theme="aurora"] .shot-guide-pill {
+      background: linear-gradient(95deg, #FF9868 0%, #EC4899 54%, #8B5CF6 100%);
+      color: #FFFFFF;
+      border-color: rgba(255, 236, 224, 0.58);
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+
+    /* High-Contrast Active Dock Pill, Bottom Sheets & Corner Radial Coins */
+    body[data-ui-theme="obsidian"] .dock-btn.active {
+      border-color: rgba(165, 180, 252, 0.68);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    body[data-ui-theme="aurora"] .dock-btn.active {
+      border-color: rgba(253, 184, 144, 0.74);
+      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+    body[data-ui-theme="obsidian"] .modal,
+    body[data-ui-theme="aurora"] .modal {
+      box-shadow: 0 -18px 52px rgba(0, 0, 0, 0.62), inset 0 1.5px 0 rgba(255, 255, 255, 0.16);
+    }
+    body[data-ui-theme="obsidian"] .radial-node span,
+    body[data-ui-theme="aurora"] .radial-node span {
+      background: var(--surface);
+      border-color: var(--pill-border);
+      color: #FFFFFF;
+    }
+    body[data-ui-theme="obsidian"] .radial-node.active .coin-disc {
+      background: linear-gradient(180deg, #818CF8 0%, #4F46E5 100%);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.34), 0 10px 24px rgba(99, 102, 241, 0.54), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+    }
+    body[data-ui-theme="aurora"] .radial-node.active .coin-disc {
+      background: linear-gradient(135deg, #FF9868 0%, #EC4899 55%, #8B5CF6 100%);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.32), 0 10px 26px rgba(236, 72, 153, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.48);
+    }
+
+
+    /* =========================================================================
+       ROYAL FARMAAN ("KNOW ABOUT THIS APP") — ROLLED TRIGGER + UNROLLING SCROLL
+       ========================================================================= */
+    @keyframes farmaanEdgeAppeal {
+      0%, 100% {
+        box-shadow:
+          0 6px 18px rgba(146, 98, 22, 0.24),
+          0 0 10px rgba(245, 188, 66, 0.42),
+          inset 0 1.5px 0 rgba(255, 250, 226, 0.85),
+          inset 0 -2px 0 rgba(133, 77, 14, 0.28);
+        border-color: rgba(217, 159, 43, 0.82);
+      }
+      50% {
+        box-shadow:
+          0 8px 24px rgba(180, 118, 20, 0.36),
+          0 0 22px rgba(251, 198, 72, 0.88),
+          0 0 4px 2px rgba(253, 224, 130, 0.52),
+          inset 0 1.5px 0 rgba(255, 252, 236, 0.98),
+          inset 0 -2px 0 rgba(133, 77, 14, 0.34);
+        border-color: #F6C85F;
+      }
+    }
+    @keyframes farmaanEdgeBlink {
+      0%, 100% { opacity: 0.14; transform: translateY(-4px); }
+      50% { opacity: 0.92; transform: translateY(5px); }
+    }
+    @keyframes diamondSheen {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .farmaan-trigger-wrap {
+      width: calc(100% - 34px);
+      margin: 2px auto 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Ornate Golden Wooden Finials on Left & Right of the Rolled Royal Tab */
+    .farmaan-knob {
+      width: 14px; height: 22px; flex-shrink: 0;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #FDE68A 0%, #C88A22 48%, #78480C 100%);
+      border: 1px solid rgba(255, 242, 194, 0.72);
+      box-shadow: 0 3px 8px rgba(84, 46, 8, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      position: relative; z-index: 2;
+    }
+    .farmaan-knob.left { margin-right: -4px; border-radius: 8px 3px 3px 8px; }
+    .farmaan-knob.right { margin-left: -4px; border-radius: 3px 8px 8px 3px; }
+
+    .farmaan-tab-btn {
+      flex: 1;
+      position: relative; z-index: 3;
+      border: 1.8px solid #D99F2B;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      background: linear-gradient(180deg, #FFF7DC 0%, #F4DF9D 52%, #E1BD65 100%);
+      animation: farmaanEdgeAppeal 2.4s ease-in-out infinite;
+      transition: transform 150ms ease;
+    }
+    .farmaan-tab-btn:active { transform: scale(0.975); }
+    body[data-ui-theme="obsidian"] .farmaan-tab-btn,
+    body[data-ui-theme="aurora"] .farmaan-tab-btn {
+      background: linear-gradient(180deg, #3D2B12 0%, #261A0A 52%, #191005 100%);
+    }
+    .farmaan-tab-seal {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+      background: radial-gradient(circle at 35% 30%, #EF4444 0%, #991B1B 68%, #5F0F14 100%);
+      border: 1.2px solid #FDE68A;
+      box-shadow: 0 2px 6px rgba(127, 29, 29, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #FEF3C7; font-size: 10px; font-weight: 900;
+    }
+    .farmaan-tab-text {
+      font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      font-size: 13.8px; font-weight: 900; letter-spacing: 0.4px;
+      background: linear-gradient(180deg, #7C4A03 0%, #B87B14 45%, #5C3402 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(255, 250, 224, 0.8));
+    }
+    body[data-ui-theme="obsidian"] .farmaan-tab-text,
+    body[data-ui-theme="aurora"] .farmaan-tab-text {
+      background: linear-gradient(180deg, #FFF7CC 0%, #F7C852 50%, #C6861B 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.72));
+    }
+
+    /* FULL-SCREEN BLURRED OVERLAY FOR UNROLLED FARMAAN */
+    .farmaan-overlay {
+      position: fixed; inset: 0; z-index: 165;
+      background: rgba(12, 8, 5, 0.56);
+      backdrop-filter: blur(11px); -webkit-backdrop-filter: blur(11px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 0 calc(16px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+    .farmaan-overlay.open { display: flex; }
+    .farmaan-overlay.visible { opacity: 1; }
+
+    /* Farmaan Container — Slightly narrower on BOTH left & right than top/bottom cards! */
+    .farmaan-shell {
+      width: min(calc(100vw - 54px), 444px);
+      max-height: calc(100dvh - 34px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Carved Golden Royal Rollers (Top & Bottom) */
+    .farmaan-roller {
+      width: calc(100% + 22px);
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFF4C2 0%, #D99B2B 34%, #8E560E 78%, #543006 100%);
+      border: 1.5px solid rgba(255, 243, 196, 0.78);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.52), inset 0 2px 2px rgba(255, 255, 255, 0.62);
+      position: relative;
+      z-index: 6;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px;
+      flex-shrink: 0;
+    }
+    .farmaan-roller::before,
+    .farmaan-roller::after {
+      content: "";
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 14px; height: 34px; border-radius: 7px;
+      background: linear-gradient(180deg, #FEF08A 0%, #B87412 52%, #5C3406 100%);
+      border: 1px solid rgba(255, 243, 196, 0.72);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+    .farmaan-roller::before { left: -7px; }
+    .farmaan-roller::after { right: -7px; }
+    .farmaan-roller.bottom {
+      cursor: pointer;
+      height: 26px;
+      margin-top: -4px;
+    }
+    .farmaan-roller.top {
+      margin-bottom: -4px;
+    }
+    .farmaan-roller-btn {
+      background: rgba(54, 28, 4, 0.52);
+      border: 1px solid rgba(254, 240, 138, 0.58);
+      color: #FEF3C7;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 10px; font-weight: 800;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+
+    /* UNROLLING PARCHMENT BODY: SLOW ROYAL UNROLL (~1.25s), FAST "SARAAK SE" ROLL-IN (~300ms)! */
+    .farmaan-parchment-window {
+      width: 100%;
+      position: relative;
+      height: 0px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at top center, rgba(255, 252, 235, 0.75) 0%, rgba(255, 252, 235, 0) 60%),
+        linear-gradient(90deg, #D9B05B 0%, #F7E7B4 7%, #FCF4D4 50%, #F7E7B4 93%, #D9B05B 100%);
+      box-shadow:
+        0 24px 56px rgba(0, 0, 0, 0.62),
+        inset 0 18px 20px -14px rgba(84, 42, 6, 0.52),
+        inset 0 -18px 20px -14px rgba(84, 42, 6, 0.52);
+      transition: height 1280ms cubic-bezier(0.20, 0.86, 0.28, 1);
+      will-change: height;
+    }
+    .farmaan-overlay.unrolled .farmaan-parchment-window {
+      height: calc(100dvh - 102px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    }
+    /* Fast "Saraak Se" spring roll-up when closing! */
+    .farmaan-overlay.rolling-in .farmaan-parchment-window {
+      height: 0px !important;
+      transition: height 310ms cubic-bezier(0.58, 0.04, 0.84, 0.24) !important;
+    }
+
+    /* Ornate Crimson & Gold Side Borders Inside Parchment (Like video_1.mp4!) */
+    .farmaan-parchment-window::before,
+    .farmaan-parchment-window::after {
+      content: "";
+      position: absolute; top: 0; bottom: 0; width: 7px; z-index: 4; pointer-events: none;
+      background: repeating-linear-gradient(
+        180deg,
+        #8B1D24 0px, #8B1D24 10px,
+        #D49A2A 10px, #D49A2A 15px,
+        #FAF0C8 15px, #FAF0C8 18px
+      );
+      opacity: 0.82;
+    }
+    .farmaan-parchment-window::before { left: 6px; border-right: 1px solid #B57B18; }
+    .farmaan-parchment-window::after { right: 6px; border-left: 1px solid #B57B18; }
+
+    /* Dual-Side Subtle Blinking Scroll Indicators (NO "Scroll" Word — Pure Visual Shimmer!) */
+    .farmaan-edge-blink {
+      position: absolute; bottom: 18px; z-index: 5; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: opacity 280ms ease;
+    }
+    .farmaan-edge-blink.left { left: 16px; }
+    .farmaan-edge-blink.right { right: 16px; }
+    .farmaan-edge-blink.hidden { opacity: 0 !important; }
+    .farmaan-edge-blink span {
+      display: block; width: 7px; height: 7px;
+      border-right: 2px solid #9A5B0A;
+      border-bottom: 2px solid #9A5B0A;
+      transform: rotate(45deg);
+      box-shadow: 1px 1px 4px rgba(245, 188, 66, 0.72);
+      animation: farmaanEdgeBlink 1.85s ease-in-out infinite;
+    }
+    .farmaan-edge-blink span:nth-child(2) { animation-delay: 0.28s; }
+    .farmaan-edge-blink span:nth-child(3) { animation-delay: 0.56s; }
+
+    /* Scrollable Parchment Interior (Chrome-Like Smooth Vertical Reading) */
+    .farmaan-scroll-body {
+      position: relative; z-index: 2;
+      height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 26px 34px;
+      color: #462606;
+    }
+    .farmaan-scroll-body::-webkit-scrollbar { width: 3px; }
+    .farmaan-scroll-body::-webkit-scrollbar-thumb { background: rgba(154, 91, 10, 0.35); border-radius: 99px; }
+
+    .farmaan-crest {
+      text-align: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px double rgba(154, 91, 10, 0.45);
+    }
+    .farmaan-emblem {
+      font-size: 16px; color: #8B1D24; letter-spacing: 5px; margin-bottom: 4px;
+    }
+    /* Golden Embossed Royal Headings */
+    .farmaan-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      font-size: 22px; font-weight: 900; letter-spacing: 0.5px;
+      background: linear-gradient(180deg, #B57A10 0%, #7C4704 48%, #D49B2A 82%, #6B3C02 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(255, 252, 232, 0.92)) drop-shadow(0 2px 3px rgba(84, 46, 8, 0.25));
+    }
+    .farmaan-sub {
+      margin-top: 4px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11.6px; font-weight: 700; font-style: italic;
+      color: #7A480B;
+    }
+
+    .farmaan-list {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .farmaan-item {
+      position: relative;
+      padding: 10px 12px 10px 30px;
+      border-radius: 11px;
+      background: rgba(255, 250, 230, 0.62);
+      border: 1px solid rgba(180, 126, 26, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 6px rgba(102, 58, 8, 0.08);
+    }
+    .farmaan-item::before {
+      content: "\2726";
+      position: absolute; left: 10px; top: 10px;
+      font-size: 13px; color: #9A1B24;
+      text-shadow: 0 1px 0 rgba(255, 245, 204, 0.9);
+    }
+    .farmaan-item-hd {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13.4px; font-weight: 900; letter-spacing: 0.15px;
+      margin-bottom: 3px;
+      background: linear-gradient(180deg, #9A6108 0%, #5E3402 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(255, 251, 230, 0.85));
+    }
+    .farmaan-item-body {
+      font-size: 12.1px; line-height: 1.48; font-weight: 600;
+      color: #4F2D08;
+    }
+
+    /* DIAMOND-ENGRAVED BOLD DEVELOPER THANK YOU PLAQUE AT THE END OF FARMAAN */
+    .farmaan-diamond-note {
+      margin-top: 18px;
+      padding: 16px 14px;
+      border-radius: 14px;
+      text-align: center;
+      background: linear-gradient(145deg, #1E1B2E 0%, #2B2440 50%, #151224 100%);
+      border: 1.8px solid #E5D4A1;
+      box-shadow:
+        0 10px 26px rgba(24, 16, 40, 0.34),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+    .farmaan-diamond-icon {
+      font-size: 15px; letter-spacing: 6px; color: #E2E8F0;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 18px rgba(186, 230, 253, 0.65);
+      margin-bottom: 6px;
+    }
+    .farmaan-diamond-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14.2px; font-weight: 900; line-height: 1.48; letter-spacing: 0.25px;
+      background: linear-gradient(110deg, #CBD5E1 0%, #FFFFFF 28%, #BAE6FD 48%, #FFFFFF 68%, #E2E8F0 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: diamondSheen 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.85));
+    }
+    .farmaan-diamond-thanks {
+      margin-top: 8px;
+      font-size: 12.6px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase;
+      color: #FDE68A;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+    .farmaan-close-hint {
+      margin-top: 10px;
+      font-size: 10.2px; font-weight: 700; color: rgba(226, 232, 240, 0.72);
+    }
+
     /* DESKTOP SIDEBAR */
     .pc-sidebar, .pc-studio-right, .pc-only-card { display: none; }
     @media (min-width: 960px) {
@@ -864,7 +1446,7 @@
     <div>
       <div class="pc-side-brand">
         <div class="logo-hold-wrap" data-logo-hold title="Hold to switch Studio Mode">
-          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
+          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.remove()" />
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
           </div>
         </div>
@@ -894,7 +1476,7 @@
   <section id="screen-welcome" class="screen active">
     <div class="welcome-hero">
       <div class="welcome-orb-wrap">
-        <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
+        <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.remove()" />
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
         </div>
       </div>
@@ -923,6 +1505,16 @@
       <div class="sub" style="margin-top:8px">App UI stays clean in English. Scripts, captions &amp; AI Voice Coach follow this language.</div>
     </div>
 
+    <!-- ROYAL FARMAAN TRIGGER TAB ("KNOW ABOUT THIS APP") -->
+    <div class="farmaan-trigger-wrap">
+      <span class="farmaan-knob left" aria-hidden="true"></span>
+      <button id="openFarmaanBtn" type="button" class="farmaan-tab-btn tap" data-haptic="click">
+        <span class="farmaan-tab-seal" aria-hidden="true">&#10022;</span>
+        <span class="farmaan-tab-text">Know About This App</span>
+      </button>
+      <span class="farmaan-knob right" aria-hidden="true"></span>
+    </div>
+
     <button id="welcomeContinueBtn" type="button" class="btn btn-primary tap" data-haptic="click">Continue</button>
   </section>
 
@@ -931,7 +1523,7 @@
     <div class="hdr">
       <div class="brand">
         <div class="logo-hold-wrap" data-logo-hold title="Hold Logo to Switch Studio Mode">
-          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
+          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.remove()" />
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
           </div>
         </div>
@@ -1163,7 +1755,7 @@
     <div class="hdr">
       <div class="brand">
         <div class="logo-hold-wrap" data-logo-hold title="Hold Logo to Switch Studio Mode">
-          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
+          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.remove()" />
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
           </div>
         </div>
@@ -1277,7 +1869,7 @@
                 <option value="Kore">Kore &bull; Female</option>
                 <option value="Aoede">Aoede &bull; Soft</option>
               </select>
-              <button id="genAiVoiceBtn" type="button" class="voice-ai-btn tap" data-haptic="click">AI Voice</button>
+              <button id="genAiVoiceBtn" type="button" class="voice-ai-btn tap" data-haptic="click"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/></svg><span id="genAiVoiceLbl">AI Voice</span></button>
               <button id="recordVoiceBtn" type="button" class="voice-icon-btn mic tap" data-haptic="click" title="Record My Voice">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
                 <span id="recordVoiceTxt" style="display:none"></span>
@@ -1373,7 +1965,7 @@
     <div class="hdr">
       <div class="brand">
         <div class="logo-hold-wrap" data-logo-hold title="Hold Logo to Switch Studio Mode">
-          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
+          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.remove()" />
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
           </div>
         </div>
@@ -1415,7 +2007,7 @@
     <div class="hdr">
       <div class="brand">
         <div class="logo-hold-wrap" data-logo-hold title="Hold Logo to Switch Studio Mode">
-          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onerror="this.remove()" />
+          <div class="logo-mark"><img class="brand-icon-img" src="icon.png" alt="AppReel AI" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.remove()" />
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
           </div>
         </div>
@@ -1481,58 +2073,117 @@
   <!-- FLOATING PILL DOCK -->
   <div id="pillDockWrap" class="dock-wrap">
     <nav class="dock">
-      <button type="button" class="dock-btn active" data-tab="setup" data-haptic="tab"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Setup</span></button>
-      <button type="button" class="dock-btn" data-tab="today" data-haptic="tab"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20"/><path d="M8 4l2 4"/><path d="M14 4l2 4"/></svg><span>Studio</span></button>
-      <button type="button" class="dock-btn" data-tab="preview" data-haptic="tab"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>Preview</span></button>
-      <button type="button" class="dock-btn" data-tab="saved" data-haptic="tab"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Saved</span></button>
+      <button type="button" class="dock-btn active" data-tab="setup" data-haptic="tab"><svg viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2" fill="var(--surface)"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Setup</span></button>
+      <button type="button" class="dock-btn" data-tab="today" data-haptic="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.22"/><path d="M2.5 9h19" stroke-width="2"/><path d="M7.5 4.5L10 9M13.5 4.5L16 9" stroke-width="2"/></svg><span>Studio</span></button>
+      <button type="button" class="dock-btn" data-tab="preview" data-haptic="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity="0.18"/><polygon points="10,8 16.5,12 10,16" fill="currentColor" stroke="none"/></svg><span>Preview</span></button>
+      <button type="button" class="dock-btn" data-tab="saved" data-haptic="tab"><svg viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Saved</span></button>
     </nav>
   </div>
 
   <!-- =========================================================================
-       TOP-LEFT CORNER QUARTER-CIRCLE DOMINO RADIAL SWITCHER (REVOLVER FAN)
+       TRUE SLOW-MO 5-BLADE DOMINO FOLDING REVOLVER FAN (TOP-LEFT CORNER PIVOT)
        ========================================================================= -->
   <div id="radialModeModal" class="radial-overlay">
-    <div class="radial-corner-fan" id="radialWheel">
-      <!-- Crisp Quarter-Circle Arc Ring & Spokes SVG (Matching User's Pen Sketch & Preview!) -->
-      <svg class="radial-arc-svg" viewBox="0 0 312 312" aria-hidden="true">
+    <div class="radial-fan-stage" id="radialWheel">
+      <!-- Upright Inner Curved Band ("Hold Logo • Switch Mode") -->
+      <svg class="radial-inner-ring" viewBox="0 0 332 332" aria-hidden="true">
         <defs>
-          <path id="holdArcPath" d="M 148 36 A 116 116 0 0 1 36 148" />
+          <!-- Counter-clockwise bottom-left (38,148) to top-right (148,38) so text reads 100% UPRIGHT! -->
+          <path id="holdArcPathUpright" d="M 38 148 A 110 110 0 0 0 148 38" />
         </defs>
-        <path d="M 36 36 L 244 62 M 36 36 L 222 126 M 36 36 L 182 184 M 36 36 L 122 226 M 36 36 L 56 246" stroke="var(--pill-border)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55" />
-        <circle cx="36" cy="36" r="118" fill="none" stroke="var(--pill-border)" stroke-width="1.5" opacity="0.5" />
-        <circle cx="36" cy="36" r="214" fill="none" stroke="var(--pill-border)" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.45" />
-        <text fill="var(--muted)" font-size="10.5" font-weight="800" letter-spacing="0.4">
-          <textPath href="#holdArcPath" startOffset="50%" text-anchor="middle">SWITCH STUDIO MODE</textPath>
+        <path d="M 16 164 A 148 148 0 0 0 164 16 L 164 38 A 126 126 0 0 1 38 164 Z" fill="var(--surface)" fill-opacity="0.92" stroke="var(--blade-div)" stroke-width="1.3" />
+        <circle cx="48" cy="136" r="4" fill="var(--accent)" />
+        <circle cx="136" cy="48" r="4" fill="var(--accent)" />
+        <text fill="var(--ink-2)" font-size="10.2" font-weight="800" letter-spacing="0.35">
+          <textPath href="#holdArcPathUpright" startOffset="50%" text-anchor="middle">Hold Logo &bull; Switch Mode</textPath>
         </text>
       </svg>
 
-      <!-- Corner Hub (Tap to close) -->
+      <!-- Anchor Hub (Tap to close) -->
       <div class="radial-corner-hub" id="radialCornerHub" title="Close Mode Fan">
         <img src="icon.png" alt="AppReel AI" onerror="this.style.display='none'" />
       </div>
 
-      <!-- 5 Domino Arc Nodes curving from Top-Right (8°) to Bottom-Left (83°) around (36, 36) -->
-      <button type="button" class="radial-node active" data-step="0" data-pick-mode="app" data-haptic="click" style="left:244px;top:62px">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        <span>App</span>
-      </button>
-      <button type="button" class="radial-node" data-step="1" data-pick-mode="product" data-haptic="click" style="left:222px;top:126px">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <span>Product</span>
-      </button>
-      <button type="button" class="radial-node" data-step="2" data-pick-mode="creator" data-haptic="click" style="left:182px;top:184px">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-        <span>Creator</span>
-      </button>
-      <button type="button" class="radial-node" data-step="3" data-pick-mode="shop" data-haptic="click" style="left:122px;top:226px">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span>Shop</span>
-      </button>
-      <button type="button" class="radial-node" data-step="4" data-pick-mode="faceless" data-haptic="click" style="left:56px;top:246px">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>Faceless</span>
-      </button>
+      <!-- BLADE 0: APP STUDIO (9 deg) -->
+      <div class="fan-blade" data-blade="0" style="--target-deg:9deg; --counter-deg:-9deg">
+        <svg class="fan-blade-svg" viewBox="0 0 284 94" aria-hidden="true"><defs><linearGradient id="bladeG0" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--blade-bg-1)" stop-opacity="0.98"/><stop offset="100%" stop-color="var(--blade-bg-2)" stop-opacity="0.95"/></linearGradient></defs><path d="M 80.9 33.6 L 274.3 1.6 A 278 278 0 0 1 274.3 92.4 L 80.9 60.4 A 82 82 0 0 0 80.9 33.6 Z" fill="url(#bladeG0)" stroke="var(--blade-div)" stroke-width="1.5"/><line x1="82" y1="60.4" x2="274.3" y2="92.4" stroke="var(--pill-border)" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <button type="button" class="radial-node active" data-pick-mode="app" data-haptic="click">
+          <div class="coin-disc">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.9"/>
+              <rect x="7.5" y="5" width="9" height="11.5" rx="1.2" fill="currentColor" fill-opacity="0.14"/>
+              <text x="12" y="13.2" text-anchor="middle" fill="currentColor" font-size="5.6" font-weight="900" font-family="sans-serif">APK</text>
+              <circle cx="12" cy="19" r="1.1" fill="currentColor"/>
+            </svg>
+          </div>
+          <span>App</span>
+        </button>
+      </div>
+
+      <!-- BLADE 1: PRODUCT STUDIO (27 deg) -->
+      <div class="fan-blade" data-blade="1" style="--target-deg:27deg; --counter-deg:-27deg">
+        <svg class="fan-blade-svg" viewBox="0 0 284 94" aria-hidden="true"><defs><linearGradient id="bladeG1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--blade-bg-1)" stop-opacity="0.98"/><stop offset="100%" stop-color="var(--blade-bg-2)" stop-opacity="0.95"/></linearGradient></defs><path d="M 80.9 33.6 L 274.3 1.6 A 278 278 0 0 1 274.3 92.4 L 80.9 60.4 A 82 82 0 0 0 80.9 33.6 Z" fill="url(#bladeG1)" stroke="var(--blade-div)" stroke-width="1.5"/><line x1="82" y1="60.4" x2="274.3" y2="92.4" stroke="var(--pill-border)" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <button type="button" class="radial-node" data-pick-mode="product" data-haptic="click">
+          <div class="coin-disc">
+            <svg viewBox="0 0 24 24" fill="none">
+              <polygon points="12,2.5 21,7.5 12,12.5 3,7.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <polygon points="3,7.5 12,12.5 12,21.5 3,16.5" fill="currentColor" fill-opacity="0.38" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <polygon points="21,7.5 12,12.5 12,21.5 21,16.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>Product</span>
+        </button>
+      </div>
+
+      <!-- BLADE 2: CREATOR STUDIO (45 deg) -->
+      <div class="fan-blade" data-blade="2" style="--target-deg:45deg; --counter-deg:-45deg">
+        <svg class="fan-blade-svg" viewBox="0 0 284 94" aria-hidden="true"><defs><linearGradient id="bladeG2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--blade-bg-1)" stop-opacity="0.98"/><stop offset="100%" stop-color="var(--blade-bg-2)" stop-opacity="0.95"/></linearGradient></defs><path d="M 80.9 33.6 L 274.3 1.6 A 278 278 0 0 1 274.3 92.4 L 80.9 60.4 A 82 82 0 0 0 80.9 33.6 Z" fill="url(#bladeG2)" stroke="var(--blade-div)" stroke-width="1.5"/><line x1="82" y1="60.4" x2="274.3" y2="92.4" stroke="var(--pill-border)" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <button type="button" class="radial-node" data-pick-mode="creator" data-haptic="click">
+          <div class="coin-disc">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="11" r="6.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="11" r="3" fill="currentColor"/>
+              <path d="M7.5 20.5h9l-1.5-3h-6l-1.5 3z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="17.5" cy="5.5" r="1.4" fill="currentColor"/>
+            </svg>
+          </div>
+          <span>Creator</span>
+        </button>
+      </div>
+
+      <!-- BLADE 3: LOCAL SHOP STUDIO (63 deg) -->
+      <div class="fan-blade" data-blade="3" style="--target-deg:63deg; --counter-deg:-63deg">
+        <svg class="fan-blade-svg" viewBox="0 0 284 94" aria-hidden="true"><defs><linearGradient id="bladeG3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--blade-bg-1)" stop-opacity="0.98"/><stop offset="100%" stop-color="var(--blade-bg-2)" stop-opacity="0.95"/></linearGradient></defs><path d="M 80.9 33.6 L 274.3 1.6 A 278 278 0 0 1 274.3 92.4 L 80.9 60.4 A 82 82 0 0 0 80.9 33.6 Z" fill="url(#bladeG3)" stroke="var(--blade-div)" stroke-width="1.5"/><line x1="82" y1="60.4" x2="274.3" y2="92.4" stroke="var(--pill-border)" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <button type="button" class="radial-node" data-pick-mode="shop" data-haptic="click">
+          <div class="coin-disc">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M3 9.5L5.2 4h13.6L21 9.5" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M3 9.5c0 1.4 1.1 2.5 2.5 2.5S8 10.9 8 9.5c0 1.4 1.1 2.5 2.5 2.5S13 10.9 13 9.5c0 1.4 1.1 2.5 2.5 2.5S18 10.9 18 9.5c0 1.4 1.1 2.5 2.5 2.5S21 10.9 21 9.5" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M5 12v8h14v-8" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="9.5" y="14.5" width="5" height="5.5" rx="0.8" fill="currentColor"/>
+            </svg>
+          </div>
+          <span>Shop</span>
+        </button>
+      </div>
+
+      <!-- BLADE 4: FACELESS STUDIO (81 deg) -->
+      <div class="fan-blade" data-blade="4" style="--target-deg:81deg; --counter-deg:-81deg">
+        <svg class="fan-blade-svg" viewBox="0 0 284 94" aria-hidden="true"><defs><linearGradient id="bladeG4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--blade-bg-1)" stop-opacity="0.98"/><stop offset="100%" stop-color="var(--blade-bg-2)" stop-opacity="0.95"/></linearGradient></defs><path d="M 80.9 33.6 L 274.3 1.6 A 278 278 0 0 1 274.3 92.4 L 80.9 60.4 A 82 82 0 0 0 80.9 33.6 Z" fill="url(#bladeG4)" stroke="var(--blade-div)" stroke-width="1.5"/><line x1="82" y1="60.4" x2="274.3" y2="92.4" stroke="var(--pill-border)" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <button type="button" class="radial-node" data-pick-mode="faceless" data-haptic="click">
+          <div class="coin-disc">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 10.5h16l-2-5.5c-.4-1-1.3-1.5-2.3-1.3L12 4.5 8.3 3.7C7.3 3.5 6.4 4 6 5l-2 5.5z" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <circle cx="8.5" cy="15.5" r="3" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="15.5" cy="15.5" r="3" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M11.5 15.5h1" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span>Faceless</span>
+        </button>
+      </div>
     </div>
+
     <div class="radial-corner-bar">
       <div class="radial-corner-hint">Tap mode to lock UI</div>
       <button type="button" id="radialSfxToggleBtn" class="radial-sfx-pill tap" data-haptic="pill" title="Mute / Unmute Revolver SFX">
@@ -1850,6 +2501,72 @@
           <button id="igCancelBtn" type="button" class="btn btn-ghost btn-sm tap" data-haptic="pill" style="color:var(--muted)">Cancel &amp; Check API Keys</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ROYAL FARMAAN SCROLL OVERLAY (SLOW-MO UNROLL + PIANO BGM + FAST ROLL-IN)
+       ========================================================================= -->
+  <div id="royalFarmaanModal" class="farmaan-overlay" role="dialog" aria-modal="true" aria-label="About AppReel AI">
+    <div class="farmaan-shell" id="royalFarmaanShell">
+      <!-- Top Carved Golden Roller -->
+      <div class="farmaan-roller top">
+        <button type="button" id="farmaanBgmBtn" class="farmaan-roller-btn tap" data-haptic="pill" title="Toggle Piano BGM">&#9835; Piano On</button>
+        <button type="button" id="farmaanCloseTopBtn" class="farmaan-roller-btn tap" data-haptic="pill">Roll Up &times;</button>
+      </div>
+
+      <!-- Unrolling Antique Parchment Window -->
+      <div class="farmaan-parchment-window" id="farmaanParchmentWin">
+        <!-- Dual-Side Subtle Blinking Scroll Indicators (ZERO text, pure gentle animation!) -->
+        <div class="farmaan-edge-blink left" id="farmaanBlinkL" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="farmaan-edge-blink right" id="farmaanBlinkR" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <div class="farmaan-scroll-body" id="farmaanScrollBody">
+          <div class="farmaan-crest">
+            <div class="farmaan-emblem">&#10022; &#9813; &#10022;</div>
+            <h2 class="farmaan-title">Royal Charter of AppReel AI</h2>
+            <div class="farmaan-sub">Everything Crafted Inside Your Universal Director Studio</div>
+          </div>
+
+          <ul class="farmaan-list">
+            <li class="farmaan-item">
+              <div class="farmaan-item-hd">1. Five-Mode Director Studio (Hold Logo)</div>
+              <div class="farmaan-item-body">Press &amp; hold the circular AppReel logo anytime to unfold the 5-blade revolver fan and lock the entire workspace for <b>App (.APK)</b>, <b>Product / D2C</b>, <b>Personal Creator</b>, <b>Local Shop</b>, or <b>Faceless Story</b> reels.</div>
+            </li>
+            <li class="farmaan-item">
+              <div class="farmaan-item-hd">2. Smart .APK Scanner &amp; Local UI Vault</div>
+              <div class="farmaan-item-body">Upload your Android <b>.APK</b> once to extract real app features, tabs &amp; identity. Drop screenshots into your local <b>UI Screen Vault</b> so AI vision tags them and auto-matches exact screens to every daily script.</div>
+            </li>
+            <li class="farmaan-item">
+              <div class="farmaan-item-hd">3. Viral Reference Cloner (Remix Mode)</div>
+              <div class="farmaan-item-body">Upload any viral clip or paste a YouTube Short link. AI studies pacing, hook timing &amp; whether narration or visual-only SFX fits best — building original, copyright-safe shot blueprints.</div>
+            </li>
+            <li class="farmaan-item">
+              <div class="farmaan-item-hd">4. Ghost Guide Camera &amp; Gemini AI Voice Coach</div>
+              <div class="farmaan-item-body">Shoot straight inside the app with live translucent pose &amp; framing overlays while an expressive AI Director coaches every shot in your chosen regional or global language.</div>
+            </li>
+            <li class="farmaan-item">
+              <div class="farmaan-item-hd">5. Expressive Human Voices &amp; 9:16 HD Render</div>
+              <div class="farmaan-item-body">Generate lifelike narration (Gemini TTS, Sarvam Indian Voices, Live Mic, or MP3), pick <b>Saver (&#8377;0 Free)</b>, <b>Creator</b>, or <b>Iconic Pro</b> tiers, and export 9:16 HD reels locally on-device or via cloud waterfall.</div>
+            </li>
+            <li class="farmaan-item">
+              <div class="farmaan-item-hd">6. Three Luxury Themes &amp; 100% Private PC Studio</div>
+              <div class="farmaan-item-body">Switch smoothly between <b>Daylight Pearl</b>, <b>Obsidian Pro</b>, and <b>Luminous Aurora</b> with pressure-tuned haptics, mechanical revolver SFX, and a standalone widescreen PC Desktop Studio.</div>
+            </li>
+          </ul>
+
+          <!-- DIAMOND-ENGRAVED BOLD DEVELOPER THANK YOU NOTE -->
+          <div class="farmaan-diamond-note" id="farmaanDiamondNote">
+            <div class="farmaan-diamond-icon">&#9670; &#10022; &#9670;</div>
+            <div class="farmaan-diamond-text">Lots of Love From Developer To Everyone For Giving Our App A Try</div>
+            <div class="farmaan-diamond-thanks">&#10022; Thank You &#10022;</div>
+            <div class="farmaan-close-hint" id="farmaanAutoCloseTxt">Tap roller to roll back up</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Carved Golden Roller (Tap anytime to zip-roll up "Saraak Se!") -->
+      <div class="farmaan-roller bottom" id="farmaanBottomRoller" title="Tap to Roll Up"></div>
     </div>
   </div>
 
@@ -2975,7 +3692,7 @@
       const genVoiceBtn = document.getElementById('genAiVoiceBtn');
       if (genVoiceBtn) {
         genVoiceBtn.disabled = voiceGenBusy;
-        genVoiceBtn.textContent = voiceGenBusy ? 'Working...' : (sessionAudio && sessionAudio.source === 'ai' ? 'Regen Voice' : 'AI Voice');
+        const gvLbl = document.getElementById('genAiVoiceLbl'); if (gvLbl) gvLbl.textContent = voiceGenBusy ? 'Working...' : (sessionAudio && sessionAudio.source === 'ai' ? 'Regen' : 'AI Voice');
       }
 
       const audioTxt = document.getElementById('audioBtnText');
@@ -4300,10 +5017,11 @@
       const allowed = ['daylight', 'obsidian', 'aurora'];
       const th = allowed.includes(state.uiTheme) ? state.uiTheme : 'daylight';
       const calm = (state.uiMotion === 'calm');
+      document.documentElement.setAttribute('data-ui-theme', th);
       document.body.setAttribute('data-ui-theme', th);
       document.body.classList.toggle('calm-motion', calm);
       const metaC = document.getElementById('metaThemeColor');
-      if (metaC) metaC.setAttribute('content', th === 'daylight' ? '#F6F5F1' : (th === 'aurora' ? '#15112B' : '#0D1018'));
+      if (metaC) metaC.setAttribute('content', th === 'daylight' ? '#F4F5F8' : (th === 'aurora' ? '#140F2A' : '#090C14'));
       document.querySelectorAll('[data-set-theme]').forEach(b => {
         const isAct = b.getAttribute('data-set-theme') === th;
         b.classList.toggle('active', isAct);
@@ -4440,150 +5158,164 @@
     }
 
     // =========================================================================
-    // REALISTIC COWBOY REVOLVER CYLINDER SPIN ("TCHK-KRRRRR-CLACK!") SFX ENGINE
-    // Physical-Modeled Hardened Steel Modal Synthesis + Mute Toggle (0 KB, 0 Lag)
+    // FINE-TUNED COWBOY REVOLVER COLT-STEEL RATCHET SFX + WEIGHTED 5-BLADE FAN
+    // Dry cold-steel pawl scrape + crisp 2-stage mechanical click (ZERO beep!)
     // =========================================================================
     let sfxAudioCtx = null;
     let sfxMasterBus = null;
-    let sfxClickNoiseBuf = null;
+    let sfxMetalNoiseBuf = null;
+    let sfxPaperNoiseBuf = null;
+    let radialUnfoldTimers = [];
 
     function getSfxAudioChain() {
       try {
         if (!sfxAudioCtx) {
           sfxAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
           const comp = sfxAudioCtx.createDynamicsCompressor();
-          comp.threshold.value = -14;
-          comp.knee.value = 12;
+          comp.threshold.value = -10;
+          comp.knee.value = 8;
           comp.ratio.value = 6;
-          comp.attack.value = 0.001;
-          comp.release.value = 0.08;
-
-          const shaper = sfxAudioCtx.createWaveShaper();
-          const curve = new Float32Array(256);
-          for (let i = 0; i < 256; i++) {
-            const x = (i * 2) / 256 - 1;
-            curve[i] = Math.tanh(x * 1.45);
-          }
-          shaper.curve = curve;
+          comp.attack.value = 0.0005;
+          comp.release.value = 0.06;
 
           const masterGain = sfxAudioCtx.createGain();
-          masterGain.gain.value = 0.92;
-
-          masterGain.connect(shaper);
-          shaper.connect(comp);
+          masterGain.gain.value = 0.98;
+          masterGain.connect(comp);
           comp.connect(sfxAudioCtx.destination);
           sfxMasterBus = masterGain;
 
-          // Pre-build sharp 28ms impulse noise buffer (zero GC lag on every click)
-          const len = Math.floor(sfxAudioCtx.sampleRate * 0.028);
-          sfxClickNoiseBuf = sfxAudioCtx.createBuffer(1, len, sfxAudioCtx.sampleRate);
-          const d = sfxClickNoiseBuf.getChannelData(0);
+          // 1. Ultra-dry 14ms cold-steel pawl impulse (exponentially shaped micro-transient)
+          const len = Math.floor(sfxAudioCtx.sampleRate * 0.014);
+          sfxMetalNoiseBuf = sfxAudioCtx.createBuffer(1, len, sfxAudioCtx.sampleRate);
+          const d = sfxMetalNoiseBuf.getChannelData(0);
           for (let i = 0; i < len; i++) {
-            d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.16));
+            d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.11));
+          }
+
+          // 2. Soft 1.2s parchment paper texture buffer for Royal Farmaan unroll / saraak roll-in
+          const pLen = Math.floor(sfxAudioCtx.sampleRate * 1.2);
+          sfxPaperNoiseBuf = sfxAudioCtx.createBuffer(1, pLen, sfxAudioCtx.sampleRate);
+          const pd = sfxPaperNoiseBuf.getChannelData(0);
+          let lp = 0;
+          for (let i = 0; i < pLen; i++) {
+            const w = Math.random() * 2 - 1;
+            lp = lp * 0.68 + w * 0.32;
+            pd[i] = lp;
           }
         }
         if (sfxAudioCtx.state === 'suspended') sfxAudioCtx.resume().catch(() => {});
-        return { ctx: sfxAudioCtx, out: sfxMasterBus, noiseBuf: sfxClickNoiseBuf };
+        return { ctx: sfxAudioCtx, out: sfxMasterBus, noiseBuf: sfxMetalNoiseBuf, paperBuf: sfxPaperNoiseBuf };
       } catch (e) { return null; }
     }
 
-    function synthSteelRatchetTooth(chain, t0, intensity, pitchShift) {
-      const { ctx, out, noiseBuf } = chain;
-      const p = pitchShift || 1.0;
-
-      // Layer 1: High-Q Steel Pawl Snap (metallic transient scratch)
-      const n1 = ctx.createBufferSource();
-      n1.buffer = noiseBuf;
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(3850 * p, t0);
-      bp.Q.setValueAtTime(5.2, t0);
-      const hp = ctx.createBiquadFilter();
-      hp.type = 'highshelf';
-      hp.frequency.setValueAtTime(5200, t0);
-      hp.gain.setValueAtTime(7, t0);
-      const g1 = ctx.createGain();
-      g1.gain.setValueAtTime(0.0001, t0);
-      g1.gain.linearRampToValueAtTime(0.42 * intensity, t0 + 0.0012);
-      g1.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.017);
-      n1.connect(bp); bp.connect(hp); hp.connect(g1); g1.connect(out);
-      n1.start(t0); n1.stop(t0 + 0.020);
-
-      // Layer 2: 3 Inharmonic Machined-Steel Modal Resonators (true gunmetal ring!)
-      const modes = [
-        { f: 1920 * p, a: 0.14 * intensity, d: 0.022 },
-        { f: 2860 * p, a: 0.11 * intensity, d: 0.018 },
-        { f: 4320 * p, a: 0.08 * intensity, d: 0.014 }
-      ];
-      modes.forEach(m => {
-        const osc = ctx.createOscillator();
-        const og = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(m.f, t0);
-        osc.frequency.exponentialRampToValueAtTime(m.f * 0.94, t0 + m.d);
-        og.gain.setValueAtTime(0.0001, t0);
-        og.gain.linearRampToValueAtTime(m.a, t0 + 0.001);
-        og.gain.exponentialRampToValueAtTime(0.0001, t0 + m.d);
-        osc.connect(og); og.connect(out);
-        osc.start(t0); osc.stop(t0 + m.d + 0.003);
-      });
-
-      // Layer 3: Compact Solid Steel Frame Knock (gives weight on mobile speakers)
-      const body = ctx.createOscillator();
-      const bg = ctx.createGain();
-      body.type = 'triangle';
-      body.frequency.setValueAtTime(285 * p, t0);
-      body.frequency.exponentialRampToValueAtTime(112, t0 + 0.013);
-      bg.gain.setValueAtTime(0.0001, t0);
-      bg.gain.linearRampToValueAtTime(0.20 * intensity, t0 + 0.0015);
-      bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.015);
-      body.connect(bg); bg.connect(out);
-      body.start(t0); body.stop(t0 + 0.018);
-    }
-
-    function playRevolverCylinderSpin(forcePlay) {
+    function playCowboyRatchetClick(stepIdx, forcePlay) {
+      // Authentic Colt Single-Action revolver cylinder tooth click ("t-KIK!")
       if (!forcePlay && state.uiSfxOn === false) return;
       const chain = getSfxAudioChain();
       if (!chain) return;
-      const now = chain.ctx.currentTime + 0.005;
+      const { ctx, out, noiseBuf } = chain;
+      const t0 = ctx.currentTime + 0.002;
+      const pitch = 0.93 + ((stepIdx * 17) % 5) * 0.034;
 
-      // 1. Thumb latch release ("tchk")
-      synthSteelRatchetTooth(chain, now, 0.72, 1.18);
+      function drySteelSnap(atTime, vol, fMult) {
+        // Layer A: Dual-band hardened-steel pawl-on-notch impact (pure dry mechanical click!)
+        [
+          { freq: 3400 * fMult, q: 2.2, gain: 0.72 * vol, dur: 0.009 },
+          { freq: 5800 * fMult, q: 3.1, gain: 0.44 * vol, dur: 0.0065 }
+        ].forEach(band => {
+          const src = ctx.createBufferSource();
+          src.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(band.freq, atTime);
+          bp.Q.setValueAtTime(band.q, atTime);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, atTime);
+          g.gain.linearRampToValueAtTime(band.gain, atTime + 0.0004);
+          g.gain.exponentialRampToValueAtTime(0.0001, atTime + band.dur);
+          src.connect(bp); bp.connect(g); g.connect(out);
+          src.start(atTime); src.stop(atTime + band.dur + 0.003);
+        });
 
-      // 2. 11-tooth fast-to-slow friction-decelerated revolver cylinder spin ("krrr-r-r-r-r...")
-      const toothTimes = [0.018, 0.036, 0.056, 0.078, 0.103, 0.131, 0.163, 0.199, 0.241, 0.290, 0.348];
-      const pitchPattern = [0.97, 1.03, 1.00, 1.05, 0.96, 1.02, 0.99, 1.04, 0.98, 1.01, 0.95];
-      toothTimes.forEach((dt, idx) => {
-        const vel = 0.68 + (idx / toothTimes.length) * 0.26;
-        synthSteelRatchetTooth(chain, now + dt, vel, pitchPattern[idx % pitchPattern.length]);
-      });
+        // Layer B: Tight solid-steel cylinder flute resonance (ultra-short 14ms ping — zero musical hum!)
+        const ping = ctx.createOscillator();
+        const pg = ctx.createGain();
+        ping.type = 'square';
+        ping.frequency.setValueAtTime(1420 * fMult, atTime);
+        ping.frequency.exponentialRampToValueAtTime(760 * fMult, atTime + 0.011);
+        const pFilt = ctx.createBiquadFilter();
+        pFilt.type = 'bandpass';
+        pFilt.frequency.setValueAtTime(1650 * fMult, atTime);
+        pFilt.Q.setValueAtTime(2.6, atTime);
+        pg.gain.setValueAtTime(0.0001, atTime);
+        pg.gain.linearRampToValueAtTime(0.24 * vol, atTime + 0.0005);
+        pg.gain.exponentialRampToValueAtTime(0.0001, atTime + 0.013);
+        ping.connect(pFilt); pFilt.connect(pg); pg.connect(out);
+        ping.start(atTime); ping.stop(atTime + 0.016);
 
-      // 3. Final stop-bolt drop into cylinder notch ("CLACK!")
-      const tStop = now + 0.415;
-      synthSteelRatchetTooth(chain, tStop, 1.18, 0.86);
-      synthSteelRatchetTooth(chain, tStop + 0.014, 0.92, 0.74);
+        // Layer C: Dense cast-steel revolver frame thump (gives realistic pocket weight)
+        const thump = ctx.createOscillator();
+        const tg = ctx.createGain();
+        thump.type = 'sine';
+        thump.frequency.setValueAtTime(260 * fMult, atTime);
+        thump.frequency.exponentialRampToValueAtTime(84, atTime + 0.014);
+        tg.gain.setValueAtTime(0.0001, atTime);
+        tg.gain.linearRampToValueAtTime(0.30 * vol, atTime + 0.0007);
+        tg.gain.exponentialRampToValueAtTime(0.0001, atTime + 0.016);
+        thump.connect(tg); tg.connect(out);
+        thump.start(atTime); thump.stop(atTime + 0.020);
+      }
+
+      // Authentic 3-micro-event Colt ratchet signature: tiny pre-scrape -> sharp tooth click -> detent settle!
+      drySteelSnap(t0, 0.34, pitch * 1.24);
+      drySteelSnap(t0 + 0.009, 0.98, pitch);
+      drySteelSnap(t0 + 0.023, 0.32, pitch * 1.12);
     }
 
     function playRevolverChamberLock(forcePlay) {
-      // Heavy double-stage steel chamber lock ("ka-CLACK!") when locking a Studio Mode
+      // Heavy 2-stage Colt cylinder-stop bolt drop ("KA-CLACK!")
       if (!forcePlay && state.uiSfxOn === false) return;
       const chain = getSfxAudioChain();
       if (!chain) return;
-      const t0 = chain.ctx.currentTime + 0.004;
-      synthSteelRatchetTooth(chain, t0, 0.88, 1.14);
-      synthSteelRatchetTooth(chain, t0 + 0.019, 1.32, 0.78);
+      const { ctx, out, noiseBuf } = chain;
+      const t0 = ctx.currentTime + 0.002;
 
-      // Deep gunmetal frame lock resonance
-      const thud = chain.ctx.createOscillator();
-      const tg = chain.ctx.createGain();
-      thud.type = 'sine';
-      thud.frequency.setValueAtTime(195, t0 + 0.019);
-      thud.frequency.exponentialRampToValueAtTime(68, t0 + 0.068);
-      tg.gain.setValueAtTime(0.0001, t0 + 0.019);
-      tg.gain.linearRampToValueAtTime(0.32, t0 + 0.021);
-      tg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.072);
-      thud.connect(tg); tg.connect(chain.out);
-      thud.start(t0 + 0.019); thud.stop(t0 + 0.076);
+      playCowboyRatchetClick(2, forcePlay);
+
+      const t2 = t0 + 0.030;
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(2350, t2);
+      bp.Q.setValueAtTime(1.7, t2);
+      const gn = ctx.createGain();
+      gn.gain.setValueAtTime(0.0001, t2);
+      gn.gain.linearRampToValueAtTime(0.98, t2 + 0.0006);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t2 + 0.014);
+      src.connect(bp); bp.connect(gn); gn.connect(out);
+      src.start(t2); src.stop(t2 + 0.018);
+
+      const bolt = ctx.createOscillator();
+      const bg = ctx.createGain();
+      bolt.type = 'sine';
+      bolt.frequency.setValueAtTime(188, t2);
+      bolt.frequency.exponentialRampToValueAtTime(52, t2 + 0.052);
+      bg.gain.setValueAtTime(0.0001, t2);
+      bg.gain.linearRampToValueAtTime(0.48, t2 + 0.0009);
+      bg.gain.exponentialRampToValueAtTime(0.0001, t2 + 0.056);
+      bolt.connect(bg); bg.connect(out);
+      bolt.start(t2); bolt.stop(t2 + 0.062);
+    }
+
+    // Weighted slow-mo domino blade timing (natural cylinder friction deceleration!)
+    const DOMINO_BLADE_DELAYS = [45, 225, 420, 635, 870];
+
+    function playRevolverCylinderSpin(forcePlay) {
+      DOMINO_BLADE_DELAYS.forEach((ms, i) => {
+        setTimeout(() => playCowboyRatchetClick(i, forcePlay), ms);
+      });
+      setTimeout(() => playRevolverChamberLock(forcePlay), 1085);
     }
 
     function updateUiSfxToggleUi() {
@@ -4630,30 +5362,52 @@
     if (engTestBtn) {
       engTestBtn.addEventListener('click', () => {
         playRevolverCylinderSpin(true);
-        fireHaptic('click', 0.85);
-        setTimeout(() => fireHaptic('scroll', 0.45), 70);
-        setTimeout(() => fireHaptic('scroll', 0.55), 145);
-        setTimeout(() => fireHaptic('pill', 0.72), 235);
+        DOMINO_BLADE_DELAYS.forEach((ms, i) => {
+          setTimeout(() => fireHaptic(i === 4 ? 'pill' : 'scroll', 0.65), ms);
+        });
       });
     }
 
+    function clearRadialTimers() {
+      radialUnfoldTimers.forEach(id => clearTimeout(id));
+      radialUnfoldTimers = [];
+    }
+
     function openRadialModeSwitcher() {
+      clearRadialTimers();
       if (!state.modeDiscovered) {
         state.modeDiscovered = true;
         saveState();
         document.querySelectorAll('[data-logo-hold]').forEach(el => el.classList.remove('undiscovered'));
       }
-      playRevolverCylinderSpin(false);
-      // Synced tactile haptic cascade matching the decelerating steel cylinder ratchet!
-      fireHaptic('click', 0.85);
-      setTimeout(() => fireHaptic('scroll', 0.45), 65);
-      setTimeout(() => fireHaptic('scroll', 0.55), 140);
-      setTimeout(() => fireHaptic('scroll', 0.60), 225);
-      setTimeout(() => fireHaptic('pill', 0.78), 355);
-      document.getElementById('radialModeModal').classList.add('open');
+      const modal = document.getElementById('radialModeModal');
+      const blades = Array.from(document.querySelectorAll('#radialWheel .fan-blade'));
+      blades.forEach(b => { b.classList.remove('unfolded'); b.classList.remove('click-flash'); });
+      modal.classList.add('open');
+      void modal.offsetWidth;
+
+      // TRUE SLOW-MO ONE-BY-ONE DOMINO BLADE UNLOCK WITH COLT RATCHET CLICKS
+      blades.forEach((blade, idx) => {
+        const delay = DOMINO_BLADE_DELAYS[idx] != null ? DOMINO_BLADE_DELAYS[idx] : (idx * 200);
+        const tid = setTimeout(() => {
+          blade.classList.add('unfolded', 'click-flash');
+          setTimeout(() => blade.classList.remove('click-flash'), 240);
+          playCowboyRatchetClick(idx, false);
+          fireHaptic(idx === 0 ? 'click' : 'scroll', 0.56 + idx * 0.08);
+        }, delay);
+        radialUnfoldTimers.push(tid);
+      });
+      radialUnfoldTimers.push(setTimeout(() => {
+        playRevolverChamberLock(false);
+        fireHaptic('pill', 0.80);
+      }, 1085));
     }
 
     function closeRadialModeSwitcher() {
+      clearRadialTimers();
+      document.querySelectorAll('#radialWheel .fan-blade').forEach(b => {
+        b.classList.remove('unfolded'); b.classList.remove('click-flash');
+      });
       document.getElementById('radialModeModal').classList.remove('open');
     }
 
@@ -4707,6 +5461,258 @@
         showToast('Switched to ' + getModeMeta(picked).title + ' (Locked as Default)');
       });
     });
+
+    // =========================================================================
+    // ROYAL FARMAAN CONTROLLER + PAPER UNROLL/SARAAK SFX + HYPNOTIC PIANO BGM
+    // =========================================================================
+    let farmaanPianoTimer = null;
+    let farmaanPianoBus = null;
+    let farmaanBgmMuted = false;
+    let farmaanAutoRollTimer = null;
+    let farmaanClosing = false;
+
+    function playFarmaanPaperSfx(isFastRollIn) {
+      if (state.uiSfxOn === false) return;
+      const chain = getSfxAudioChain();
+      if (!chain || !chain.paperBuf) return;
+      const { ctx, out, paperBuf } = chain;
+      const t0 = ctx.currentTime + 0.005;
+      const src = ctx.createBufferSource();
+      src.buffer = paperBuf;
+
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      const gn = ctx.createGain();
+
+      if (isFastRollIn) {
+        // Fast crisp "Saraak Se!" spring scroll-up whoosh (~280ms)
+        bp.frequency.setValueAtTime(950, t0);
+        bp.frequency.exponentialRampToValueAtTime(3400, t0 + 0.25);
+        bp.Q.setValueAtTime(1.4, t0);
+        gn.gain.setValueAtTime(0.0001, t0);
+        gn.gain.linearRampToValueAtTime(0.36, t0 + 0.035);
+        gn.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.29);
+        src.connect(bp); bp.connect(gn); gn.connect(out);
+        src.start(t0); src.stop(t0 + 0.31);
+      } else {
+        // Slow royal parchment unfurling rustle (~1.1s)
+        bp.frequency.setValueAtTime(1850, t0);
+        bp.frequency.exponentialRampToValueAtTime(820, t0 + 1.05);
+        bp.Q.setValueAtTime(1.1, t0);
+        gn.gain.setValueAtTime(0.0001, t0);
+        gn.gain.linearRampToValueAtTime(0.18, t0 + 0.14);
+        gn.gain.linearRampToValueAtTime(0.11, t0 + 0.72);
+        gn.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.12);
+        src.connect(bp); bp.connect(gn); gn.connect(out);
+        src.start(t0); src.stop(t0 + 1.15);
+      }
+    }
+
+    function stopHypnoticPianoBgm() {
+      if (farmaanPianoTimer) { clearInterval(farmaanPianoTimer); farmaanPianoTimer = null; }
+      if (farmaanPianoBus && sfxAudioCtx) {
+        try {
+          const now = sfxAudioCtx.currentTime;
+          farmaanPianoBus.gain.cancelScheduledValues(now);
+          farmaanPianoBus.gain.setTargetAtTime(0.0001, now, 0.12);
+        } catch (e) {}
+      }
+    }
+
+    function startHypnoticPianoBgm() {
+      stopHypnoticPianoBgm();
+      if (farmaanBgmMuted || state.uiSfxOn === false) return;
+      const chain = getSfxAudioChain();
+      if (!chain) return;
+      const { ctx, out } = chain;
+
+      // Warm felt-piano master bus with dreamy hypnotic echo tail
+      const bus = ctx.createGain();
+      bus.gain.setValueAtTime(0.0001, ctx.currentTime);
+      bus.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 0.9);
+
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 1750;
+
+      const dly = ctx.createDelay(1.0);
+      dly.delayTime.value = 0.42;
+      const fb = ctx.createGain();
+      fb.gain.value = 0.34;
+      const wet = ctx.createGain();
+      wet.gain.value = 0.32;
+
+      bus.connect(lp);
+      lp.connect(out);
+      lp.connect(dly);
+      dly.connect(fb);
+      fb.connect(dly);
+      dly.connect(wet);
+      wet.connect(out);
+      farmaanPianoBus = bus;
+
+      // Hypnotic Royal Midnight Felt-Piano Arpeggio (Dm9 -> Fmaj7 -> Bbmaj7 -> Asus4)
+      const seq = [
+        293.66, 349.23, 440.00, 523.25, 659.25, 523.25, 440.00, 349.23,
+        261.63, 329.63, 440.00, 523.25, 587.33, 523.25, 440.00, 329.63,
+        233.08, 293.66, 349.23, 440.00, 523.25, 440.00, 349.23, 293.66,
+        220.00, 293.66, 329.63, 440.00, 523.25, 440.00, 329.63, 293.66
+      ];
+      let step = 0;
+
+      function playFeltNote(freq, isBass) {
+        if (!farmaanPianoBus || farmaanBgmMuted || state.uiSfxOn === false) return;
+        const t = ctx.currentTime + 0.01;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const ng = ctx.createGain();
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, t);
+        osc2.frequency.setValueAtTime(freq * 2, t);
+
+        const g2 = ctx.createGain();
+        g2.gain.value = 0.14;
+        osc2.connect(g2);
+
+        const peak = isBass ? 0.24 : 0.19;
+        const decay = isBass ? 2.6 : 1.75;
+        ng.gain.setValueAtTime(0.0001, t);
+        ng.gain.linearRampToValueAtTime(peak, t + 0.022);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+
+        osc1.connect(ng);
+        g2.connect(ng);
+        ng.connect(farmaanPianoBus);
+        osc1.start(t); osc2.start(t);
+        osc1.stop(t + decay + 0.06); osc2.stop(t + decay + 0.06);
+      }
+
+      function tick() {
+        const f = seq[step % seq.length];
+        if (step % 8 === 0) playFeltNote(f * 0.5, true);
+        playFeltNote(f, false);
+        step++;
+      }
+
+      tick();
+      farmaanPianoTimer = setInterval(tick, 440);
+    }
+
+    function updateFarmaanBgmBtn() {
+      const btn = document.getElementById('farmaanBgmBtn');
+      if (!btn) return;
+      const muted = farmaanBgmMuted || (state.uiSfxOn === false);
+      btn.innerHTML = muted ? '&#9835; Muted' : '&#9835; Piano On';
+    }
+
+    function updateFarmaanScrollIndicators() {
+      const body = document.getElementById('farmaanScrollBody');
+      const bl = document.getElementById('farmaanBlinkL');
+      const br = document.getElementById('farmaanBlinkR');
+      const modal = document.getElementById('royalFarmaanModal');
+      if (!body || !bl || !br || !modal || !modal.classList.contains('open')) return;
+
+      const atBottom = (body.scrollTop + body.clientHeight) >= (body.scrollHeight - 16);
+      bl.classList.toggle('hidden', atBottom);
+      br.classList.toggle('hidden', atBottom);
+
+      if (atBottom && !farmaanClosing) {
+        if (!farmaanAutoRollTimer) {
+          const hint = document.getElementById('farmaanAutoCloseTxt');
+          if (hint) hint.textContent = 'Rolling back up in a moment...';
+          farmaanAutoRollTimer = setTimeout(() => {
+            closeRoyalFarmaan();
+          }, 3600);
+        }
+      } else {
+        if (farmaanAutoRollTimer) {
+          clearTimeout(farmaanAutoRollTimer);
+          farmaanAutoRollTimer = null;
+          const hint = document.getElementById('farmaanAutoCloseTxt');
+          if (hint) hint.textContent = 'Tap roller to roll back up';
+        }
+      }
+    }
+
+    function openRoyalFarmaan() {
+      farmaanClosing = false;
+      if (farmaanAutoRollTimer) { clearTimeout(farmaanAutoRollTimer); farmaanAutoRollTimer = null; }
+      const modal = document.getElementById('royalFarmaanModal');
+      const body = document.getElementById('farmaanScrollBody');
+      const hint = document.getElementById('farmaanAutoCloseTxt');
+      if (!modal) return;
+      if (body) body.scrollTop = 0;
+      if (hint) hint.textContent = 'Tap roller to roll back up';
+      modal.classList.remove('rolling-in', 'unrolled', 'visible');
+      modal.classList.add('open');
+      void modal.offsetWidth;
+
+      updateFarmaanBgmBtn();
+      playFarmaanPaperSfx(false);
+      startHypnoticPianoBgm();
+      fireHaptic('click', 0.72);
+
+      // Slow-mo royal unroll downward ("Aahista-Aahista")
+      requestAnimationFrame(() => {
+        modal.classList.add('visible', 'unrolled');
+        setTimeout(updateFarmaanScrollIndicators, 950);
+      });
+    }
+
+    function closeRoyalFarmaan() {
+      const modal = document.getElementById('royalFarmaanModal');
+      if (!modal || !modal.classList.contains('open') || farmaanClosing) return;
+      farmaanClosing = true;
+      if (farmaanAutoRollTimer) { clearTimeout(farmaanAutoRollTimer); farmaanAutoRollTimer = null; }
+
+      // Fast "Saraak Se!" spring roll-up + fade out piano
+      stopHypnoticPianoBgm();
+      playFarmaanPaperSfx(true);
+      fireHaptic('pill', 0.76);
+      modal.classList.remove('unrolled');
+      modal.classList.add('rolling-in');
+
+      setTimeout(() => {
+        modal.classList.remove('visible');
+      }, 220);
+      setTimeout(() => {
+        modal.classList.remove('open', 'rolling-in');
+        farmaanClosing = false;
+      }, 360);
+    }
+
+    const openFarmaanBtn = document.getElementById('openFarmaanBtn');
+    if (openFarmaanBtn) openFarmaanBtn.addEventListener('click', openRoyalFarmaan);
+
+    const fCloseTop = document.getElementById('farmaanCloseTopBtn');
+    if (fCloseTop) fCloseTop.addEventListener('click', closeRoyalFarmaan);
+
+    const fBotRoller = document.getElementById('farmaanBottomRoller');
+    if (fBotRoller) fBotRoller.addEventListener('click', closeRoyalFarmaan);
+
+    const fBgmBtn = document.getElementById('farmaanBgmBtn');
+    if (fBgmBtn) {
+      fBgmBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        farmaanBgmMuted = !farmaanBgmMuted;
+        updateFarmaanBgmBtn();
+        if (farmaanBgmMuted) stopHypnoticPianoBgm();
+        else startHypnoticPianoBgm();
+      });
+    }
+
+    const fModal = document.getElementById('royalFarmaanModal');
+    if (fModal) {
+      fModal.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'royalFarmaanModal') closeRoyalFarmaan();
+      });
+    }
+
+    const fBody = document.getElementById('farmaanScrollBody');
+    if (fBody) {
+      fBody.addEventListener('scroll', updateFarmaanScrollIndicators, { passive: true });
+    }
 
     // Save mode-specific inputs automatically
     function wireModeInput(id, group, key) {
