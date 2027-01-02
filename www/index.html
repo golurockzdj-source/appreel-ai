@@ -1072,108 +1072,124 @@
 
 
     /* =========================================================================
-       ROYAL FARMAAN ("KNOW ABOUT THIS APP") — ROLLED TRIGGER + UNROLLING SCROLL
+       ULTRA-REAL CARVED GOLD FARMAAN CASE + ROYAL VELVET RED SCROLL +
+       BRUSHED-GOLD EMBOSSED TEXT + DIAMOND-DUST & REAL-LIFE SILVER THANKS NOTE
        ========================================================================= */
-    @keyframes farmaanEdgeAppeal {
-      0%, 100% {
-        box-shadow:
-          0 6px 18px rgba(146, 98, 22, 0.24),
-          0 0 10px rgba(245, 188, 66, 0.42),
-          inset 0 1.5px 0 rgba(255, 250, 226, 0.85),
-          inset 0 -2px 0 rgba(133, 77, 14, 0.28);
-        border-color: rgba(217, 159, 43, 0.82);
-      }
-      50% {
-        box-shadow:
-          0 8px 24px rgba(180, 118, 20, 0.36),
-          0 0 22px rgba(251, 198, 72, 0.88),
-          0 0 4px 2px rgba(253, 224, 130, 0.52),
-          inset 0 1.5px 0 rgba(255, 252, 236, 0.98),
-          inset 0 -2px 0 rgba(133, 77, 14, 0.34);
-        border-color: #F6C85F;
-      }
+    /* Relaxed, meditative edge-light sweep (matching UI cards — ZERO truck dipper flash!) */
+    @keyframes relaxedEdgeSweep {
+      0%   { opacity: 0.22; transform: translateX(-34%); }
+      50%  { opacity: 0.78; transform: translateX(34%); }
+      100% { opacity: 0.22; transform: translateX(-34%); }
     }
-    @keyframes farmaanEdgeBlink {
-      0%, 100% { opacity: 0.14; transform: translateY(-4px); }
-      50% { opacity: 0.92; transform: translateY(5px); }
+    @keyframes relaxedAuraBreathe {
+      0%, 100% { opacity: 0.42; }
+      50%      { opacity: 0.76; }
     }
-    @keyframes diamondSheen {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    /* Ultra-slow, non-distracting full-height square-bead scroll guide */
+    @keyframes farmaanRailGlide {
+      0%   { background-position: 0 0px; }
+      100% { background-position: 0 48px; }
+    }
+    @keyframes farmaanRailWave {
+      0%   { transform: translateY(-28%); opacity: 0.0; }
+      18%  { opacity: 0.65; }
+      82%  { opacity: 0.55; }
+      100% { transform: translateY(112%); opacity: 0.0; }
+    }
+    /* Diamond dust soft twinkle & minimal sticker micro-animations */
+    @keyframes diamondDustTwinkle {
+      0%, 100% { opacity: 0.42; }
+      50%      { opacity: 0.86; }
+    }
+    @keyframes silverSheenDrift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+    @keyframes gentleHeartBeat {
+      0%, 100% { transform: scale(1); }
+      18%      { transform: scale(1.16); }
+      32%      { transform: scale(1.02); }
+      46%      { transform: scale(1.11); }
+      68%      { transform: scale(1); }
+    }
+    @keyframes minimalSparkleFloat {
+      0%, 100% { transform: translateY(0px) scale(0.92); opacity: 0.62; }
+      50%      { transform: translateY(-2.5px) scale(1.12); opacity: 1; }
     }
 
+    /* TRIGGER: ULTRA-REAL CARVED GOLD FARMAAN SCROLL CASE (MATCHING 2350.jpg!) */
     .farmaan-trigger-wrap {
-      width: calc(100% - 34px);
-      margin: 2px auto 14px;
+      width: calc(100% - 14px);
+      margin: 4px auto 15px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    /* Ornate Golden Wooden Finials on Left & Right of the Rolled Royal Tab */
-    .farmaan-knob {
-      width: 14px; height: 22px; flex-shrink: 0;
-      border-radius: 5px;
-      background: linear-gradient(180deg, #FDE68A 0%, #C88A22 48%, #78480C 100%);
-      border: 1px solid rgba(255, 242, 194, 0.72);
-      box-shadow: 0 3px 8px rgba(84, 46, 8, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      position: relative; z-index: 2;
-    }
-    .farmaan-knob.left { margin-right: -4px; border-radius: 8px 3px 3px 8px; }
-    .farmaan-knob.right { margin-left: -4px; border-radius: 3px 8px 8px 3px; }
-
-    .farmaan-tab-btn {
-      flex: 1;
-      position: relative; z-index: 3;
-      border: 1.8px solid #D99F2B;
+    /* Serene ambient golden rim glow beneath the tube (calm & immersive) */
+    .farmaan-trigger-wrap::before {
+      content: "";
+      position: absolute;
+      left: 11%; right: 11%; top: 10px; bottom: 10px;
       border-radius: 999px;
-      padding: 10px 16px;
+      background: radial-gradient(ellipse at center, rgba(246, 200, 92, 0.34) 0%, rgba(212, 152, 36, 0.12) 56%, transparent 78%);
+      filter: blur(11px);
+      pointer-events: none;
+      animation: relaxedAuraBreathe 7.2s ease-in-out infinite;
+    }
+    .farmaan-tube-btn {
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
       cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      background: linear-gradient(180deg, #FFF7DC 0%, #F4DF9D 52%, #E1BD65 100%);
-      animation: farmaanEdgeAppeal 2.4s ease-in-out infinite;
-      transition: transform 150ms ease;
+      display: block;
+      outline: none;
+      transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .farmaan-tab-btn:active { transform: scale(0.975); }
-    body[data-ui-theme="obsidian"] .farmaan-tab-btn,
-    body[data-ui-theme="aurora"] .farmaan-tab-btn {
-      background: linear-gradient(180deg, #3D2B12 0%, #261A0A 52%, #191005 100%);
+    .farmaan-tube-btn:active { transform: scale(0.978); }
+    .farmaan-tube-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 9px 18px rgba(32, 18, 2, 0.36));
     }
-    .farmaan-tab-seal {
-      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
-      background: radial-gradient(circle at 35% 30%, #EF4444 0%, #991B1B 68%, #5F0F14 100%);
-      border: 1.2px solid #FDE68A;
-      box-shadow: 0 2px 6px rgba(127, 29, 29, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-      display: inline-flex; align-items: center; justify-content: center;
-      color: #FEF3C7; font-size: 10px; font-weight: 900;
+    /* Calm relaxed specular edge lighting strips (top & bottom rim of cylinder) */
+    .farmaan-edge-glint {
+      position: absolute;
+      left: 18%; right: 18%;
+      height: 1.5px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
     }
-    .farmaan-tab-text {
-      font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
-      font-size: 13.8px; font-weight: 900; letter-spacing: 0.4px;
-      background: linear-gradient(180deg, #7C4A03 0%, #B87B14 45%, #5C3402 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 1px 0 rgba(255, 250, 224, 0.8));
+    .farmaan-edge-glint.top { top: 8px; }
+    .farmaan-edge-glint.bot { bottom: 9px; }
+    .farmaan-edge-glint::after {
+      content: "";
+      display: block; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent 5%, rgba(255, 244, 198, 0.92) 50%, transparent 95%);
+      animation: relaxedEdgeSweep 7.6s ease-in-out infinite;
     }
-    body[data-ui-theme="obsidian"] .farmaan-tab-text,
-    body[data-ui-theme="aurora"] .farmaan-tab-text {
-      background: linear-gradient(180deg, #FFF7CC 0%, #F7C852 50%, #C6861B 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.72));
-    }
+    .farmaan-edge-glint.bot::after { animation-delay: 3.8s; opacity: 0.65; }
 
     /* FULL-SCREEN BLURRED OVERLAY FOR UNROLLED FARMAAN */
     .farmaan-overlay {
       position: fixed; inset: 0; z-index: 165;
-      background: rgba(12, 8, 5, 0.56);
-      backdrop-filter: blur(11px); -webkit-backdrop-filter: blur(11px);
+      background: rgba(12, 4, 7, 0.62);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       padding: calc(18px + env(safe-area-inset-top, 0px)) 0 calc(16px + env(safe-area-inset-bottom, 0px));
       opacity: 0;
-      transition: opacity 260ms ease;
+      transition: opacity 280ms ease;
     }
     .farmaan-overlay.open { display: flex; }
     .farmaan-overlay.visible { opacity: 1; }
@@ -1188,146 +1204,168 @@
       position: relative;
     }
 
-    /* Carved Golden Royal Rollers (Top & Bottom) */
+    /* Carved Ornate Royal Gold Rollers (Top & Bottom — Matching the Gold Tube!) */
     .farmaan-roller {
-      width: calc(100% + 22px);
-      height: 28px;
+      width: calc(100% + 26px);
+      height: 30px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #FFF4C2 0%, #D99B2B 34%, #8E560E 78%, #543006 100%);
-      border: 1.5px solid rgba(255, 243, 196, 0.78);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.52), inset 0 2px 2px rgba(255, 255, 255, 0.62);
+      background: linear-gradient(180deg, #7A4B08 0%, #D9A02E 18%, #FFF3BE 40%, #D29424 66%, #6B3F05 92%, #3D2102 100%);
+      border: 1.2px solid rgba(255, 245, 198, 0.72);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.62),
+        inset 0 1.5px 2px rgba(255, 252, 232, 0.72),
+        inset 0 -2px 4px rgba(48, 24, 2, 0.65);
       position: relative;
       z-index: 6;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 12px;
+      padding: 0 14px;
       flex-shrink: 0;
     }
     .farmaan-roller::before,
     .farmaan-roller::after {
       content: "";
       position: absolute; top: 50%; transform: translateY(-50%);
-      width: 14px; height: 34px; border-radius: 7px;
-      background: linear-gradient(180deg, #FEF08A 0%, #B87412 52%, #5C3406 100%);
-      border: 1px solid rgba(255, 243, 196, 0.72);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      width: 16px; height: 36px; border-radius: 8px;
+      background: linear-gradient(180deg, #FFF3BE 0%, #C88B1F 48%, #522E04 100%);
+      border: 1px solid rgba(255, 245, 200, 0.78);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.56), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
     }
-    .farmaan-roller::before { left: -7px; }
-    .farmaan-roller::after { right: -7px; }
+    .farmaan-roller::before { left: -8px; }
+    .farmaan-roller::after { right: -8px; }
+    .farmaan-roller.top { margin-bottom: -5px; }
     .farmaan-roller.bottom {
       cursor: pointer;
-      height: 26px;
-      margin-top: -4px;
+      height: 28px;
+      margin-top: -5px;
+      justify-content: center;
     }
-    .farmaan-roller.top {
-      margin-bottom: -4px;
+    .farmaan-roller-crest {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 10.6px; font-weight: 900; letter-spacing: 0.9px; text-transform: uppercase;
+      color: #422202;
+      text-shadow: 0 1px 0 rgba(255, 246, 202, 0.75);
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .farmaan-roller-btn {
-      background: rgba(54, 28, 4, 0.52);
-      border: 1px solid rgba(254, 240, 138, 0.58);
-      color: #FEF3C7;
+      background: linear-gradient(180deg, rgba(64, 14, 20, 0.88) 0%, rgba(36, 5, 10, 0.94) 100%);
+      border: 1px solid rgba(254, 232, 152, 0.72);
+      color: #FCE8A6;
       border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 10px; font-weight: 800;
+      padding: 3px 10px;
+      font-size: 10.2px; font-weight: 850;
       cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 244, 198, 0.28);
     }
 
-    /* UNROLLING PARCHMENT BODY: SLOW ROYAL UNROLL (~1.25s), FAST "SARAAK SE" ROLL-IN (~300ms)! */
+    /* ROYAL VELVET RED UNROLLING SCROLL BODY (Aahista Unroll 1.28s | Saraak Roll-In 300ms) */
     .farmaan-parchment-window {
       width: 100%;
       position: relative;
       height: 0px;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at top center, rgba(255, 252, 235, 0.75) 0%, rgba(255, 252, 235, 0) 60%),
-        linear-gradient(90deg, #D9B05B 0%, #F7E7B4 7%, #FCF4D4 50%, #F7E7B4 93%, #D9B05B 100%);
+        /* Plush velvet center sheen + deep crimson-burgundy royal nap */
+        radial-gradient(ellipse at 50% 18%, rgba(168, 22, 44, 0.44) 0%, rgba(114, 11, 27, 0.12) 48%, rgba(44, 3, 10, 0.72) 100%),
+        repeating-radial-gradient(circle at 20% 30%, rgba(255, 210, 180, 0.025) 0px, rgba(0, 0, 0, 0.03) 2px, transparent 4px),
+        linear-gradient(90deg, #3A040C 0%, #6A0B1B 9%, #821024 50%, #6A0B1B 91%, #3A040C 100%);
       box-shadow:
-        0 24px 56px rgba(0, 0, 0, 0.62),
-        inset 0 18px 20px -14px rgba(84, 42, 6, 0.52),
-        inset 0 -18px 20px -14px rgba(84, 42, 6, 0.52);
+        0 26px 60px rgba(0, 0, 0, 0.72),
+        inset 0 22px 24px -14px rgba(14, 1, 3, 0.85),
+        inset 0 -22px 24px -14px rgba(14, 1, 3, 0.85);
+      border-left: 1.5px solid rgba(235, 186, 86, 0.56);
+      border-right: 1.5px solid rgba(235, 186, 86, 0.56);
       transition: height 1280ms cubic-bezier(0.20, 0.86, 0.28, 1);
       will-change: height;
     }
     .farmaan-overlay.unrolled .farmaan-parchment-window {
-      height: calc(100dvh - 102px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      height: calc(100dvh - 106px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     }
-    /* Fast "Saraak Se" spring roll-up when closing! */
     .farmaan-overlay.rolling-in .farmaan-parchment-window {
       height: 0px !important;
-      transition: height 310ms cubic-bezier(0.58, 0.04, 0.84, 0.24) !important;
+      transition: height 300ms cubic-bezier(0.58, 0.04, 0.84, 0.24) !important;
     }
 
-    /* Ornate Crimson & Gold Side Borders Inside Parchment (Like video_1.mp4!) */
-    .farmaan-parchment-window::before,
-    .farmaan-parchment-window::after {
+    /* FULL-HEIGHT SLOW-MO SUBTLE SQUARE-BEAD SCROLL GUIDE RAILS (LEFT & RIGHT) */
+    .farmaan-side-rail {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 10px;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.42;
+      transition: opacity 420ms ease;
+    }
+    .farmaan-side-rail.left { left: 5px; }
+    .farmaan-side-rail.right { right: 5px; }
+    .farmaan-side-rail.at-end { opacity: 0.14; }
+
+    /* Tiny golden square beads gently gliding top-to-bottom in slow-mo */
+    .farmaan-side-rail::before {
       content: "";
-      position: absolute; top: 0; bottom: 0; width: 7px; z-index: 4; pointer-events: none;
-      background: repeating-linear-gradient(
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
         180deg,
-        #8B1D24 0px, #8B1D24 10px,
-        #D49A2A 10px, #D49A2A 15px,
-        #FAF0C8 15px, #FAF0C8 18px
+        rgba(248, 212, 118, 0.72) 0px, rgba(248, 212, 118, 0.72) 5px,
+        transparent 5px, transparent 12px
       );
-      opacity: 0.82;
+      background-size: 5px 12px;
+      background-position: center 0;
+      background-repeat: repeat-y;
+      animation: farmaanRailGlide 14s linear infinite;
     }
-    .farmaan-parchment-window::before { left: 6px; border-right: 1px solid #B57B18; }
-    .farmaan-parchment-window::after { right: 6px; border-left: 1px solid #B57B18; }
+    /* Soft non-distracting slow light wave flowing top-to-bottom along the beads */
+    .farmaan-side-rail::after {
+      content: "";
+      position: absolute; left: 0; right: 0; top: 0;
+      height: 36%;
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 240, 178, 0.72) 50%, transparent 100%);
+      filter: blur(1px);
+      animation: farmaanRailWave 6.8s ease-in-out infinite;
+    }
+    .farmaan-side-rail.right::after { animation-delay: 0.4s; }
+    .farmaan-side-rail.at-end::before,
+    .farmaan-side-rail.at-end::after { animation-play-state: paused; }
 
-    /* Dual-Side Subtle Blinking Scroll Indicators (NO "Scroll" Word — Pure Visual Shimmer!) */
-    .farmaan-edge-blink {
-      position: absolute; bottom: 18px; z-index: 5; pointer-events: none;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      transition: opacity 280ms ease;
-    }
-    .farmaan-edge-blink.left { left: 16px; }
-    .farmaan-edge-blink.right { right: 16px; }
-    .farmaan-edge-blink.hidden { opacity: 0 !important; }
-    .farmaan-edge-blink span {
-      display: block; width: 7px; height: 7px;
-      border-right: 2px solid #9A5B0A;
-      border-bottom: 2px solid #9A5B0A;
-      transform: rotate(45deg);
-      box-shadow: 1px 1px 4px rgba(245, 188, 66, 0.72);
-      animation: farmaanEdgeBlink 1.85s ease-in-out infinite;
-    }
-    .farmaan-edge-blink span:nth-child(2) { animation-delay: 0.28s; }
-    .farmaan-edge-blink span:nth-child(3) { animation-delay: 0.56s; }
-
-    /* Scrollable Parchment Interior (Chrome-Like Smooth Vertical Reading) */
+    /* Scrollable Velvet Interior */
     .farmaan-scroll-body {
       position: relative; z-index: 2;
       height: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 20px 26px 34px;
-      color: #462606;
+      padding: 22px 24px 36px;
     }
-    .farmaan-scroll-body::-webkit-scrollbar { width: 3px; }
-    .farmaan-scroll-body::-webkit-scrollbar-thumb { background: rgba(154, 91, 10, 0.35); border-radius: 99px; }
+    .farmaan-scroll-body::-webkit-scrollbar { width: 2.5px; }
+    .farmaan-scroll-body::-webkit-scrollbar-thumb { background: rgba(245, 206, 110, 0.34); border-radius: 99px; }
 
     .farmaan-crest {
       text-align: center;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1.5px double rgba(154, 91, 10, 0.45);
+      margin-bottom: 15px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid rgba(245, 202, 102, 0.34);
     }
     .farmaan-emblem {
-      font-size: 16px; color: #8B1D24; letter-spacing: 5px; margin-bottom: 4px;
+      font-size: 16px; letter-spacing: 6px; margin-bottom: 5px;
+      color: #FBE49E;
+      text-shadow: 0 2px 6px rgba(20, 2, 4, 0.85), 0 0 12px rgba(251, 206, 98, 0.45);
     }
-    /* Golden Embossed Royal Headings */
+
+    /* POPPED 3D BRUSHED-GOLD EMBOSSED TYPOGRAPHY ON ROYAL VELVET RED */
     .farmaan-title {
       margin: 0;
       font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
-      font-size: 22px; font-weight: 900; letter-spacing: 0.5px;
-      background: linear-gradient(180deg, #B57A10 0%, #7C4704 48%, #D49B2A 82%, #6B3C02 100%);
+      font-size: 22px; font-weight: 900; letter-spacing: 0.45px;
+      background: linear-gradient(180deg, #FFF9DC 0%, #F7D47A 36%, #CA8E22 70%, #FCE59E 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 1px 0 rgba(255, 252, 232, 0.92)) drop-shadow(0 2px 3px rgba(84, 46, 8, 0.25));
+      filter: drop-shadow(0 2px 2px rgba(18, 1, 4, 0.92)) drop-shadow(0 -0.5px 0 rgba(255, 250, 224, 0.55));
     }
     .farmaan-sub {
-      margin-top: 4px;
+      margin-top: 5px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 11.6px; font-weight: 700; font-style: italic;
-      color: #7A480B;
+      font-size: 11.8px; font-weight: 700; font-style: italic;
+      color: #F3D382;
+      text-shadow: 0 1.5px 2px rgba(22, 1, 5, 0.90);
     }
 
     .farmaan-list {
@@ -1336,69 +1374,138 @@
     }
     .farmaan-item {
       position: relative;
-      padding: 10px 12px 10px 30px;
-      border-radius: 11px;
-      background: rgba(255, 250, 230, 0.62);
-      border: 1px solid rgba(180, 126, 26, 0.36);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 6px rgba(102, 58, 8, 0.08);
+      padding: 11px 13px 11px 30px;
+      border-radius: 13px;
+      background: linear-gradient(165deg, rgba(58, 5, 14, 0.72) 0%, rgba(36, 2, 8, 0.80) 100%);
+      border: 1px solid rgba(238, 192, 92, 0.36);
+      box-shadow:
+        0 6px 16px rgba(18, 1, 4, 0.44),
+        inset 0 1px 0 rgba(255, 236, 176, 0.22),
+        inset 0 -1px 0 rgba(12, 0, 2, 0.60);
     }
     .farmaan-item::before {
       content: "\2726";
-      position: absolute; left: 10px; top: 10px;
-      font-size: 13px; color: #9A1B24;
-      text-shadow: 0 1px 0 rgba(255, 245, 204, 0.9);
+      position: absolute; left: 10px; top: 11px;
+      font-size: 13px;
+      color: #FBE192;
+      text-shadow: 0 1.5px 3px rgba(14, 1, 3, 0.92), 0 0 8px rgba(251, 206, 98, 0.45);
     }
     .farmaan-item-hd {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 13.4px; font-weight: 900; letter-spacing: 0.15px;
-      margin-bottom: 3px;
-      background: linear-gradient(180deg, #9A6108 0%, #5E3402 100%);
+      font-size: 13.6px; font-weight: 900; letter-spacing: 0.2px;
+      margin-bottom: 4px;
+      background: linear-gradient(180deg, #FFF8D8 0%, #F5CE70 46%, #C98D20 86%, #FBE299 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 1px 0 rgba(255, 251, 230, 0.85));
+      filter: drop-shadow(0 1.5px 2px rgba(16, 1, 3, 0.95));
     }
     .farmaan-item-body {
-      font-size: 12.1px; line-height: 1.48; font-weight: 600;
-      color: #4F2D08;
+      font-size: 12.2px; line-height: 1.52; font-weight: 600;
+      color: #F4DA96;
+      text-shadow: 0 1.5px 2px rgba(18, 1, 4, 0.92), 0 -0.4px 0 rgba(255, 246, 208, 0.22);
+    }
+    .farmaan-item-body b {
+      color: #FFF3C4;
+      font-weight: 850;
+      text-shadow: 0 1.5px 2.5px rgba(16, 1, 3, 0.95);
     }
 
-    /* DIAMOND-ENGRAVED BOLD DEVELOPER THANK YOU PLAQUE AT THE END OF FARMAAN */
+    /* =========================================================================
+       BRUSHED GLITTERY DIAMOND-DUST DEVELOPER THANK YOU PLAQUE
+       WITH ULTRA-REAL-LIFE BRUSHED SILVER BOLD ALIGNED TEXT + MINIMAL STICKERS
+       ========================================================================= */
     .farmaan-diamond-note {
       margin-top: 18px;
-      padding: 16px 14px;
-      border-radius: 14px;
+      padding: 18px 16px 15px;
+      border-radius: 16px;
       text-align: center;
-      background: linear-gradient(145deg, #1E1B2E 0%, #2B2440 50%, #151224 100%);
-      border: 1.8px solid #E5D4A1;
-      box-shadow:
-        0 10px 26px rgba(24, 16, 40, 0.34),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
-        inset 0 -2px 6px rgba(0, 0, 0, 0.55);
       position: relative;
       overflow: hidden;
+      /* Crushed Diamond Dust + Brushed Platinum Metal Texture */
+      background-color: #161822;
+      background-image:
+        radial-gradient(circle at 12% 22%, rgba(255, 255, 255, 0.92) 0.6px, transparent 1.4px),
+        radial-gradient(circle at 28% 76%, rgba(226, 232, 240, 0.85) 0.7px, transparent 1.5px),
+        radial-gradient(circle at 46% 14%, rgba(255, 255, 255, 0.88) 0.5px, transparent 1.3px),
+        radial-gradient(circle at 67% 32%, rgba(186, 230, 253, 0.92) 0.7px, transparent 1.6px),
+        radial-gradient(circle at 84% 68%, rgba(255, 255, 255, 0.94) 0.6px, transparent 1.5px),
+        radial-gradient(circle at 91% 20%, rgba(224, 242, 254, 0.88) 0.7px, transparent 1.5px),
+        radial-gradient(circle at 18% 54%, rgba(255, 255, 255, 0.72) 0.5px, transparent 1.2px),
+        radial-gradient(circle at 55% 84%, rgba(255, 255, 255, 0.84) 0.6px, transparent 1.4px),
+        radial-gradient(circle at 74% 88%, rgba(203, 213, 225, 0.78) 0.5px, transparent 1.3px),
+        radial-gradient(circle at 38% 46%, rgba(255, 255, 255, 0.65) 0.5px, transparent 1.2px),
+        repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.045) 0px, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 4px),
+        linear-gradient(145deg, #272B3A 0%, #171A25 46%, #242838 78%, #11131C 100%);
+      border: 1.6px solid rgba(226, 232, 240, 0.68);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.62),
+        0 0 18px rgba(226, 232, 240, 0.16),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.65);
     }
-    .farmaan-diamond-icon {
-      font-size: 15px; letter-spacing: 6px; color: #E2E8F0;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 18px rgba(186, 230, 253, 0.65);
-      margin-bottom: 6px;
+    /* Secondary softly twinkling diamond glitter dust overlay */
+    .farmaan-diamond-note::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background-image:
+        radial-gradient(circle at 21% 34%, rgba(255, 255, 255, 0.95) 0.8px, transparent 2px),
+        radial-gradient(circle at 61% 18%, rgba(224, 242, 254, 0.95) 0.9px, transparent 2.1px),
+        radial-gradient(circle at 79% 46%, rgba(255, 255, 255, 0.92) 0.7px, transparent 1.9px),
+        radial-gradient(circle at 33% 82%, rgba(255, 255, 255, 0.90) 0.8px, transparent 2px),
+        radial-gradient(circle at 88% 84%, rgba(186, 230, 253, 0.92) 0.8px, transparent 2px),
+        radial-gradient(circle at 8% 72%, rgba(255, 255, 255, 0.86) 0.7px, transparent 1.8px);
+      animation: diamondDustTwinkle 4.8s ease-in-out infinite;
     }
-    .farmaan-diamond-text {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 14.2px; font-weight: 900; line-height: 1.48; letter-spacing: 0.25px;
-      background: linear-gradient(110deg, #CBD5E1 0%, #FFFFFF 28%, #BAE6FD 48%, #FFFFFF 68%, #E2E8F0 100%);
-      background-size: 220% 100%;
+    .farmaan-diamond-inner { position: relative; z-index: 2; }
+
+    .farmaan-sticker-row {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      margin-bottom: 8px;
+    }
+    .farmaan-mini-sparkle {
+      display: inline-block; font-size: 13px; color: #F1F5F9;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.88), 0 0 14px rgba(186, 230, 253, 0.65);
+      animation: minimalSparkleFloat 3.4s ease-in-out infinite;
+    }
+    .farmaan-mini-sparkle.d2 { animation-delay: 1.7s; }
+    .farmaan-mini-heart {
+      width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center;
+      animation: gentleHeartBeat 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 7px rgba(244, 63, 94, 0.65));
+    }
+
+    /* Ultra-Real-Life Brushed Silver Bold Typography */
+    .farmaan-silver-kicker {
+      font-size: 10px; font-weight: 900; letter-spacing: 1.8px; text-transform: uppercase;
+      margin-bottom: 7px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 52%, #F8FAFC 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: diamondSheen 3.6s ease-in-out infinite;
-      filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.85));
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.92));
     }
-    .farmaan-diamond-thanks {
-      margin-top: 8px;
-      font-size: 12.6px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase;
-      color: #FDE68A;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    .farmaan-silver-body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-size: 13.4px; font-weight: 850; line-height: 1.56; letter-spacing: 0.15px;
+      margin: 0 auto; max-width: 96%;
+      background: linear-gradient(110deg, #CBD5E1 0%, #FFFFFF 22%, #D8E1EC 42%, #FFFFFF 64%, #B8C4D4 84%, #F8FAFC 100%);
+      background-size: 210% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: silverSheenDrift 6.5s ease-in-out infinite;
+      filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.95));
+    }
+    .farmaan-silver-sign {
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(226, 232, 240, 0.24);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12.6px; font-weight: 900; letter-spacing: 0.6px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCE4EE 45%, #9CA9BC 82%, #F1F5F9 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.92));
     }
     .farmaan-close-hint {
-      margin-top: 10px;
-      font-size: 10.2px; font-weight: 700; color: rgba(226, 232, 240, 0.72);
+      margin-top: 7px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.3px;
+      color: rgba(203, 213, 225, 0.68);
     }
 
     /* DESKTOP SIDEBAR */
@@ -1505,14 +1612,118 @@
       <div class="sub" style="margin-top:8px">App UI stays clean in English. Scripts, captions &amp; AI Voice Coach follow this language.</div>
     </div>
 
-    <!-- ROYAL FARMAAN TRIGGER TAB ("KNOW ABOUT THIS APP") -->
+    <!-- ULTRA-REAL CARVED GOLD FARMAAN CASE TRIGGER ("KNOW ABOUT THIS APP") -->
     <div class="farmaan-trigger-wrap">
-      <span class="farmaan-knob left" aria-hidden="true"></span>
-      <button id="openFarmaanBtn" type="button" class="farmaan-tab-btn tap" data-haptic="click">
-        <span class="farmaan-tab-seal" aria-hidden="true">&#10022;</span>
-        <span class="farmaan-tab-text">Know About This App</span>
+      <button id="openFarmaanBtn" type="button" class="farmaan-tube-btn tap" data-haptic="click" aria-label="Know About This App">
+        <span class="farmaan-edge-glint top" aria-hidden="true"></span>
+        <span class="farmaan-edge-glint bot" aria-hidden="true"></span>
+        <svg class="farmaan-tube-svg" viewBox="0 0 420 74" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <!-- Cylindrical 3D Burnished 24K Gold Shaft Gradient -->
+            <linearGradient id="fGoldCyl" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6E4206"/>
+              <stop offset="14%" stop-color="#C98E23"/>
+              <stop offset="30%" stop-color="#FFF5C2"/>
+              <stop offset="46%" stop-color="#E7B13E"/>
+              <stop offset="72%" stop-color="#9A610C"/>
+              <stop offset="89%" stop-color="#D9A12F"/>
+              <stop offset="100%" stop-color="#4A2903"/>
+            </linearGradient>
+            <!-- Deep Undercut Shadow Background Inside Filigree Carving -->
+            <linearGradient id="fFiligreeWell" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2D1602"/>
+              <stop offset="45%" stop-color="#5C3307"/>
+              <stop offset="100%" stop-color="#241101"/>
+            </linearGradient>
+            <!-- Polished Domed Oval Cartouche Plate -->
+            <linearGradient id="fCartoucheGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFF8D2"/>
+              <stop offset="36%" stop-color="#EBC058"/>
+              <stop offset="74%" stop-color="#B97D19"/>
+              <stop offset="100%" stop-color="#F6D57A"/>
+            </linearGradient>
+            <!-- Turned Lotus Dome Finial Metallic Gradient -->
+            <linearGradient id="fFinialGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#683D05"/>
+              <stop offset="22%" stop-color="#FDEBA6"/>
+              <stop offset="44%" stop-color="#D79B2A"/>
+              <stop offset="78%" stop-color="#7B4A08"/>
+              <stop offset="100%" stop-color="#3E2002"/>
+            </linearGradient>
+            <filter id="fCarveShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="1.2" stdDeviation="0.9" flood-color="#220E01" flood-opacity="0.88"/>
+            </filter>
+          </defs>
+
+          <!-- LEFT TURNED LOTUS-DOME FINIAL -->
+          <g filter="url(#fCarveShadow)">
+            <ellipse cx="12" cy="37" rx="7" ry="4.5" fill="url(#fFinialGrad)"/>
+            <path d="M 17 33 Q 27 29 36 21 L 36 53 Q 27 45 17 41 Z" fill="url(#fFinialGrad)"/>
+            <path d="M 35 17 C 43 13 50 12 56 12 L 56 62 C 50 62 43 61 35 57 Z" fill="url(#fFinialGrad)"/>
+            <!-- Specular crescent shine on left dome -->
+            <path d="M 38 23 Q 46 20 53 20" stroke="#FFFCE0" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.72"/>
+            <!-- Turned Collar Rings -->
+            <rect x="54" y="10" width="6" height="54" rx="3" fill="url(#fGoldCyl)" stroke="#4E2C04" stroke-width="0.7"/>
+            <rect x="61" y="11" width="4" height="52" rx="2" fill="url(#fGoldCyl)" stroke="#4E2C04" stroke-width="0.6"/>
+          </g>
+
+          <!-- RIGHT TURNED LOTUS-DOME FINIAL (MIRRORED) -->
+          <g filter="url(#fCarveShadow)">
+            <ellipse cx="408" cy="37" rx="7" ry="4.5" fill="url(#fFinialGrad)"/>
+            <path d="M 403 33 Q 393 29 384 21 L 384 53 Q 393 45 403 41 Z" fill="url(#fFinialGrad)"/>
+            <path d="M 385 17 C 377 13 370 12 364 12 L 364 62 C 370 62 377 61 385 57 Z" fill="url(#fFinialGrad)"/>
+            <path d="M 382 23 Q 374 20 367 20" stroke="#FFFCE0" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.72"/>
+            <rect x="360" y="10" width="6" height="54" rx="3" fill="url(#fGoldCyl)" stroke="#4E2C04" stroke-width="0.7"/>
+            <rect x="355" y="11" width="4" height="52" rx="2" fill="url(#fGoldCyl)" stroke="#4E2C04" stroke-width="0.6"/>
+          </g>
+
+          <!-- MAIN CYLINDER SHAFT BODY -->
+          <rect x="64" y="12" width="292" height="50" rx="5" fill="url(#fGoldCyl)" stroke="#5C3404" stroke-width="0.9"/>
+
+          <!-- DEEP RECESSED FILIGREE CARVING WELLS (LEFT & RIGHT OF CENTER CARTOUCHE) -->
+          <rect x="70" y="19" width="280" height="36" rx="4" fill="url(#fFiligreeWell)" opacity="0.92"/>
+
+          <!-- TOP & BOTTOM SCULPTED GOLD BEADED PEARL CHAINS -->
+          <g fill="url(#fCartoucheGrad)" stroke="#4E2B03" stroke-width="0.45">
+            <circle cx="74" cy="15.5" r="2.1"/><circle cx="84" cy="15.5" r="2.1"/><circle cx="94" cy="15.5" r="2.1"/><circle cx="104" cy="15.5" r="2.1"/>
+            <circle cx="114" cy="15.5" r="2.1"/><circle cx="124" cy="15.5" r="2.1"/><circle cx="134" cy="15.5" r="2.1"/><circle cx="144" cy="15.5" r="2.1"/>
+            <circle cx="276" cy="15.5" r="2.1"/><circle cx="286" cy="15.5" r="2.1"/><circle cx="296" cy="15.5" r="2.1"/><circle cx="306" cy="15.5" r="2.1"/>
+            <circle cx="316" cy="15.5" r="2.1"/><circle cx="326" cy="15.5" r="2.1"/><circle cx="336" cy="15.5" r="2.1"/><circle cx="346" cy="15.5" r="2.1"/>
+            <circle cx="74" cy="58.5" r="2.1"/><circle cx="84" cy="58.5" r="2.1"/><circle cx="94" cy="58.5" r="2.1"/><circle cx="104" cy="58.5" r="2.1"/>
+            <circle cx="114" cy="58.5" r="2.1"/><circle cx="124" cy="58.5" r="2.1"/><circle cx="134" cy="58.5" r="2.1"/><circle cx="144" cy="58.5" r="2.1"/>
+            <circle cx="276" cy="58.5" r="2.1"/><circle cx="286" cy="58.5" r="2.1"/><circle cx="296" cy="58.5" r="2.1"/><circle cx="306" cy="58.5" r="2.1"/>
+            <circle cx="316" cy="58.5" r="2.1"/><circle cx="326" cy="58.5" r="2.1"/><circle cx="336" cy="58.5" r="2.1"/><circle cx="346" cy="58.5" r="2.1"/>
+          </g>
+
+          <!-- INTRICATE RAISED FLORAL FILIGREE SCROLLWORK (LEFT & RIGHT CARVING) -->
+          <g fill="none" stroke="url(#fCartoucheGrad)" stroke-linecap="round" filter="url(#fCarveShadow)">
+            <!-- Left filigree vines & lotus curls -->
+            <path d="M 73 37 C 81 22, 95 22, 99 35 C 103 48, 86 52, 84 41 C 82 32, 94 29, 98 37" stroke-width="2.6"/>
+            <path d="M 99 37 C 107 22, 122 22, 126 36 C 130 49, 112 52, 110 40 C 109 32, 119 30, 124 37" stroke-width="2.6"/>
+            <path d="M 76 26 Q 86 20 96 26 M 76 48 Q 86 54 96 48 M 104 26 Q 114 20 126 26 M 104 48 Q 114 54 126 48" stroke-width="1.6"/>
+            <!-- Right filigree vines & lotus curls -->
+            <path d="M 347 37 C 339 22, 325 22, 321 35 C 317 48, 334 52, 336 41 C 338 32, 326 29, 322 37" stroke-width="2.6"/>
+            <path d="M 321 37 C 313 22, 298 22, 294 36 C 290 49, 308 52, 310 40 C 311 32, 301 30, 296 37" stroke-width="2.6"/>
+            <path d="M 344 26 Q 334 20 324 26 M 344 48 Q 334 54 324 48 M 316 26 Q 306 20 294 26 M 316 48 Q 306 54 294 48" stroke-width="1.6"/>
+          </g>
+          <!-- Filigree center petals -->
+          <g fill="#FCE9A4" opacity="0.88">
+            <circle cx="88" cy="37" r="2.4"/><circle cx="116" cy="37" r="2.4"/>
+            <circle cx="332" cy="37" r="2.4"/><circle cx="304" cy="37" r="2.4"/>
+          </g>
+
+          <!-- CENTER POLISHED OVAL GOLD CARTOUCHE PLAQUE (EXACT MATCH TO 2350.jpg!) -->
+          <g filter="url(#fCarveShadow)">
+            <rect x="128" y="13.5" width="164" height="47" rx="23.5" fill="url(#fGoldCyl)" stroke="#FFF3BC" stroke-width="1.2"/>
+            <rect x="133" y="17.5" width="154" height="39" rx="19.5" fill="url(#fCartoucheGrad)" stroke="#704207" stroke-width="1.1"/>
+            <!-- Subtle curved top mirror highlight inside plaque -->
+            <path d="M 152 21.5 L 268 21.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>
+          </g>
+
+          <!-- ENGRAVED ROYAL LETTERING INSIDE OVAL GOLD MEDALLION -->
+          <text x="210" y="41.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="900" letter-spacing="0.35" fill="#462403" style="text-shadow:0 1px 0 rgba(255,250,224,0.85)">Know About This App</text>
+        </svg>
       </button>
-      <span class="farmaan-knob right" aria-hidden="true"></span>
     </div>
 
     <button id="welcomeContinueBtn" type="button" class="btn btn-primary tap" data-haptic="click">Continue</button>
@@ -2505,33 +2716,33 @@
   </div>
 
   <!-- =========================================================================
-       ROYAL FARMAAN SCROLL OVERLAY (SLOW-MO UNROLL + PIANO BGM + FAST ROLL-IN)
+       ROYAL VELVET FARMAAN SCROLL OVERLAY (PERMANENT PIANO + SLOW-MO UNROLL)
        ========================================================================= -->
   <div id="royalFarmaanModal" class="farmaan-overlay" role="dialog" aria-modal="true" aria-label="About AppReel AI">
     <div class="farmaan-shell" id="royalFarmaanShell">
-      <!-- Top Carved Golden Roller -->
+      <!-- Top Carved Royal Gold Roller (Piano is permanent — zero clutter!) -->
       <div class="farmaan-roller top">
-        <button type="button" id="farmaanBgmBtn" class="farmaan-roller-btn tap" data-haptic="pill" title="Toggle Piano BGM">&#9835; Piano On</button>
+        <span class="farmaan-roller-crest">&#10022; Royal Charter</span>
         <button type="button" id="farmaanCloseTopBtn" class="farmaan-roller-btn tap" data-haptic="pill">Roll Up &times;</button>
       </div>
 
-      <!-- Unrolling Antique Parchment Window -->
+      <!-- Unrolling Royal Velvet Red Scroll -->
       <div class="farmaan-parchment-window" id="farmaanParchmentWin">
-        <!-- Dual-Side Subtle Blinking Scroll Indicators (ZERO text, pure gentle animation!) -->
-        <div class="farmaan-edge-blink left" id="farmaanBlinkL" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="farmaan-edge-blink right" id="farmaanBlinkR" aria-hidden="true"><span></span><span></span><span></span></div>
+        <!-- Full-Height Subtle Slow-Mo Square-Bead Side Scroll Guides -->
+        <div class="farmaan-side-rail left" id="farmaanRailL" aria-hidden="true"></div>
+        <div class="farmaan-side-rail right" id="farmaanRailR" aria-hidden="true"></div>
 
         <div class="farmaan-scroll-body" id="farmaanScrollBody">
           <div class="farmaan-crest">
             <div class="farmaan-emblem">&#10022; &#9813; &#10022;</div>
             <h2 class="farmaan-title">Royal Charter of AppReel AI</h2>
-            <div class="farmaan-sub">Everything Crafted Inside Your Universal Director Studio</div>
+            <div class="farmaan-sub">Crafted For Creators, Founders &amp; Storytellers</div>
           </div>
 
           <ul class="farmaan-list">
             <li class="farmaan-item">
               <div class="farmaan-item-hd">1. Five-Mode Director Studio (Hold Logo)</div>
-              <div class="farmaan-item-body">Press &amp; hold the circular AppReel logo anytime to unfold the 5-blade revolver fan and lock the entire workspace for <b>App (.APK)</b>, <b>Product / D2C</b>, <b>Personal Creator</b>, <b>Local Shop</b>, or <b>Faceless Story</b> reels.</div>
+              <div class="farmaan-item-body">Press &amp; hold the circular AppReel logo anytime to unfold the 5-blade revolver fan and adapt the entire studio for <b>App (.APK)</b>, <b>Product / D2C</b>, <b>Personal Creator</b>, <b>Local Shop</b>, or <b>Faceless Story</b> reels.</div>
             </li>
             <li class="farmaan-item">
               <div class="farmaan-item-hd">2. Smart .APK Scanner &amp; Local UI Vault</div>
@@ -2551,21 +2762,49 @@
             </li>
             <li class="farmaan-item">
               <div class="farmaan-item-hd">6. Three Luxury Themes &amp; 100% Private PC Studio</div>
-              <div class="farmaan-item-body">Switch smoothly between <b>Daylight Pearl</b>, <b>Obsidian Pro</b>, and <b>Luminous Aurora</b> with pressure-tuned haptics, mechanical revolver SFX, and a standalone widescreen PC Desktop Studio.</div>
+              <div class="farmaan-item-body">Switch effortlessly between <b>Daylight Pearl</b>, <b>Obsidian Pro</b>, and <b>Luminous Aurora</b> with pressure-tuned haptics, mechanical revolver SFX, and a standalone widescreen PC Desktop Studio.</div>
             </li>
           </ul>
 
-          <!-- DIAMOND-ENGRAVED BOLD DEVELOPER THANK YOU NOTE -->
+          <!-- BRUSHED GLITTERY DIAMOND-DUST DEVELOPER THANK YOU PLAQUE (ULTRA-REAL SILVER TEXT) -->
           <div class="farmaan-diamond-note" id="farmaanDiamondNote">
-            <div class="farmaan-diamond-icon">&#9670; &#10022; &#9670;</div>
-            <div class="farmaan-diamond-text">Lots of Love From Developer To Everyone For Giving Our App A Try</div>
-            <div class="farmaan-diamond-thanks">&#10022; Thank You &#10022;</div>
-            <div class="farmaan-close-hint" id="farmaanAutoCloseTxt">Tap roller to roll back up</div>
+            <div class="farmaan-diamond-inner">
+              <div class="farmaan-sticker-row" aria-hidden="true">
+                <span class="farmaan-mini-sparkle">&#10022;</span>
+                <span class="farmaan-mini-heart">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                    <defs>
+                      <linearGradient id="fHeartGem" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FDA4AF"/>
+                        <stop offset="48%" stop-color="#E11D48"/>
+                        <stop offset="100%" stop-color="#881337"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#fHeartGem)" stroke="#FFE4E6" stroke-width="1.2"/>
+                  </svg>
+                </span>
+                <span class="farmaan-mini-sparkle d2">&#10022;</span>
+              </div>
+
+              <div class="farmaan-silver-kicker">A Heartfelt Note From The Developer</div>
+
+              <div class="farmaan-silver-body">
+                Thank you for giving AppReel AI a place on your device. Every detail — from the finest frame to the subtlest sound — was crafted with passion to turn your ideas into studio-grade stories. Lots of love to everyone for giving our app a try!
+              </div>
+
+              <div class="farmaan-silver-sign">
+                <span>&#9670;</span>
+                <span>With Warmth &amp; Gratitude &mdash; Thank You</span>
+                <span>&#9670;</span>
+              </div>
+
+              <div class="farmaan-close-hint" id="farmaanAutoCloseTxt">Tap roller anytime to roll back up</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Carved Golden Roller (Tap anytime to zip-roll up "Saraak Se!") -->
+      <!-- Bottom Carved Royal Gold Roller (Tap anytime to zip-roll up "Saraak Se!") -->
       <div class="farmaan-roller bottom" id="farmaanBottomRoller" title="Tap to Roll Up"></div>
     </div>
   </div>
@@ -5463,16 +5702,14 @@
     });
 
     // =========================================================================
-    // ROYAL FARMAAN CONTROLLER + PAPER UNROLL/SARAAK SFX + HYPNOTIC PIANO BGM
+    // ROYAL FARMAAN CONTROLLER + PAPER UNROLL/SARAAK SFX + PERMANENT PIANO BGM
     // =========================================================================
     let farmaanPianoTimer = null;
     let farmaanPianoBus = null;
-    let farmaanBgmMuted = false;
     let farmaanAutoRollTimer = null;
     let farmaanClosing = false;
 
     function playFarmaanPaperSfx(isFastRollIn) {
-      if (state.uiSfxOn === false) return;
       const chain = getSfxAudioChain();
       if (!chain || !chain.paperBuf) return;
       const { ctx, out, paperBuf } = chain;
@@ -5495,7 +5732,7 @@
         src.connect(bp); bp.connect(gn); gn.connect(out);
         src.start(t0); src.stop(t0 + 0.31);
       } else {
-        // Slow royal parchment unfurling rustle (~1.1s)
+        // Slow royal velvet unfurling rustle (~1.1s)
         bp.frequency.setValueAtTime(1850, t0);
         bp.frequency.exponentialRampToValueAtTime(820, t0 + 1.05);
         bp.Q.setValueAtTime(1.1, t0);
@@ -5514,33 +5751,32 @@
         try {
           const now = sfxAudioCtx.currentTime;
           farmaanPianoBus.gain.cancelScheduledValues(now);
-          farmaanPianoBus.gain.setTargetAtTime(0.0001, now, 0.12);
+          farmaanPianoBus.gain.setTargetAtTime(0.0001, now, 0.14);
         } catch (e) {}
       }
     }
 
     function startHypnoticPianoBgm() {
+      // Permanent serene felt-piano BGM whenever the Royal Farmaan is open!
       stopHypnoticPianoBgm();
-      if (farmaanBgmMuted || state.uiSfxOn === false) return;
       const chain = getSfxAudioChain();
       if (!chain) return;
       const { ctx, out } = chain;
 
-      // Warm felt-piano master bus with dreamy hypnotic echo tail
       const bus = ctx.createGain();
       bus.gain.setValueAtTime(0.0001, ctx.currentTime);
-      bus.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 0.9);
+      bus.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 0.95);
 
       const lp = ctx.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.value = 1750;
+      lp.frequency.value = 1720;
 
       const dly = ctx.createDelay(1.0);
-      dly.delayTime.value = 0.42;
+      dly.delayTime.value = 0.44;
       const fb = ctx.createGain();
-      fb.gain.value = 0.34;
+      fb.gain.value = 0.36;
       const wet = ctx.createGain();
-      wet.gain.value = 0.32;
+      wet.gain.value = 0.34;
 
       bus.connect(lp);
       lp.connect(out);
@@ -5561,7 +5797,7 @@
       let step = 0;
 
       function playFeltNote(freq, isBass) {
-        if (!farmaanPianoBus || farmaanBgmMuted || state.uiSfxOn === false) return;
+        if (!farmaanPianoBus) return;
         const t = ctx.currentTime + 0.01;
         const osc1 = ctx.createOscillator();
         const osc2 = ctx.createOscillator();
@@ -5576,9 +5812,9 @@
         osc2.connect(g2);
 
         const peak = isBass ? 0.24 : 0.19;
-        const decay = isBass ? 2.6 : 1.75;
+        const decay = isBass ? 2.7 : 1.8;
         ng.gain.setValueAtTime(0.0001, t);
-        ng.gain.linearRampToValueAtTime(peak, t + 0.022);
+        ng.gain.linearRampToValueAtTime(peak, t + 0.024);
         ng.gain.exponentialRampToValueAtTime(0.0001, t + decay);
 
         osc1.connect(ng);
@@ -5596,41 +5832,34 @@
       }
 
       tick();
-      farmaanPianoTimer = setInterval(tick, 440);
-    }
-
-    function updateFarmaanBgmBtn() {
-      const btn = document.getElementById('farmaanBgmBtn');
-      if (!btn) return;
-      const muted = farmaanBgmMuted || (state.uiSfxOn === false);
-      btn.innerHTML = muted ? '&#9835; Muted' : '&#9835; Piano On';
+      farmaanPianoTimer = setInterval(tick, 450);
     }
 
     function updateFarmaanScrollIndicators() {
       const body = document.getElementById('farmaanScrollBody');
-      const bl = document.getElementById('farmaanBlinkL');
-      const br = document.getElementById('farmaanBlinkR');
+      const rl = document.getElementById('farmaanRailL');
+      const rr = document.getElementById('farmaanRailR');
       const modal = document.getElementById('royalFarmaanModal');
-      if (!body || !bl || !br || !modal || !modal.classList.contains('open')) return;
+      if (!body || !rl || !rr || !modal || !modal.classList.contains('open')) return;
 
       const atBottom = (body.scrollTop + body.clientHeight) >= (body.scrollHeight - 16);
-      bl.classList.toggle('hidden', atBottom);
-      br.classList.toggle('hidden', atBottom);
+      rl.classList.toggle('at-end', atBottom);
+      rr.classList.toggle('at-end', atBottom);
 
       if (atBottom && !farmaanClosing) {
         if (!farmaanAutoRollTimer) {
           const hint = document.getElementById('farmaanAutoCloseTxt');
-          if (hint) hint.textContent = 'Rolling back up in a moment...';
+          if (hint) hint.textContent = 'Rolling back up softly in a moment...';
           farmaanAutoRollTimer = setTimeout(() => {
             closeRoyalFarmaan();
-          }, 3600);
+          }, 4600);
         }
       } else {
         if (farmaanAutoRollTimer) {
           clearTimeout(farmaanAutoRollTimer);
           farmaanAutoRollTimer = null;
           const hint = document.getElementById('farmaanAutoCloseTxt');
-          if (hint) hint.textContent = 'Tap roller to roll back up';
+          if (hint) hint.textContent = 'Tap roller anytime to roll back up';
         }
       }
     }
@@ -5641,14 +5870,17 @@
       const modal = document.getElementById('royalFarmaanModal');
       const body = document.getElementById('farmaanScrollBody');
       const hint = document.getElementById('farmaanAutoCloseTxt');
+      const rl = document.getElementById('farmaanRailL');
+      const rr = document.getElementById('farmaanRailR');
       if (!modal) return;
       if (body) body.scrollTop = 0;
-      if (hint) hint.textContent = 'Tap roller to roll back up';
+      if (hint) hint.textContent = 'Tap roller anytime to roll back up';
+      if (rl) rl.classList.remove('at-end');
+      if (rr) rr.classList.remove('at-end');
       modal.classList.remove('rolling-in', 'unrolled', 'visible');
       modal.classList.add('open');
       void modal.offsetWidth;
 
-      updateFarmaanBgmBtn();
       playFarmaanPaperSfx(false);
       startHypnoticPianoBgm();
       fireHaptic('click', 0.72);
@@ -5690,17 +5922,6 @@
 
     const fBotRoller = document.getElementById('farmaanBottomRoller');
     if (fBotRoller) fBotRoller.addEventListener('click', closeRoyalFarmaan);
-
-    const fBgmBtn = document.getElementById('farmaanBgmBtn');
-    if (fBgmBtn) {
-      fBgmBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        farmaanBgmMuted = !farmaanBgmMuted;
-        updateFarmaanBgmBtn();
-        if (farmaanBgmMuted) stopHypnoticPianoBgm();
-        else startHypnoticPianoBgm();
-      });
-    }
 
     const fModal = document.getElementById('royalFarmaanModal');
     if (fModal) {
